@@ -12,6 +12,7 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendEmailVerification,
+  sendPasswordResetEmail,
   updateProfile,
   signOut,
   User as FirebaseUser,
@@ -71,9 +72,11 @@ interface AuthContextType {
   firebaseUser: FirebaseUser | null;
   isLoading: boolean;
   isAdmin: boolean;
+  isUser: boolean;
   isAuthenticated: boolean;
   signInWithGoogle: () => Promise<AuthResponse>;
   login: (email: string, password: string) => Promise<AuthResponse>;
+  resetPassword: (email: string) => Promise<AuthResponse>;
   register: (data: { name: string; email: string; phone: string; password: string }) => Promise<AuthResponse>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -98,8 +101,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       });
       localStorage.removeItem(pendingPhoneKey(fbUser.uid));
     }
-
-    setUser(profile);
 
     if (profile.latitude != null && profile.longitude != null) {
       api.notifications
@@ -137,12 +138,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsLoading(true);
 
       try {
-        await loadUserProfile(fbUser);
+        const profile = await loadUserProfile(fbUser);
+        if (auth.currentUser?.uid === fbUser.uid) {
+          setUser(profile);
+        }
       } catch (err) {
         console.error('Failed to load user profile:', err);
-        setUser(null);
+        if (auth.currentUser?.uid === fbUser.uid) {
+          setUser(null);
+        }
       } finally {
-        setIsLoading(false);
+        if (!auth.currentUser || auth.currentUser.uid === fbUser.uid) {
+          setIsLoading(false);
+        }
       }
     });
 
@@ -161,7 +169,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     setIsLoading(true);
 
     try {
-      await loadUserProfile(current);
+      const profile = await loadUserProfile(current);
+      if (auth.currentUser?.uid === current.uid) {
+        setUser(profile);
+      }
     } catch (err) {
       console.error('Failed to refresh user profile:', err);
     } finally {
@@ -175,6 +186,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     try {
       const credential = await signInWithPopup(auth, googleAuthProvider);
       const profile = await loadUserProfile(credential.user);
+      if (auth.currentUser?.uid === credential.user.uid) {
+        setUser(profile);
+      }
 
       return {
         success: true,
@@ -222,11 +236,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         };
       }
       const profile = await loadUserProfile(credential.user);
+      if (profile.role === 'admin') {
+        await signOut(auth);
+        setFirebaseUser(null);
+        setUser(null);
+        return {
+          success: false,
+          message: 'This is an administrator account. Sign in through the Admin Portal.',
+        };
+      }
+      if (auth.currentUser?.uid === credential.user.uid) {
+        setUser(profile);
+      }
       return { success: true, message: 'Logged in successfully.', user: profile };
     } catch (err: any) {
       return { success: false, message: getAuthErrorMessage(err, 'sign in') };
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const resetPassword = async (email: string): Promise<AuthResponse> => {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      return { success: false, message: 'Enter your email address first.' };
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, normalizedEmail);
+      return {
+        success: true,
+        message: 'Password reset instructions have been sent. Check your inbox and spam folder.',
+      };
+    } catch (err: any) {
+      return { success: false, message: getAuthErrorMessage(err, 'sign in') };
     }
   };
 
@@ -275,6 +318,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const isAdmin = Boolean(
     user && (user.role === 'admin' || isBootstrappedVerifiedAdmin)
   );
+  const isUser = Boolean(user && !isAdmin && user.role === 'user');
 
   return (
     <AuthContext.Provider
@@ -283,9 +327,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         firebaseUser,
         isLoading,
         isAdmin,
+        isUser,
         isAuthenticated: !!user,
         signInWithGoogle,
         login,
+        resetPassword,
         register,
         logout,
         refreshUser,

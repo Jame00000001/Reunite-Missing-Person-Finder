@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuth,
   pendingCount = 0,
 }) => {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isUser, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (tab: string) => {
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Dashboard Link if Logged In */}
-            {isAuthenticated && (
+            {isUser && (
               <button
                 onClick={() => handleNavClick('dashboard')}
                 className={`text-sm font-medium transition-all py-1 flex items-center gap-1.5 ${
@@ -257,7 +257,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {isAuthenticated && (
+          {isUser && (
             <button
               onClick={() => handleNavClick('dashboard')}
               className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 ${

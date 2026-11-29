@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { initializeApp, getApps, getApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export const adminApp = getApps().length
@@ -10,6 +11,11 @@ export const adminApp = getApps().length
     });
 
 const adminAuth = getAuth(adminApp);
+const adminFirestore = getFirestore(
+  adminApp,
+  process.env.FIRESTORE_DATABASE_ID || firebaseConfig.firestoreDatabaseId || '(default)'
+);
+const BOOTSTRAPPED_ADMIN_EMAIL = 'hossain241-35-033@diu.edu.bd';
 
 export interface FirebaseAuthenticatedUser {
   uid: string;
@@ -42,6 +48,11 @@ export const verifyToken = async (
   const token = authHeader.split(' ')[1];
   try {
     const decoded = await adminAuth.verifyIdToken(token);
+    const isBootstrappedAdmin =
+      Boolean(decoded.email_verified) &&
+      decoded.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+    const isAdmin = isBootstrappedAdmin ||
+      (await adminFirestore.collection('admins').doc(decoded.uid).get()).exists;
     req.firebaseUser = {
       uid: decoded.uid,
       email: decoded.email,
@@ -51,7 +62,9 @@ export const verifyToken = async (
       id: Number(decoded.id ?? 0),
       email: decoded.email ?? '',
       name: decoded.name ?? '',
-      role: decoded.role === 'admin' ? 'admin' : 'user',
+      // Firebase client users cannot grant themselves admin through a profile field
+      // or an arbitrary token claim; match the Firestore Rules admin sources.
+      role: isAdmin ? 'admin' : 'user',
     };
     next();
   } catch {

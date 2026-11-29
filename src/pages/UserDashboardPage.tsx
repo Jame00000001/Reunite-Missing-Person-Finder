@@ -44,7 +44,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   onOpenLocationAlerts,
   onDataChanged,
 }) => {
-  const { user, isAdmin, isAuthenticated } = useAuth();
+  const { user, isAdmin, isUser } = useAuth();
   const [myReports, setMyReports] = useState<Report[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -54,7 +54,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fetchMyReports = useCallback(async () => {
-    if (!isAuthenticated || !user) return;
+    if (!isUser || !user) return;
     setIsLoading(true);
     setErrorMsg(null);
     try {
@@ -66,13 +66,13 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
     } finally {
       setIsLoading(false);
     }
-  }, [isAuthenticated, user]);
+  }, [isUser, user]);
 
   useEffect(() => {
-    if (isAuthenticated && user) {
+    if (isUser && user) {
       fetchMyReports();
     }
-  }, [isAuthenticated, user, fetchMyReports]);
+  }, [isUser, user, fetchMyReports]);
 
   const handleDelete = async (id: string) => {
     setDeletingId(id);
@@ -103,7 +103,19 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
     }
   };
 
-  if (!isAuthenticated) {
+  if (isAdmin) {
+    return (
+      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-4">
+        <div className="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto">
+          <LayoutDashboard className="w-7 h-7" />
+        </div>
+        <h2 className="text-xl font-bold text-slate-900">Administrator Account</h2>
+        <p className="text-sm text-slate-500">Use the Admin Portal to review reports and manage the community.</p>
+      </div>
+    );
+  }
+
+  if (!isUser) {
     return (
       <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-4">
         <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
@@ -111,7 +123,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         </div>
         <h2 className="text-xl font-bold text-slate-900">User Dashboard Sign-In Required</h2>
         <p className="text-xs text-slate-500">
-          Please sign in with Google to view and manage your submitted reports.
+          Sign in or create a user account to view your submitted reports and manage nearby alerts.
         </p>
         <div className="pt-2">
           <button

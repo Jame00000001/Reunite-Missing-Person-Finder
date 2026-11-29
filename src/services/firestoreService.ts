@@ -105,6 +105,19 @@ function sortByCreatedDesc(items: Report[]): Report[] {
 export async function ensureUserProfile(firebaseUser: FirebaseUser): Promise<User> {
   const path = `users/${firebaseUser.uid}`;
   const userRef = doc(db, 'users', firebaseUser.uid);
+  const isBootAdmin = Boolean(
+    firebaseUser.emailVerified &&
+    firebaseUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()
+  );
+  let hasAdminRecord = false;
+  if (firebaseUser.emailVerified && !isBootAdmin) {
+    try {
+      hasAdminRecord = (await getDoc(doc(db, 'admins', firebaseUser.uid))).exists();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, `admins/${firebaseUser.uid}`);
+    }
+  }
+  const isAuthorizedAdmin = isBootAdmin || hasAdminRecord;
 
   let snap;
   try {
@@ -115,12 +128,7 @@ export async function ensureUserProfile(firebaseUser: FirebaseUser): Promise<Use
 
   if (snap.exists()) {
     const mapped = mapUserDoc(snap.id, snap.data());
-    const isBootAdmin =
-      firebaseUser.emailVerified &&
-      firebaseUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
-    if (isBootAdmin) {
-      mapped.role = 'admin';
-    }
+    mapped.role = isAuthorizedAdmin ? 'admin' : 'user';
     return mapped;
   }
 
@@ -146,17 +154,21 @@ export async function ensureUserProfile(firebaseUser: FirebaseUser): Promise<Use
     await setDoc(userRef, newDoc);
     const createdSnap = await getDoc(userRef);
     if (createdSnap.exists()) {
-      return mapUserDoc(createdSnap.id, createdSnap.data());
+      const mapped = mapUserDoc(createdSnap.id, createdSnap.data());
+      mapped.role = isAuthorizedAdmin ? 'admin' : 'user';
+      return mapped;
     }
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
   }
 
-  return mapUserDoc(firebaseUser.uid, {
+  const mapped = mapUserDoc(firebaseUser.uid, {
     ...newDoc,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   });
+  mapped.role = isAuthorizedAdmin ? 'admin' : 'user';
+  return mapped;
 }
 
 export async function updateUserLocationPreferencesInFirestore(

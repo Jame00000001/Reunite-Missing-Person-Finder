@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, LogIn, UserPlus, AlertCircle, Shield, User as UserIcon, Lock, Mail, Phone } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, LogIn, UserPlus, AlertCircle, User as UserIcon, Lock, Mail, Phone } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 
 interface AuthModalProps {
@@ -15,7 +15,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   initialMode = 'login',
   onSuccess,
 }) => {
-  const { login, register, signInWithGoogle, isLoading } = useAuth();
+  const { login, register, resetPassword, signInWithGoogle, logout, isLoading } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
 
   // Form states
@@ -23,8 +23,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMode(initialMode);
+      setError(null);
+      setNotice(null);
+      setPassword('');
+      setConfirmPassword('');
+    }
+  }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
 
@@ -54,6 +65,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         setError('Password must be at least 6 characters.');
         return;
       }
+      if (password !== confirmPassword) {
+        setError('Passwords do not match.');
+        return;
+      }
       const res = await register({ name, email, phone, password });
       if (res.success) {
         if (res.requiresEmailVerification) {
@@ -75,11 +90,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setNotice(null);
     const res = await signInWithGoogle();
     if (res.success) {
+      if (res.user?.role === 'admin') {
+        await logout();
+        setError('This is an administrator account. Sign in through the Admin Portal.');
+        return;
+      }
       onSuccess?.();
       onClose();
     } else {
       setError(res.message || 'Google sign-in failed.');
     }
+  };
+
+  const handlePasswordReset = async () => {
+    setError(null);
+    setNotice(null);
+    const result = await resetPassword(email);
+    if (result.success) setNotice(result.message);
+    else setError(result.message);
   };
 
   // Quick fill demo credentials
@@ -95,12 +123,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2 mb-1">
-            <Shield className="w-6 h-6 text-blue-200" />
+            <UserIcon className="w-6 h-6 text-blue-200" />
             <h2 className="text-xl font-black tracking-tight">Reunite Account</h2>
           </div>
           <p className="text-xs text-blue-100">
             {mode === 'login'
-              ? 'Log in to manage reports, track cases, or access the admin panel.'
+              ? 'Sign in to manage your reports and receive nearby alerts.'
               : 'Create an account to submit and manage missing/found person reports.'}
           </p>
         </div>
@@ -162,6 +190,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <UserIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder="e.g. John Doe"
                   value={name}
@@ -178,6 +207,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
+                autoComplete="email"
                 required
                 placeholder="name@example.com"
                 value={email}
@@ -194,6 +224,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="tel"
+                  autoComplete="tel"
                   required
                   placeholder="+1 (555) 000-0000"
                   value={phone}
@@ -210,6 +241,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                minLength={6}
                 required
                 placeholder="••••••••"
                 value={password}
@@ -218,6 +251,38 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               />
             </div>
           </div>
+
+          {mode === 'register' && (
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                  placeholder="Repeat your password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500"
+                />
+              </div>
+            </div>
+          )}
+
+          {mode === 'login' && (
+            <div className="-mt-2 text-right">
+              <button
+                type="button"
+                onClick={handlePasswordReset}
+                disabled={isLoading}
+                className="text-xs font-semibold text-blue-700 hover:text-blue-900 disabled:opacity-50"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
 
           <button
             type="submit"
@@ -247,7 +312,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {isLoading ? 'Please wait...' : 'Continue with Google'}
           </button>
           <p className="mt-2 text-center text-[11px] text-slate-500">
-            Use Google sign-in if Email/Password is disabled for this Firebase project.
+            Google sign-in is available for user accounts. Admins should use the Admin Portal.
           </p>
         </div>
 
@@ -257,7 +322,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             Sign-in information
           </p>
           <p className="text-slate-600 leading-relaxed">
-            Create an account with the Register option before signing in. Legacy MySQL demo credentials are not registered in Firebase Authentication.
+            User accounts use Firebase Authentication and a private Firestore profile. Verify your email before signing in.
           </p>
         </div>
       </div>
