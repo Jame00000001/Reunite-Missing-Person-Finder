@@ -10,9 +10,8 @@ import {
   Clock,
   Sparkles,
 } from 'lucide-react';
-import { ReportType, Gender, NearbyAlertSummary } from '../types/index.ts';
+import { ReportType, Gender } from '../types/index.ts';
 import { useAuth } from '../context/AuthContext.tsx';
-import { api } from '../services/api.ts';
 import { createReportInFirestore } from '../services/firestoreService.ts';
 import {
   LocationPickerMap,
@@ -23,7 +22,7 @@ interface ReportFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialType?: ReportType;
-  onSuccess: (alertSummary?: NearbyAlertSummary) => void;
+  onSuccess: () => void;
 }
 
 const SAMPLE_PHOTOS = [
@@ -199,7 +198,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
     if (isMissing && !hasValidCoordinates) {
       setError(
-        'Please select or pin the last-seen location on the map (or click Use GPS) so nearby users within 10 km can be alerted.'
+        'Please select or pin the last-seen location on the map (or click Use GPS) so nearby users can be alerted after administrator approval.'
       );
       return;
     }
@@ -216,7 +215,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
     setIsSubmitting(true);
     try {
-      const createdReport = await createReportInFirestore(
+      await createReportInFirestore(
         user.id,
         user.name,
         {
@@ -238,39 +237,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         isAdmin
       );
 
-      let nearbyAlertSummary: NearbyAlertSummary | undefined;
-      if (
-        reportType === 'missing' &&
-        hasValidCoordinates &&
-        locationValue.latitude !== null &&
-        locationValue.longitude !== null
-      ) {
-        try {
-          const dispatchRes = await api.notifications.dispatchNearby({
-            reportId: createdReport.id,
-            name: createdReport.name,
-            age: createdReport.age,
-            gender: createdReport.gender,
-            location: createdReport.location,
-            latitude: locationValue.latitude,
-            longitude: locationValue.longitude,
-            reportDate: createdReport.report_date,
-            reportTime: createdReport.report_time,
-            clothingDescription: createdReport.clothing_description,
-            additionalInfo: createdReport.additional_info,
-            contactPhone: createdReport.contact_phone,
-            photoUrl: createdReport.photo_url,
-          });
-          if (dispatchRes.success && dispatchRes.summary) {
-            nearbyAlertSummary = dispatchRes.summary;
-          }
-        } catch (pushErr) {
-          console.error('Nearby push dispatch warning:', pushErr);
-        }
-      }
-
       resetForm();
-      onSuccess(nearbyAlertSummary);
+      onSuccess();
       onClose();
     } catch (err: any) {
       let friendly = 'Failed to submit report. Please try again.';
@@ -305,7 +273,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </h2>
               <p className="text-xs text-white/80">
                 {isMissing
-                  ? 'Submit details to alert nearby residents within 10 km and emergency networks'
+                  ? 'Submit details for review. Nearby residents are alerted after administrator approval.'
                   : 'Help a lost child or elderly person safely reconnect with their family'}
               </p>
             </div>

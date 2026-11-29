@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// API Routes (OSM Geocoding Proxy + Web Push 10 km Notification Dispatcher)
+// API routes for maps, account notifications, and approved nearby-case alerts.
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/maps', mapsRoutes);
 

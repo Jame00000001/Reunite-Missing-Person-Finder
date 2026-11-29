@@ -118,13 +118,14 @@ The bootstrap administrator email is defined in `src/lib/firebase.ts` and is als
 
 ### Nearby alerts
 
-1. A signed-in user saves an alert location and notification preference.
-2. The browser sends a Firebase ID token to `/api/notifications/*`.
-3. Express verifies that token with Firebase Admin and stores alert settings, notification logs, and push subscriptions in Firestore.
-4. When a missing-person report is submitted with coordinates, the browser calls `/api/notifications/dispatch-nearby`.
-5. The server finds enabled users within 10 km, writes inbox entries, and attempts Web Push delivery using VAPID keys.
+1. A user saves an alert location, enables nearby alerts, and may opt in to browser push on each device.
+2. An administrator changes a pending missing-person report to `Missing` in the Admin Dashboard.
+3. The browser calls the authenticated `/api/notifications/dispatch-nearby` endpoint with only the report ID. Express verifies the Firebase ID token and admin role, then loads the approved report directly from Firestore.
+4. The server finds opted-in user profiles with saved coordinates inside `NOTIFICATION_RADIUS_KM` (default 10 km, clamped to 5–10 km). It records a detailed inbox alert with the person's photo, age, gender, last-seen location and time, clothing, additional information, and distance.
+5. The server sends the same details and photo to each saved Web Push subscription. Dispatch state is stored per report to prevent duplicate sends.
+6. `public/service-worker.js` displays background notifications and opens the report when a user selects one. Inbox alerts remain available even when a device has not enabled Web Push.
 
-The repository currently has browser push subscription code but no service-worker registration or service-worker file. Background push reception therefore still needs that piece wired in. In-app notification history is handled through the notification API and Firestore.
+The repository includes `scripts/seed-demo-notification-users.ts`, which creates 20 verified demo Firebase Auth users and Firestore profiles around Dhaka for testing.
 
 ## Data and security
 
@@ -133,6 +134,7 @@ The repository currently has browser push subscription code but no service-worke
 | `users/{uid}` | User profile, contact information, saved alert coordinates, alert preference | Owner and verified administrator rules |
 | `reports/{reportId}` | Missing/found person report and moderation status | Public after review; pending cases are restricted |
 | `notificationLogs/{notificationId}` | Nearby-alert inbox entries and read state | Written by the server; scoped to the recipient in notification endpoints |
+| `notificationDispatches/{reportId}` | Idempotent status and delivery summary for each approved report | Server-side Firebase Admin SDK only |
 | `users/{uid}/pushSubscriptions/{endpoint}` | Browser push subscription for a user's device | Managed by authenticated notification endpoints |
 | `admins/{uid}` | Additional administrator registry | Restricted by Firestore Rules |
 
@@ -152,7 +154,7 @@ The repository currently has browser push subscription code but no service-worke
 | `POST /api/notifications/location-preferences` | Save notification coordinates and preferences |
 | `POST /api/notifications/subscribe` / `DELETE /api/notifications/subscribe` | Add or remove a browser push subscription |
 | `PATCH /api/notifications/read-all` / `PATCH /api/notifications/:id/read` | Mark inbox entries as read |
-| `POST /api/notifications/dispatch-nearby` | Find recipients within 10 km and create/send alerts |
+| `POST /api/notifications/dispatch-nearby` | Admin-only; load an approved missing report and notify nearby users in the configured 5–10 km radius |
 
 ## Technology used
 
@@ -172,7 +174,7 @@ The repository currently has browser push subscription code but no service-worke
 | Map data | OpenStreetMap | Map tile provider and attribution |
 | Geocoding | Nominatim | Address search and reverse geocoding through Express |
 | Notifications | Web Push + VAPID | Server-side push attempts to saved browser subscriptions |
-| Browser capabilities | Geolocation, Service Worker, Push API | GPS and push subscription support; service-worker registration is not yet present |
+| Browser capabilities | Geolocation, Service Worker, Push API | GPS, browser push subscription, and background notification display |
 | Configuration | dotenv and `.env` | Local server and Firebase project configuration |
 
 ## Legacy, unused, or incomplete paths
@@ -183,7 +185,8 @@ These items exist in the repository but are not part of the primary runtime desc
 - Legacy SQL controllers, `server/config/db.ts`, MySQL seed data, JWT, and bcrypt code remain in the tree. They are not the active authentication or report store.
 - `src/services/api.ts` still contains legacy auth/report/admin client calls. `EditReportModal` calls the legacy `/api/reports` endpoint, which is not mounted; report edits should use the Firestore service to be fully connected.
 - `@supabase/supabase-js`, `@google/genai`, MySQL, bcrypt, JWT, Google Maps React packages, and Motion are present in package dependencies, but current application imports do not use Supabase, Gemini, MySQL-backed active routes, Google Maps React, or Motion.
-- VAPID keys enable server-side sending only after browser push subscriptions are available; the current repository still needs a registered service worker to receive background push events.
+- Background browser push requires VAPID keys and a user-approved browser subscription; the app registers `public/service-worker.js` for push display and report deep links.
+- The demo-user seeder creates test accounts only when explicitly run with Firebase Admin credentials and `DEMO_USER_PASSWORD`.
 
 ## Repository areas
 
@@ -196,6 +199,13 @@ src/
   services/                Firestore operations and HTTP API client
   lib/firebase.ts          Firebase Web SDK configuration
   types/                   Frontend data types
+
+public/
+  service-worker.js        Background push display and click handling
+  reunite-icon.svg         Browser notification icon
+
+scripts/
+  seed-demo-notification-users.ts  Create 20 demo notification recipients
 
 server/
   app.ts                   Express middleware and active API mounts

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import * as webPush from 'web-push';
-import { adminApp, AuthenticatedRequest, verifyToken } from '../middleware/auth.ts';
+import { adminApp, AuthenticatedRequest, requireAdmin, verifyToken } from '../middleware/auth.ts';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const router = Router();
@@ -11,7 +11,12 @@ const firestore = getFirestore(
 );
 const users = firestore.collection('users');
 const logs = firestore.collection('notificationLogs');
+const dispatches = firestore.collection('notificationDispatches');
 const vapidPublicKey = process.env.VAPID_PUBLIC_KEY || '';
+const requestedRadius = Number(process.env.NOTIFICATION_RADIUS_KM || 10);
+const notificationRadiusKm = Number.isFinite(requestedRadius)
+  ? Math.min(10, Math.max(5, requestedRadius))
+  : 10;
 
 if (vapidPublicKey && process.env.VAPID_PRIVATE_KEY) {
   webPush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:admin@reunite.org', vapidPublicKey, process.env.VAPID_PRIVATE_KEY);
@@ -29,11 +34,44 @@ function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): num
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-router.use(verifyToken);
-
 router.get('/vapid-public-key', (_req, res) => {
   res.json({ success: true, publicKey: vapidPublicKey || null });
 });
+
+// Approved report photos are already public case details. Serve data-URL photos from
+// the API so the push payload stays small enough for browser push services.
+router.get('/photo/:reportId', async (req, res) => {
+  try {
+    const report = await firestore.collection('reports').doc(req.params.reportId).get();
+    if (!report.exists || report.data()?.reportType !== 'missing' || report.data()?.status !== 'Missing') {
+      res.status(404).end();
+      return;
+    }
+
+    const photoUrl = String(report.data()?.photoUrl || '');
+    const inlineImage = photoUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([a-zA-Z0-9+/=\s]+)$/);
+    if (inlineImage) {
+      const bytes = Buffer.from(inlineImage[2].replace(/\s/g, ''), 'base64');
+      res.setHeader('Content-Type', inlineImage[1]);
+      res.setHeader('Content-Length', bytes.length);
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.send(bytes);
+      return;
+    }
+
+    const externalPhoto = new URL(photoUrl);
+    if (externalPhoto.protocol !== 'https:') {
+      res.status(404).end();
+      return;
+    }
+    res.redirect(302, externalPhoto.href);
+  } catch {
+    res.status(404).end();
+  }
+});
+
+router.use(verifyToken);
 
 router.get('/status', async (req: AuthenticatedRequest, res) => {
   try {
@@ -53,6 +91,7 @@ router.get('/status', async (req: AuthenticatedRequest, res) => {
         locationLabel: data.locationLabel ?? null,
         hasLocation: latitude !== null && longitude !== null,
         notificationsEnabled: data.notificationsEnabled !== false,
+        radiusKm: notificationRadiusKm,
         subscriptionCount: subscriptions.size,
         unreadCount: unread.docs.filter((item) => item.data().isRead !== true).length,
       },
@@ -67,16 +106,28 @@ router.get('/history', async (req: AuthenticatedRequest, res) => {
   try {
     const snap = await logs.where('userId', '==', uid(req)).limit(100).get();
     const notifications = snap.docs.map((item) => ({ id: item.id, ...item.data() }))
-      .sort((a: any, b: any) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      .sort((a: any, b: any) => {
+        const getTime = (value: any) => value?.toMillis?.() ?? new Date(value || 0).getTime();
+        return getTime(b.createdAt) - getTime(a.createdAt);
+      });
     res.json({
       success: true,
       notifications: notifications.map((item: any) => ({
         id: item.id,
         report_id: item.reportId,
-        reportName: item.reportName || 'Missing person report',
+        report_name: item.reportName || 'Missing person report',
+        report_photo_url: `/api/notifications/photo/${encodeURIComponent(item.reportId)}`,
+        report_location: item.reportLocation || '',
+        report_age: item.reportAge ?? null,
+        report_gender: item.reportGender ?? null,
+        report_date: item.reportDate || '',
+        report_time: item.reportTime || '',
+        clothing_description: item.clothingDescription || '',
+        additional_info: item.additionalInfo || '',
+        distance_km: Number(item.distanceKm || 0),
         message: item.message || '',
         is_read: Boolean(item.isRead),
-        createdAt: item.createdAt || null,
+        sent_at: item.createdAt?.toDate?.()?.toISOString?.() || item.createdAt || null,
       })),
       unreadCount: notifications.filter((item: any) => !item.isRead).length,
     });
@@ -188,28 +239,126 @@ router.get('/reports/:id', async (req: AuthenticatedRequest, res) => {
   }
 });
 
-router.post('/dispatch-nearby', async (req: AuthenticatedRequest, res) => {
-  const report = req.body || {};
-  const latitude = Number(report.latitude);
-  const longitude = Number(report.longitude);
-  if (!report.reportId || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-    res.status(400).json({ success: false, message: 'A report ID and valid coordinates are required.' });
+router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, res) => {
+  const reportId = String(req.body?.reportId || '').trim();
+  if (!reportId) {
+    res.status(400).json({ success: false, message: 'A report ID is required.' });
     return;
   }
+
+  const dispatchRef = dispatches.doc(reportId);
   try {
-    const profiles = await users.where('notificationsEnabled', '==', true).get();
-    const recipients = profiles.docs.filter((profile) => {
-      if (profile.id === uid(req)) return false;
-      const data = profile.data();
-      return Number.isFinite(data.latitude) && Number.isFinite(data.longitude) && distanceKm(latitude, longitude, data.latitude, data.longitude) <= 10;
+    const reportSnapshot = await firestore.collection('reports').doc(reportId).get();
+    if (!reportSnapshot.exists) {
+      res.status(404).json({ success: false, message: 'Report not found.' });
+      return;
+    }
+    const report = reportSnapshot.data()!;
+    if (report.reportType !== 'missing' || report.status !== 'Missing') {
+      res.status(409).json({ success: false, message: 'Nearby alerts can only be sent for an approved missing-person report.' });
+      return;
+    }
+
+    const latitude = Number(report.latitude);
+    const longitude = Number(report.longitude);
+    if (
+      !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+      latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180
+    ) {
+      res.status(400).json({ success: false, message: 'The approved report must have a valid last-known location.' });
+      return;
+    }
+
+    const claim = await firestore.runTransaction(async (transaction) => {
+      const previous = await transaction.get(dispatchRef);
+      if (previous.exists && previous.data()?.state === 'sent') {
+        return { state: 'sent' as const, data: previous.data() };
+      }
+      if (previous.exists && previous.data()?.state === 'processing') {
+        const startedAt = previous.data()?.startedAt?.toMillis?.() || 0;
+        if (Date.now() - startedAt < 5 * 60 * 1000) {
+          return { state: 'processing' as const, data: previous.data() };
+        }
+      }
+      transaction.set(dispatchRef, {
+        state: 'processing',
+        reportId,
+        startedAt: FieldValue.serverTimestamp(),
+        startedBy: uid(req),
+      });
+      return { state: 'claimed' as const, data: null };
     });
-    const payload = JSON.stringify({ title: 'Missing person reported nearby', body: `${report.name || 'A person'} was reported missing near ${report.location || 'your saved location'}.`, url: `/?reportId=${encodeURIComponent(String(report.reportId))}`, reportId: String(report.reportId) });
+
+    if (claim.state === 'sent') {
+      res.json({
+        success: true,
+        duplicate: true,
+        summary: {
+          matchedUsers: Number(claim.data?.matchedUsers || 0),
+          notificationsSent: Number(claim.data?.pushNotificationsSent || 0),
+          radiusKm: notificationRadiusKm,
+        },
+      });
+      return;
+    }
+    if (claim.state === 'processing') {
+      res.status(409).json({ success: false, message: 'Nearby notifications are already being sent for this report.' });
+      return;
+    }
+
+    const profiles = await users.where('notificationsEnabled', '==', true).get();
+    const recipients = profiles.docs.flatMap((profile) => {
+      const data = profile.data();
+      if (!Number.isFinite(data.latitude) || !Number.isFinite(data.longitude)) return [];
+      const distance = distanceKm(latitude, longitude, data.latitude, data.longitude);
+      return distance <= notificationRadiusKm ? [{ profile, data, distanceKm: Math.round(distance * 10) / 10 }] : [];
+    });
+
+    const personName = String(report.name || 'A person').slice(0, 150);
+    const personAge = Number.isFinite(Number(report.age)) ? Number(report.age) : null;
+    const personGender = String(report.gender || 'unknown').slice(0, 20);
+    const lastSeen = String(report.location || 'Location unavailable').slice(0, 300);
+    const reportDate = String(report.reportDate || '').slice(0, 30);
+    const reportTime = String(report.reportTime || '').slice(0, 30);
+    const clothing = String(report.clothingDescription || '').slice(0, 400);
+    const additionalInfo = String(report.additionalInfo || '').slice(0, 300);
+    const detailParts = [
+      `${personName}, age ${personAge ?? 'unknown'}, ${personGender.toLowerCase()}`,
+      `Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}`,
+      clothing ? `Wearing: ${clothing}` : '',
+      additionalInfo ? additionalInfo : '',
+    ].filter(Boolean);
+    const payload = JSON.stringify({
+      title: `Missing person nearby: ${personName}`,
+      body: detailParts.join('. '),
+      image: `/api/notifications/photo/${encodeURIComponent(reportId)}`,
+      url: `/?reportId=${encodeURIComponent(reportId)}`,
+      reportId,
+    });
+
     let pushCount = 0;
     for (const recipient of recipients) {
-      const data = recipient.data();
-      const userLogs = await logs.add({ userId: recipient.id, reportId: String(report.reportId), reportName: report.name || 'Missing person report', message: `A missing person was reported within 10 km of ${data.locationLabel || 'your saved location'}.`, isRead: false, createdAt: new Date().toISOString() });
-      void userLogs;
-      const subscriptions = await recipient.ref.collection('pushSubscriptions').get();
+      const profile = recipient.profile;
+      const message = `${personName}, age ${personAge ?? 'unknown'}, ${personGender}, was reported missing ${recipient.distanceKm} km from ${recipient.data.locationLabel || 'your saved location'}. Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}.${clothing ? ` Clothing: ${clothing}.` : ''}${additionalInfo ? ` ${additionalInfo}` : ''}`;
+      const notificationRef = logs.doc(`${reportId}_${profile.id}`);
+      const previousNotification = await notificationRef.get();
+      if (!previousNotification.exists) await notificationRef.set({
+        userId: profile.id,
+        reportId,
+        reportName: personName,
+        reportLocation: lastSeen,
+        reportAge: personAge,
+        reportGender: personGender,
+        reportDate,
+        reportTime,
+        clothingDescription: clothing,
+        additionalInfo,
+        distanceKm: recipient.distanceKm,
+        message,
+        isRead: false,
+        createdAt: FieldValue.serverTimestamp(),
+      });
+      const subscriptions = await profile.ref.collection('pushSubscriptions').get();
       for (const subscription of subscriptions.docs) {
         try {
           await webPush.sendNotification(subscription.data() as webPush.PushSubscription, payload);
@@ -220,9 +369,26 @@ router.post('/dispatch-nearby', async (req: AuthenticatedRequest, res) => {
         }
       }
     }
-    res.json({ success: true, summary: { matchedUsers: recipients.length, notificationsSent: pushCount } });
+
+    await dispatchRef.set({
+      state: 'sent',
+      reportId,
+      radiusKm: notificationRadiusKm,
+      matchedUsers: recipients.length,
+      pushNotificationsSent: pushCount,
+      completedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    res.json({
+      success: true,
+      summary: {
+        matchedUsers: recipients.length,
+        notificationsSent: pushCount,
+        radiusKm: notificationRadiusKm,
+      },
+    });
   } catch (error) {
     console.error('Nearby notification dispatch failed:', error);
+    await dispatchRef.set({ state: 'failed', failedAt: FieldValue.serverTimestamp() }, { merge: true }).catch(() => {});
     res.status(500).json({ success: false, message: 'Could not dispatch nearby alerts.' });
   }
 });

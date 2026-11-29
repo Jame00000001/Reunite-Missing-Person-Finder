@@ -290,7 +290,7 @@ export const api = {
     subscribe: async (subscription: unknown) => (await fetch(`${API_BASE}/notifications/subscribe`, { method: 'POST', headers: await getHeaders(true), body: JSON.stringify(subscription) })).json(),
     unsubscribe: async (endpoint?: string) => (await fetch(`${API_BASE}/notifications/subscribe`, { method: 'DELETE', headers: await getHeaders(true), body: JSON.stringify({ endpoint }) })).json(),
     markRead: async (id?: string) => (await fetch(id ? `${API_BASE}/notifications/${encodeURIComponent(id)}/read` : `${API_BASE}/notifications/read-all`, { method: 'PATCH', headers: await getHeaders(true) })).json(),
-    dispatchNearby: async (data: unknown) => (await fetch(`${API_BASE}/notifications/dispatch-nearby`, { method: 'POST', headers: await getHeaders(true), body: JSON.stringify(data) })).json(),
+    dispatchNearby: async (data: { reportId: string }) => (await fetch(`${API_BASE}/notifications/dispatch-nearby`, { method: 'POST', headers: await getHeaders(true), body: JSON.stringify(data) })).json(),
   },
 
   maps: {

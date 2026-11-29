@@ -99,6 +99,18 @@ FIRESTORE_DATABASE_ID="(default)"
 
 The Express API uses the Firebase Admin SDK for token verification and notification storage. For local development, create a service account key from **Project settings → Service accounts**, store the JSON file outside this repository, and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path. In Google-hosted environments, use Application Default Credentials instead. Never commit the service-account JSON file.
 
+### Nearby approved-report notifications
+
+When an administrator approves a **missing** report, Reunite adds a detailed alert to every opted-in user inbox whose saved location is within the configured radius. The default radius is 10 km; set `NOTIFICATION_RADIUS_KM` to any value from 5 to 10 in `.env`. The alert includes the person’s photo, age, gender, last-seen location and time, clothing description, and distance. Browser push also shows the photo when the user has enabled push on a device. The notification history remains available in the app even when browser push is not configured.
+
+To create 20 demo Firebase Authentication accounts and matching Firestore location profiles around Dhaka, set a temporary `DEMO_USER_PASSWORD` (at least six characters) and run:
+
+```bash
+npm run seed:demo-users
+```
+
+The demo logins are `demo.neighbor01@reunite.test` through `demo.neighbor20@reunite.test`; all use the password supplied in `DEMO_USER_PASSWORD`. The script requires the Firebase Admin credentials described above. These are test accounts, not real community members. They receive in-app alerts based on their saved sample locations. To test background push, sign in to a demo account on a browser, set a location, enable browser push, and configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` in `.env`. Push requires localhost or HTTPS and browser notification permission.
+
 Restart `npm run dev` after changing `.env`. The Firebase project ID and Firestore database ID must match between the web app and Express server.
 
 ⸻

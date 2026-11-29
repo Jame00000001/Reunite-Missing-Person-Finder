@@ -148,7 +148,7 @@ export const LocationNotificationModal: React.FC<
       updateUser(updatedUser);
       if (syncRes.success) {
         setFeedback(
-          'Your location and 10 km nearby alert preferences have been saved.'
+          `Your location and ${status?.radiusKm || 10} km nearby alert preferences have been saved.`
         );
       } else {
         setFeedback('Location saved to your profile.');
@@ -163,6 +163,10 @@ export const LocationNotificationModal: React.FC<
 
   const handleEnableBrowserPush = async () => {
     if (!user) return;
+    if (!hasLocation) {
+      setError('Save your alert location before enabling browser push.');
+      return;
+    }
     setError(null);
     setFeedback(null);
     setIsTogglingPush(true);
@@ -193,7 +197,7 @@ export const LocationNotificationModal: React.FC<
         updateUser(updatedUser);
         setNotificationsEnabled(true);
         setFeedback(
-          'Browser push notifications are active! You will receive instant alerts for missing person reports within 10 km.'
+          `Browser push notifications are active! You will receive alerts for approved missing-person reports within ${status?.radiusKm || 10} km.`
         );
         await loadData();
       } else {
@@ -270,10 +274,10 @@ export const LocationNotificationModal: React.FC<
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black tracking-tight">
-                Nearby Alerts & Location (10 km Radius)
+                Nearby Alerts & Location ({status?.radiusKm || 10} km Radius)
               </h2>
               <p className="text-xs text-slate-300">
-                Receive instant notifications if someone is reported missing within 10 km
+                Receive notifications after an administrator approves a missing-person report within your saved radius
               </p>
             </div>
           </div>
@@ -365,7 +369,7 @@ export const LocationNotificationModal: React.FC<
                   </h3>
                   {hasLocation && (
                     <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                      10 km Radius Active
+                      {status?.radiusKm || 10} km Radius Active
                     </span>
                   )}
                 </div>
@@ -416,7 +420,7 @@ export const LocationNotificationModal: React.FC<
                       No nearby missing person alerts yet.
                     </p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Save your location above to automatically receive alerts within 10 km.
+                      Save your location above to receive nearby alerts after report approval.
                     </p>
                   </div>
                 ) : (
@@ -452,8 +456,24 @@ export const LocationNotificationModal: React.FC<
                           <p className="text-[11px] text-slate-600 truncate mt-0.5">
                             Last seen: {item.report_location}
                           </p>
+                          <p className="text-[10px] text-slate-500 truncate mt-0.5">
+                            {item.report_age !== null ? `${item.report_age} years` : 'Age unavailable'}
+                            {item.report_gender ? ` · ${item.report_gender}` : ''}
+                            {item.report_date ? ` · ${item.report_date}` : ''}
+                            {item.report_time ? ` ${item.report_time}` : ''}
+                          </p>
+                          {item.clothing_description && (
+                            <p className="text-[10px] text-slate-500 truncate mt-0.5">
+                              Wearing: {item.clothing_description}
+                            </p>
+                          )}
+                          {item.additional_info && (
+                            <p className="text-[10px] text-slate-500 truncate mt-0.5">
+                              {item.additional_info}
+                            </p>
+                          )}
                           <p className="text-[10px] text-slate-400 mt-0.5">
-                            {new Date(item.sent_at).toLocaleString()}
+                            {item.sent_at ? new Date(item.sent_at).toLocaleString() : 'Just now'}
                           </p>
                         </div>
                         <ExternalLink className="w-4 h-4 text-blue-600 shrink-0" />

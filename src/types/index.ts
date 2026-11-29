@@ -56,6 +56,7 @@ export type NotificationStatus = {
   latitude: number | null;
   longitude: number | null;
   unreadCount: number;
+  radiusKm?: number;
   pushSupported?: boolean;
   pushSubscribed?: boolean;
 };
@@ -63,11 +64,18 @@ export type NotificationStatus = {
 export interface NotificationLogItem {
   id: string;
   report_id: string;
-  reportName?: string;
-  reportType?: ReportType;
-  status?: string;
+  report_name: string;
+  report_photo_url: string;
+  report_location: string;
+  report_age: number | null;
+  report_gender: string;
+  report_date: string;
+  report_time: string;
+  clothing_description: string;
+  additional_info: string;
+  distance_km: number;
+  sent_at: string;
   message?: string;
-  createdAt?: string;
   is_read?: boolean;
 }
 

@@ -13,7 +13,7 @@ import { EditReportModal } from './components/EditReportModal.tsx';
 import { AuthModal } from './components/AuthModal.tsx';
 import { LocationNotificationModal } from './components/LocationNotificationModal.tsx';
 import { FilterState } from './components/SearchFilters.tsx';
-import { Report, DashboardStats, NearbyAlertSummary } from './types/index.ts';
+import { Report, DashboardStats } from './types/index.ts';
 import { api } from './services/api.ts';
 import {
   getPublicReportsFromFirestore,
@@ -199,16 +199,12 @@ function MainAppContent() {
     setAuthModalOpen(true);
   };
 
-  const handleReportSubmitted = (alertSummary?: NearbyAlertSummary) => {
+  const handleReportSubmitted = () => {
     fetchReports();
     fetchStats();
     fetchAlertUnreadCount();
-    if (alertSummary && alertSummary.matchedUsers > 0) {
-      setSubmissionNotice(
-        `Report submitted! ${alertSummary.matchedUsers} nearby registered user(s) within 10 km have been alerted.`
-      );
-      window.setTimeout(() => setSubmissionNotice(null), 8000);
-    }
+    setSubmissionNotice('Report submitted for administrator review. Nearby users will be alerted after approval.');
+    window.setTimeout(() => setSubmissionNotice(null), 8000);
   };
 
   const handleFilterChange = (newFilters: Partial<FilterState>) => {

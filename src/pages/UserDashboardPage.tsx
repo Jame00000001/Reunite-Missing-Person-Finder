@@ -245,7 +245,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <span>10 km Nearby Missing Person Alerts</span>
+                <span>Nearby Missing Person Alerts</span>
                 {unreadAlertsCount > 0 && (
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white">
                     {unreadAlertsCount} New
@@ -258,7 +258,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                       user.location_label ||
                       `${Number(user.latitude).toFixed(4)}, ${Number(user.longitude).toFixed(4)}`
                     }`
-                  : 'Set your current location to receive instant push alerts whenever someone goes missing within 10 km.'}
+                  : 'Set your location and enable alerts to hear when an administrator approves a nearby missing-person report.'}
               </p>
             </div>
           </div>

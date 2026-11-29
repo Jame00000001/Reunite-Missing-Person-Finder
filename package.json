@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "server": "tsx server/index.ts",
+    "seed:demo-users": "tsx scripts/seed-demo-notification-users.ts",
     "client": "vite --port=3000 --host=0.0.0.0",
     "start": "tsx server/index.ts",
     "build": "vite build",

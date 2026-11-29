@@ -21,6 +21,7 @@ import {
 import { Report, User, ReportStatus } from '../types/index.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { BOOTSTRAPPED_ADMIN_EMAIL, firebaseConfig, firestoreDatabaseId } from '../lib/firebase.ts';
+import { api } from '../services/api.ts';
 import {
   getAllReportsAdminFromFirestore,
   getAllUsersFromFirestore,
@@ -104,6 +105,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   const handleStatusChange = async (id: string, newStatus: ReportStatus, note?: string) => {
     setErrorBanner(null);
     try {
+      const reportBeingUpdated = reports.find((report) => report.id === id);
       await updateReportInFirestore(
         id,
         {
@@ -112,9 +114,26 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         },
         true
       );
-      setStatusChangeFeedback(`Report #${id.slice(0, 8)} status changed to "${newStatus}"!`);
+
+      let feedback = `Report #${id.slice(0, 8)} status changed to "${newStatus}".`;
+      let notificationErrorMessage: string | null = null;
+      if (newStatus === 'Missing' && reportBeingUpdated?.report_type === 'missing') {
+        try {
+          const dispatch = await api.notifications.dispatchNearby({ reportId: id });
+          if (!dispatch.success) throw new Error(dispatch.message || 'Notification dispatch failed.');
+          feedback = `Report approved. Detailed alerts were added to ${dispatch.summary?.matchedUsers ?? 0} user inbox(es) within ${dispatch.summary?.radiusKm ?? 10} km; browser push sent to ${dispatch.summary?.notificationsSent ?? 0} device(s).`;
+        } catch (notificationError: any) {
+          notificationErrorMessage = notificationError?.message || 'please retry approval.';
+          feedback = `Report #${id.slice(0, 8)} was approved. Nearby alerts need a retry.`;
+        }
+      }
+
+      setStatusChangeFeedback(feedback);
       await fetchAdminData();
       if (onDataChanged) onDataChanged();
+      if (notificationErrorMessage) {
+        setErrorBanner(`Report approved, but nearby notifications could not be sent: ${notificationErrorMessage}`);
+      }
       setTimeout(() => setStatusChangeFeedback(null), 4000);
     } catch (err: any) {
       setErrorBanner(err?.message || 'Failed to update case status.');
