@@ -75,9 +75,9 @@ export const ReportCard: React.FC<ReportCardProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all duration-200 group">
+    <article className="bg-white rounded-[22px] border border-slate-200/80 overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:shadow-slate-900/8 hover:-translate-y-1 transition-all duration-300 group">
       {/* Image Container */}
-      <div className="relative aspect-4/3 w-full bg-slate-100 overflow-hidden">
+      <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
         <img
           src={report.photo_url}
           alt={report.name || 'Person Photo'}
@@ -134,20 +134,20 @@ export const ReportCard: React.FC<ReportCardProps> = ({
       </div>
 
       {/* Card Content Body */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+      <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
           {/* Name & Demographic info */}
           <div className="mb-2.5">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 line-clamp-1 group-hover:text-blue-600 transition-colors">
               {report.name || (isMissing ? 'Unknown Name' : 'Unidentified Person')}
             </h3>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-[13px] text-slate-500 font-medium">
               {report.gender} • {report.age} Years Old
             </p>
           </div>
 
           {/* Location Details */}
-          <div className="flex items-start gap-1.5 text-xs text-slate-700 font-medium bg-slate-50 p-2.5 rounded-lg border border-slate-100 mb-2.5">
+          <div className="flex items-start gap-2 text-xs text-slate-700 font-medium bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3">
             <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
             <span className="line-clamp-2">
               <strong className="text-slate-900">{isMissing ? 'Last Seen:' : 'Found At:'}</strong>{' '}
@@ -157,7 +157,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
 
           {/* Clothing or snippet */}
           {report.clothing_description && (
-            <p className="text-xs text-slate-600 line-clamp-2 mb-2.5 bg-amber-50/80 text-amber-950 p-2 rounded-lg border border-amber-200/60">
+          <p className="text-xs text-slate-600 line-clamp-2 mb-3 bg-amber-50/70 text-amber-950 p-3 rounded-xl border border-amber-100">
               <strong className="text-amber-900 font-semibold">Clothing:</strong> {report.clothing_description}
             </p>
           )}
@@ -171,9 +171,9 @@ export const ReportCard: React.FC<ReportCardProps> = ({
         </div>
 
         {/* Card Actions Footer */}
-        <div className="pt-3 border-t border-slate-100 mt-1 space-y-2">
+        <div className="pt-4 border-t border-slate-100 mt-2 space-y-2.5">
           {/* Guardian / Finder Contact Quick Bar */}
-          <div className="flex items-center justify-between text-xs bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+          <div className="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
             <span className="text-slate-500 font-medium truncate">
               {isMissing ? 'Guardian:' : 'Finder:'}
             </span>
@@ -193,7 +193,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
           <div className="grid grid-cols-2 gap-2 pt-0.5">
             <button
               onClick={() => onViewDetails(report)}
-              className="w-full py-2 px-3 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 flex items-center justify-center gap-1.5 transition-colors"
             >
               <Eye className="w-3.5 h-3.5 text-slate-500" />
               <span>Full Details</span>
@@ -202,7 +202,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
             {onPrintPoster ? (
               <button
                 onClick={() => onPrintPoster(report)}
-                className="w-full py-2 px-3 rounded-lg text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-100 flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Printer className="w-3.5 h-3.5 text-rose-600" />
                 <span>Flyer / Poster</span>
@@ -210,7 +210,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
             ) : (
               <a
                 href={`tel:${report.contact_phone}`}
-                className="w-full py-2 px-3 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+                className="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-1.5 transition-colors shadow-sm"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Now</span>
@@ -219,6 +219,6 @@ export const ReportCard: React.FC<ReportCardProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };

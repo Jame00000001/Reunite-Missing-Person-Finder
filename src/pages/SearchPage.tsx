@@ -39,14 +39,15 @@ export const SearchPage: React.FC<SearchPageProps> = ({
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-8 animate-in">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Search Missing & Found Persons Directory
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-blue-700 mb-2">Community case directory</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+            Find a person
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm sm:text-base text-slate-500 mt-2">
             Filter by name, age, gender, location, status, or report type
           </p>
         </div>
@@ -55,7 +56,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={onOpenReportMissing}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-700 bg-white hover:bg-rose-50 border border-rose-200 flex items-center gap-1.5 transition-colors shadow-sm"
           >
             <AlertCircle className="w-4 h-4 text-rose-600" />
             <span>Report Missing</span>
@@ -63,7 +64,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
 
           <button
             onClick={onOpenReportFound}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-white hover:bg-emerald-50 border border-emerald-200 flex items-center gap-1.5 transition-colors shadow-sm"
           >
             <PlusCircle className="w-4 h-4 text-emerald-600" />
             <span>Report Found</span>
@@ -112,7 +113,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filteredReports.map((report) => (
             <ReportCard
               key={report.id}

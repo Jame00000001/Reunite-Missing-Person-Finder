@@ -152,7 +152,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-md mx-auto my-12 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-xl space-y-6">
+      <div className="max-w-md mx-auto my-12 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/10 space-y-6 animate-in">
         <div className="text-center space-y-3">
           <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto shadow-inner">
             <ShieldCheck className="w-9 h-9" />
@@ -236,10 +236,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-7 animate-in">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      <div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white rounded-[28px] p-7 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
+        <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl pointer-events-none" />
+        <div className="relative">
           <div className="flex items-center gap-2 mb-1">
             <ShieldCheck className="w-5 h-5 text-purple-400" />
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/30 text-purple-300 border border-purple-400/40">
@@ -254,7 +255,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex flex-wrap items-center gap-2">
           {reports.length === 0 && !isLoading && (
             <button
               onClick={handleLoadSampleCases}
@@ -297,46 +298,46 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 text-center shadow-sm">
           <span className="text-[11px] font-bold text-slate-500 block">Total Reports</span>
           <span className="text-2xl font-black text-slate-900">{reports.length}</span>
         </div>
 
-        <div className="bg-amber-50 p-4 rounded-xl border border-amber-300 text-center shadow-xs">
+        <div className="bg-amber-50/80 p-5 rounded-2xl border border-amber-200 text-center shadow-sm">
           <span className="text-[11px] font-bold text-amber-800 block">Pending Review</span>
           <span className="text-2xl font-black text-amber-700">{pendingReports.length}</span>
         </div>
 
-        <div className="bg-rose-50 p-4 rounded-xl border border-rose-200 text-center shadow-xs">
+        <div className="bg-rose-50/80 p-5 rounded-2xl border border-rose-200 text-center shadow-sm">
           <span className="text-[11px] font-bold text-rose-700 block">Active Missing</span>
           <span className="text-2xl font-black text-rose-600">
             {reports.filter((r) => r.status === 'Missing').length}
           </span>
         </div>
 
-        <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-200 text-center shadow-xs">
+        <div className="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-200 text-center shadow-sm">
           <span className="text-[11px] font-bold text-emerald-700 block">Found</span>
           <span className="text-2xl font-black text-emerald-600">
             {reports.filter((r) => r.status === 'Found').length}
           </span>
         </div>
 
-        <div className="bg-teal-50 p-4 rounded-xl border border-teal-200 text-center shadow-xs">
+        <div className="bg-teal-50/80 p-5 rounded-2xl border border-teal-200 text-center shadow-sm">
           <span className="text-[11px] font-bold text-teal-700 block">Reunited</span>
           <span className="text-2xl font-black text-teal-600">
             {reports.filter((r) => r.status === 'Reunited').length}
           </span>
         </div>
 
-        <div className="bg-indigo-50 p-4 rounded-xl border border-indigo-200 text-center shadow-xs">
+        <div className="bg-indigo-50/80 p-5 rounded-2xl border border-indigo-200 text-center shadow-sm">
           <span className="text-[11px] font-bold text-indigo-700 block">Registered Users</span>
           <span className="text-2xl font-black text-indigo-600">{users.length}</span>
         </div>
       </div>
 
       {/* Admin Tab Navigation */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-1.5 flex flex-wrap gap-1 shadow-xs">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-1.5 flex flex-wrap gap-1 shadow-sm">
         <button
           onClick={() => setActiveTab('pending')}
           className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${

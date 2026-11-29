@@ -220,7 +220,7 @@ function MainAppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
       <Navbar
         currentTab={currentTab}
         setCurrentTab={(tab) => setCurrentTab(tab as any)}

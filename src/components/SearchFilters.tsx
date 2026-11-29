@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, RotateCcw, SlidersHorizontal, MapPin, Tag } from 'lucide-react';
+import { Search, RotateCcw, MapPin, Tag } from 'lucide-react';
 
 export interface FilterState {
   search: string;
@@ -32,9 +32,9 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
     Boolean(filters.location);
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-5 mb-6">
+    <div className="bg-white rounded-[22px] border border-slate-200/80 shadow-sm p-4 sm:p-6 mb-7">
       {/* Top Main Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-4">
+      <div className="flex flex-col sm:flex-row gap-3 mb-5">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -42,7 +42,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
             placeholder="Search by person name, clothing, landmark, or description..."
             value={filters.search}
             onChange={(e) => onFilterChange({ search: e.target.value })}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
+            className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
           />
         </div>
 
@@ -53,19 +53,19 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
             placeholder="Filter by city / area..."
             value={filters.location}
             onChange={(e) => onFilterChange({ location: e.target.value })}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
+            className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
           />
         </div>
       </div>
 
       {/* Report Type Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center gap-2 mb-5 pb-5 border-b border-slate-100">
         <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1 flex items-center gap-1">
           <Tag className="w-3.5 h-3.5" /> Type:
         </span>
         <button
           onClick={() => onFilterChange({ type: 'all' })}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             filters.type === 'all'
               ? 'bg-slate-900 text-white shadow-xs'
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -75,7 +75,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
         </button>
         <button
           onClick={() => onFilterChange({ type: 'missing' })}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             filters.type === 'missing'
               ? 'bg-rose-600 text-white shadow-xs'
               : 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
@@ -85,7 +85,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
         </button>
         <button
           onClick={() => onFilterChange({ type: 'found' })}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             filters.type === 'found'
               ? 'bg-emerald-600 text-white shadow-xs'
               : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
@@ -103,7 +103,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <select
             value={filters.status}
             onChange={(e) => onFilterChange({ status: e.target.value })}
-            className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
+          className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
             <option value="all">All Statuses</option>
             <option value="Missing">Active Missing</option>
@@ -119,7 +119,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <select
             value={filters.gender}
             onChange={(e) => onFilterChange({ gender: e.target.value })}
-            className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
+          className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
             <option value="all">All Genders</option>
             <option value="Male">Male</option>
@@ -134,7 +134,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <select
             value={filters.ageCategory}
             onChange={(e) => onFilterChange({ ageCategory: e.target.value })}
-            className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
+          className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
             <option value="all">All Ages</option>
             <option value="child">Child (0 - 12 yrs)</option>
@@ -149,7 +149,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           {isFiltered ? (
             <button
               onClick={onReset}
-              className="w-full p-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-lg font-bold hover:bg-rose-100 flex items-center justify-center gap-1 transition-colors"
+              className="w-full p-2.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl font-bold hover:bg-rose-100 flex items-center justify-center gap-1 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>

@@ -105,7 +105,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
   if (isAdmin) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-4">
+      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 text-center space-y-4">
         <div className="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
@@ -117,7 +117,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
   if (!isUser) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-4">
+      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 text-center space-y-4">
         <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
@@ -159,10 +159,11 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-7 animate-in">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
+      <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white rounded-[28px] p-7 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
+        <div className="relative">
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">
               User Dashboard
@@ -178,7 +179,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap gap-2.5">
+        <div className="relative flex flex-wrap gap-2.5">
           <button
             onClick={onOpenReportMissing}
             className="px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-rose-600/25 transition-all"
@@ -277,31 +278,31 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
       )}
 
       {/* User Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 text-center shadow-sm">
           <span className="text-xs font-bold text-slate-500 block">Total Reports</span>
           <span className="text-2xl font-black text-slate-900">{totalUserReports}</span>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-amber-200 text-center shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-amber-200/80 text-center shadow-sm">
           <span className="text-xs font-bold text-amber-600 block">Under Review</span>
           <span className="text-2xl font-black text-amber-600">{pendingCount}</span>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-rose-200 text-center shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-rose-200/80 text-center shadow-sm">
           <span className="text-xs font-bold text-rose-600 block">Active Missing</span>
           <span className="text-2xl font-black text-rose-600">{missingCount}</span>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-emerald-200 text-center shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-200/80 text-center shadow-sm">
           <span className="text-xs font-bold text-emerald-600 block">Found</span>
           <span className="text-2xl font-black text-emerald-600">{foundCount}</span>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-teal-200 text-center shadow-xs col-span-2 sm:col-span-1">
+        <div className="bg-white p-5 rounded-2xl border border-teal-200/80 text-center shadow-sm col-span-2 sm:col-span-1">
           <span className="text-xs font-bold text-teal-600 block">Reunited</span>
           <span className="text-2xl font-black text-teal-600">{reunitedCount}</span>
         </div>
       </div>
 
       {/* Reports Table / List Section */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 className="font-black text-lg text-slate-900">Your Submitted Case Reports</h3>
