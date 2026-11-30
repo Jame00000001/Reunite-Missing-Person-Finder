@@ -6,7 +6,7 @@ import firebaseConfig from '../firebase-applet-config.json';
 
 const demoPassword = process.env.DEMO_USER_PASSWORD;
 if (!demoPassword || demoPassword.length < 6) {
-  throw new Error('Set DEMO_USER_PASSWORD to a value with at least 6 characters before seeding demo users.');
+  throw new Error('Add DEMO_USER_PASSWORD="your-demo-only-password" to .env (minimum 6 characters), then rerun npm run seed:demo-users.');
 }
 
 const adminAuth = getAuth(adminApp);
@@ -56,7 +56,7 @@ async function getOrCreateDemoUser(index: number) {
     role: 'user',
     latitude: location.latitude,
     longitude: location.longitude,
-    locationLabel: `Demo location ${sequence}, Dhaka`,
+    locationLabel: 'Dhaka, Bangladesh',
     notificationsEnabled: true,
     locationUpdatedAt: FieldValue.serverTimestamp(),
     ...(existingProfile.exists ? {} : { createdAt: FieldValue.serverTimestamp() }),

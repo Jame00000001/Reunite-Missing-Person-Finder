@@ -79,31 +79,84 @@ npx firebase-tools deploy --only auth,firestore:rules --project reunite-missing-
 
 When prompted, choose the same Firebase project configured below. The deployment enables Email/Password and Google providers and installs rules that protect pending reports and require verified accounts.
 
-### 4. Set local Firebase values
+### 4. Copy the Firebase Web App configuration into `.env`
 
-Copy `.env.example` to `.env`, then set these values from the Firebase web app configuration and database:
+Copy `.env.example` to `.env` if you have not already:
+
+```bash
+cp .env.example .env
+```
+
+In Firebase Console, open **Project settings → General → Your apps → your Web app → SDK setup and configuration → Config**. Copy values from the `firebaseConfig` object into the matching `.env` variables:
+
+| Firebase config property | `.env` variable |
+|---|---|
+| `apiKey` | `VITE_FIREBASE_API_KEY` |
+| `authDomain` | `VITE_FIREBASE_AUTH_DOMAIN` |
+| `projectId` | `VITE_FIREBASE_PROJECT_ID` and `FIREBASE_PROJECT_ID` |
+| `appId` | `VITE_FIREBASE_APP_ID` |
+| `messagingSenderId` | `VITE_FIREBASE_MESSAGING_SENDER_ID` |
+| `storageBucket` | `VITE_FIREBASE_STORAGE_BUCKET` |
+| `measurementId` (if shown) | `VITE_FIREBASE_MEASUREMENT_ID` |
+
+Do not paste the whole JavaScript object into one variable. Copy each value separately and keep the quote marks. Firebase's web config is intended for the browser; the Admin service account below is a separate, private credential. See [Firebase's web setup guide](https://firebase.google.com/docs/web/setup).
+
+For this repository, `firebase.json` selects the `(default)` Firestore database. Set both database variables to that exact value:
 
 ```dotenv
-VITE_FIREBASE_API_KEY="your-web-api-key"
-VITE_FIREBASE_AUTH_DOMAIN="your-project.firebaseapp.com"
-VITE_FIREBASE_PROJECT_ID="your-project-id"
-VITE_FIREBASE_APP_ID="your-web-app-id"
-VITE_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
-VITE_FIREBASE_STORAGE_BUCKET="your-project.firebasestorage.app"
 VITE_FIRESTORE_DATABASE_ID="(default)"
-FIREBASE_PROJECT_ID="your-project-id"
 FIRESTORE_DATABASE_ID="(default)"
 ```
 
-`VITE_FIREBASE_*` values are public web-app configuration. Never put Firebase Admin service-account JSON, private keys, or Supabase service-role keys in a `VITE_` variable. The app falls back to `firebase-applet-config.json` when a corresponding `VITE_` value is blank.
+If you deliberately created a named Firestore database, put its exact database ID in both variables and update `firebase.json` to match.
 
-The Express API uses the Firebase Admin SDK for token verification and notification storage. For local development, create a service account key from **Project settings → Service accounts**, store the JSON file outside this repository, and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path. In Google-hosted environments, use Application Default Credentials instead. Never commit the service-account JSON file.
+### 5. Download the Firebase Admin service account for the server
+
+This project’s Express API verifies Firebase login tokens and sends/stores nearby notifications with the Firebase Admin SDK. The Web App config above is not sufficient for those server operations.
+
+1. In Firebase Console open **Project settings → Service accounts**.
+2. Select **Firebase Admin SDK**, click **Generate new private key**, and confirm the download.
+3. Move the downloaded JSON file outside the repository, for example to `~/.config/reunite/firebase-admin.json`.
+4. Add its absolute path to `.env` (use your actual username and file location):
+
+```dotenv
+GOOGLE_APPLICATION_CREDENTIALS="/Users/your-mac-username/.config/reunite/firebase-admin.json"
+```
+
+Keep this JSON file private. Do not paste its contents into `.env`, do not place it in a `VITE_` variable, and do not commit it. The `.env` file is git-ignored. On Google-hosted deployments, use the host's Application Default Credentials instead of downloading a key. See [Firebase Admin SDK setup](https://firebase.google.com/docs/admin/setup).
+
+### 6. Configure browser push and the nearby radius
+
+VAPID keys are **not copied from Firebase** in this project. They are generated for the `web-push` library. In the project terminal run:
+
+```bash
+npx web-push generate-vapid-keys
+```
+
+Copy the generated **Public Key** and **Private Key** into `.env`; set the subject to an email address you control:
+
+```dotenv
+VAPID_PUBLIC_KEY="paste-the-generated-public-key"
+VAPID_PRIVATE_KEY="paste-the-generated-private-key"
+VAPID_SUBJECT="mailto:your-email@example.com"
+NOTIFICATION_RADIUS_KM="10"
+```
+
+Use the same key pair for this app. Never publish or share `VAPID_PRIVATE_KEY`. `NOTIFICATION_RADIUS_KM` can be set from `5` to `10`; it defaults to `10` and the server clamps out-of-range values. Users must save an alert location and enable notifications; background push also requires browser permission and an HTTPS site (localhost is allowed for development).
+
+Your existing `.env` already has the Firebase Web App values and VAPID variables. Add `NOTIFICATION_RADIUS_KM="10"`. The Firebase Admin credential path is currently missing: add `GOOGLE_APPLICATION_CREDENTIALS` after downloading the service-account JSON as described above. Restart the development server after editing `.env`.
 
 ### Nearby approved-report notifications
 
-When an administrator approves a **missing** report, Reunite adds a detailed alert to every opted-in user inbox whose saved location is within the configured radius. The default radius is 10 km; set `NOTIFICATION_RADIUS_KM` to any value from 5 to 10 in `.env`. The alert includes the person’s photo, age, gender, last-seen location and time, clothing description, and distance. Browser push also shows the photo when the user has enabled push on a device. The notification history remains available in the app even when browser push is not configured.
+When an administrator approves a **missing** report, Reunite adds a detailed alert to every opted-in user inbox whose saved location is within the configured radius. The alert includes the person’s photo, age, gender, last-seen location and time, clothing description, and distance. Browser push also shows the photo when the user has enabled push on a device. The notification history remains available in the app even when browser push is not configured.
 
-To create 20 demo Firebase Authentication accounts and matching Firestore location profiles around Dhaka, set a temporary `DEMO_USER_PASSWORD` (at least six characters) and run:
+To create 20 demo Firebase Authentication accounts and matching Firestore location profiles around Dhaka, add a temporary demo-only password to `.env` (at least six characters):
+
+```dotenv
+DEMO_USER_PASSWORD="choose-a-temporary-demo-password"
+```
+
+Then run:
 
 ```bash
 npm run seed:demo-users

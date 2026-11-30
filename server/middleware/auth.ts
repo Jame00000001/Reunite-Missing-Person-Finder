@@ -46,33 +46,49 @@ export const verifyToken = async (
   }
 
   const token = authHeader.split(' ')[1];
+  let decoded;
   try {
-    const decoded = await adminAuth.verifyIdToken(token);
-    const isBootstrappedAdmin =
-      Boolean(decoded.email_verified) &&
-      decoded.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
-    const isAdmin = isBootstrappedAdmin ||
-      (await adminFirestore.collection('admins').doc(decoded.uid).get()).exists;
-    req.firebaseUser = {
-      uid: decoded.uid,
-      email: decoded.email,
-      emailVerified: Boolean(decoded.email_verified),
-    };
-    req.user = {
-      id: Number(decoded.id ?? 0),
-      email: decoded.email ?? '',
-      name: decoded.name ?? '',
-      // Firebase client users cannot grant themselves admin through a profile field
-      // or an arbitrary token claim; match the Firestore Rules admin sources.
-      role: isAdmin ? 'admin' : 'user',
-    };
-    next();
-  } catch {
+    decoded = await adminAuth.verifyIdToken(token);
+  } catch (error: any) {
+    console.error('Firebase ID token verification failed:', error?.code || error?.message || error);
     res.status(401).json({
       success: false,
       message: 'Invalid or expired Firebase session. Please sign in again.',
     });
+    return;
   }
+
+  const isBootstrappedAdmin =
+    Boolean(decoded.email_verified) &&
+    decoded.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+  let isAdmin = isBootstrappedAdmin;
+  if (!isBootstrappedAdmin) {
+    try {
+      isAdmin = (await adminFirestore.collection('admins').doc(decoded.uid).get()).exists;
+    } catch (error: any) {
+      console.error('Firebase admin-role lookup failed:', error?.code || error?.message || error);
+      res.status(503).json({
+        success: false,
+        message: 'Could not verify administrator access. Check Firebase Admin credentials and restart the server.',
+      });
+      return;
+    }
+  }
+
+  req.firebaseUser = {
+    uid: decoded.uid,
+    email: decoded.email,
+    emailVerified: Boolean(decoded.email_verified),
+  };
+  req.user = {
+    id: Number(decoded.id ?? 0),
+    email: decoded.email ?? '',
+    name: decoded.name ?? '',
+    // Firebase client users cannot grant themselves admin through a profile field
+    // or an arbitrary token claim; match the Firestore Rules admin sources.
+    role: isAdmin ? 'admin' : 'user',
+  };
+  next();
 };
 
 export const optionalAuth = (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {

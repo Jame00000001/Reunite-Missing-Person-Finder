@@ -339,7 +339,7 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
     let pushCount = 0;
     for (const recipient of recipients) {
       const profile = recipient.profile;
-      const message = `${personName}, age ${personAge ?? 'unknown'}, ${personGender}, was reported missing ${recipient.distanceKm} km from ${recipient.data.locationLabel || 'your saved location'}. Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}.${clothing ? ` Clothing: ${clothing}.` : ''}${additionalInfo ? ` ${additionalInfo}` : ''}`;
+      const message = `${personName}, age ${personAge ?? 'unknown'}, ${personGender}, was reported missing ${recipient.distanceKm} km from your saved alert location. Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}.${clothing ? ` Clothing: ${clothing}.` : ''}${additionalInfo ? ` ${additionalInfo}` : ''}`;
       const notificationRef = logs.doc(`${reportId}_${profile.id}`);
       const previousNotification = await notificationRef.get();
       if (!previousNotification.exists) await notificationRef.set({
