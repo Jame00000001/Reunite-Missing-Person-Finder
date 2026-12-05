@@ -75,13 +75,13 @@ export const ReportCard: React.FC<ReportCardProps> = ({
   };
 
   return (
-    <article className="bg-white rounded-[22px] border border-slate-200/80 overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:shadow-slate-900/8 hover:-translate-y-1 transition-all duration-300 group">
+    <article className="surface-card group flex flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-sm">
       {/* Image Container */}
       <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
         <img
           src={report.photo_url}
           alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           onError={(e) => {
             // Fallback placeholder
             (e.target as HTMLImageElement).src =

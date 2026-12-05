@@ -54,9 +54,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 font-sans text-slate-900">
       {/* Geometric Balance Split Hero Section */}
-      <section className="flex flex-col lg:flex-row gap-5 lg:gap-6 items-stretch animate-in">
+      <section className="stagger-grid flex animate-in flex-col items-stretch gap-5 lg:flex-row lg:gap-6">
         {/* Left / Main Hero Card */}
-        <div className="flex-1 bg-gradient-to-br from-white via-white to-blue-50/80 p-7 sm:p-11 lg:p-12 rounded-[28px] shadow-sm border border-slate-200/80 flex flex-col justify-center relative overflow-hidden">
+        <div className="surface-card relative flex flex-1 flex-col justify-center overflow-hidden rounded-[28px] border border-slate-200/80 bg-gradient-to-br from-white via-white to-blue-50/80 p-7 shadow-sm sm:p-11 lg:p-12">
           <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none" />
           <div className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-bold w-fit mb-5">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
@@ -115,7 +115,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Right / Dark Slate Quick Search Panel */}
-        <div className="w-full lg:w-[360px] bg-white rounded-[28px] p-6 sm:p-7 text-slate-900 flex flex-col justify-between shadow-sm border border-slate-200/80">
+        <div className="surface-card flex w-full flex-col justify-between rounded-[28px] border border-slate-200/80 bg-white p-6 text-slate-900 shadow-sm sm:p-7 lg:w-[360px]">
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold tracking-tight">Quick Search</h3>
@@ -177,8 +177,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Balanced Metric Cards */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <section className="stagger-grid grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Total reports
@@ -189,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <p className="text-[11px] text-slate-400 mt-1">Reports submitted to date</p>
         </div>
 
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
               Active missing-person reports
@@ -200,7 +200,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <p className="text-[11px] text-slate-400 mt-1">Currently being searched for</p>
         </div>
 
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
               People reported found
@@ -211,7 +211,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <p className="text-[11px] text-slate-400 mt-1">Reports of people who have been found</p>
         </div>
 
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
               Reunited
@@ -245,11 +245,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {urgentReports.length === 0 ? (
-          <div className="bg-white p-10 rounded-xl border border-slate-200 text-center text-slate-500">
+          <div className="surface-card rounded-xl border border-slate-200 bg-white p-10 text-center text-slate-500">
             No public cases are available yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="stagger-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {urgentReports.map((report) => (
               <ReportCard
                 key={report.id}
@@ -263,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* How Reunite Works (4 Step Flow) */}
-      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+      <section className="surface-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="text-center max-w-2xl mx-auto mb-8">
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
             How Reunite Works
@@ -273,9 +273,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="stagger-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {/* Step 1 */}
-          <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 relative">
+          <div className="surface-card relative rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               1
             </div>
@@ -286,7 +286,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Step 2 */}
-          <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 relative">
+          <div className="surface-card relative rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="w-9 h-9 rounded-lg bg-purple-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               2
             </div>
@@ -297,7 +297,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Step 3 */}
-          <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 relative">
+          <div className="surface-card relative rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="w-9 h-9 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               3
             </div>
@@ -308,7 +308,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Step 4 */}
-          <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 relative">
+          <div className="surface-card relative rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               4
             </div>
@@ -321,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Emergency Callout Banner */}
-      <section className="bg-slate-800 rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-700/50 shadow-xs">
+      <section className="surface-card flex flex-col items-center justify-between gap-6 rounded-2xl border border-slate-700/50 bg-slate-800 p-6 text-white shadow-xs sm:p-8 md:flex-row">
         <div className="space-y-1.5 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />

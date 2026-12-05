@@ -105,7 +105,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
   if (isAdmin) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 text-center space-y-4">
+      <div className="surface-card mx-auto my-16 max-w-md space-y-4 rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg shadow-slate-900/5">
         <div className="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
@@ -117,7 +117,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
   if (!isUser) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-900/5 text-center space-y-4">
+      <div className="surface-card mx-auto my-16 max-w-md space-y-4 rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg shadow-slate-900/5">
         <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
@@ -161,7 +161,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-7 animate-in">
       {/* Header Banner */}
-      <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white rounded-[28px] p-7 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div className="surface-card relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-9 md:flex-row md:items-center">
         <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
         <div className="relative">
           <div className="flex items-center gap-2 mb-1">
@@ -230,7 +230,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
       {/* Nearby Alerts & Location Card */}
       {onOpenLocationAlerts && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="surface-card flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:p-5">
           <div className="flex items-start gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
@@ -278,31 +278,31 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
       )}
 
       {/* User Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 text-center shadow-sm">
+      <div className="stagger-grid grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-sm">
           <span className="text-xs font-bold text-slate-500 block">Total reports</span>
           <span className="text-2xl font-black text-slate-900">{totalUserReports}</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-amber-200/80 text-center shadow-sm">
+        <div className="surface-card rounded-2xl border border-amber-200/80 bg-white p-5 text-center shadow-sm">
           <span className="text-xs font-bold text-amber-600 block">Pending review</span>
           <span className="text-2xl font-black text-amber-600">{pendingCount}</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-rose-200/80 text-center shadow-sm">
+        <div className="surface-card rounded-2xl border border-rose-200/80 bg-white p-5 text-center shadow-sm">
           <span className="text-xs font-bold text-rose-600 block">Active missing</span>
           <span className="text-2xl font-black text-rose-600">{missingCount}</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-emerald-200/80 text-center shadow-sm">
+        <div className="surface-card rounded-2xl border border-emerald-200/80 bg-white p-5 text-center shadow-sm">
           <span className="text-xs font-bold text-emerald-600 block">Found</span>
           <span className="text-2xl font-black text-emerald-600">{foundCount}</span>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-teal-200/80 text-center shadow-sm col-span-2 sm:col-span-1">
+        <div className="surface-card col-span-2 rounded-2xl border border-teal-200/80 bg-white p-5 text-center shadow-sm sm:col-span-1">
           <span className="text-xs font-bold text-teal-600 block">Reunited</span>
           <span className="text-2xl font-black text-teal-600">{reunitedCount}</span>
         </div>
       </div>
 
       {/* Reports Table / List Section */}
-      <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm overflow-hidden">
+      <div className="surface-card overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-sm">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 className="font-black text-lg text-slate-900">Your reports</h3>
@@ -350,14 +350,14 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             </div>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="stagger-grid divide-y divide-slate-100">
             {myReports.map((report) => {
               const isMissing = report.report_type === 'missing';
               const isTerminal = !isAdmin && (report.status === 'Reunited' || report.status === 'Closed');
               return (
                 <div
                   key={report.id}
-                  className="p-4 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4"
+                  className="surface-row flex flex-col items-start justify-between gap-4 p-4 hover:bg-slate-50/80 sm:p-6 lg:flex-row lg:items-center"
                 >
                   {/* Left: Picture & Info */}
                   <div className="flex items-start sm:items-center gap-4">

@@ -87,7 +87,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
           <p className="text-sm font-semibold text-slate-600">Loading reports...</p>
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-4 shadow-xs">
+        <div className="surface-card mx-auto max-w-lg space-y-4 rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-xs">
           <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
             <Frown className="w-7 h-7" />
           </div>
@@ -113,7 +113,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="stagger-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredReports.map((report) => (
             <ReportCard
               key={report.id}
