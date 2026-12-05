@@ -458,3 +458,68 @@ and register a Firebase account, verify its email, then sign in. You can also us
 🎯 Project Goal
 
 The main goal of Reunite – Missing Person Finder is to provide a simple and organized web-based platform that can help families, guardians, volunteers, and administrators manage missing-person cases and support the process of safely reuniting missing people with their families.
+
+---
+
+## 🎞️ Claude Brief: Create a Feature Demonstration Presentation
+
+Give Claude this complete README together with every image in `presentation_screenshots/`, then ask it to create a polished PowerPoint presentation about this project. The screenshots are genuine captures from the running application and should be used as the visual reference for the presentation.
+
+### Instructions for Claude
+
+```text
+Create a professional PowerPoint feature demonstration for Reunite – Missing Person Finder using this README and the supplied images from presentation_screenshots/.
+
+Organize the presentation in this sequence:
+1. Project overview
+2. Main user-facing features
+3. Core user workflows
+4. Advanced location and notification features
+5. Administrator features
+6. Technology and architecture
+7. Conclusion
+
+Keep slide text concise and presentation-friendly. For each major feature, include a short description, its user benefit, and a brief presenter note. Use the supplied real screenshots wherever they match the feature.
+
+Some application screens could not be captured because a signed-in user or administrator session was unavailable. For those remaining slides, infer a visual treatment from the supplied real screenshots and the feature descriptions in this README. Any inferred screen must be clearly labeled “Conceptual mockup” or “Illustration”; do not describe it as an actual application screenshot. Do not invent additional working features, data, integrations, or completed workflows.
+
+Verified screenshots supplied:
+- 01-home.png: public home page and current report summary
+- 02-search.png: public case directory and search filters
+- 03-sign-in.png: account sign-in dialog
+- 04-registration.png: account registration dialog
+- 07-admin-sign-in.png: administrator sign-in screen
+- 08-case-details.png: public case details and report location map
+- 09-printable-poster.png: printable missing-person poster
+
+Verified major features:
+- Public home page with recent reports, case counts, quick search, and missing/found report entry points
+- Public case directory with text and location search, and filters for report type, status, gender, and age group
+- Case detail view with photo, report details, contact information, and a map when coordinates are available
+- Printable missing-person poster
+- Firebase user registration/sign-in with email verification, Google sign-in, and password reset; administrator access is role-checked separately
+- Missing/found report submission, with missing reports requiring map coordinates and administrator review
+- User dashboard for viewing and tracking the signed-in user's own reports
+- Saved location preferences using map selection, address lookup, or browser GPS
+- Nearby in-app alerts after an administrator approves a missing-person report; opted-in users within the configured 5–10 km radius are matched
+- Optional browser push through Web Push/VAPID when configured and enabled by the user
+- Admin tools for reviewing pending reports, approving or rejecting cases, changing report status, viewing reports and users, and viewing Firebase system configuration
+- OpenStreetMap maps and Nominatim address lookup through the Express API
+
+Technology facts:
+- Frontend: React 19, TypeScript, Vite, Tailwind CSS
+- Active identity and primary data store: Firebase Authentication and Cloud Firestore, protected with Firestore Rules
+- Server: Node.js and Express, using Firebase Admin SDK for verified server-side notification operations
+- Maps: Leaflet/React Leaflet, OpenStreetMap tiles, Nominatim geocoding
+- Optional background notifications: Web Push, VAPID, browser Push API, and a service worker
+
+Accuracy notes:
+- The active application uses Firebase Authentication and Cloud Firestore. MySQL schema and SQL/JWT controllers are legacy project files, not the active report/authentication path.
+- There is no separate Volunteer account role in the active role model; the active roles are user and admin.
+- The edit-report interface is present, but its save action calls an Express route that is not mounted in the active server. Do not present editing as a verified working feature.
+- The screenshots show the Firebase project's data as it appeared during capture. Do not invent more realistic case data or silently alter the supplied screenshots.
+```
+
+### Screenshot files
+
+The genuine application screenshots are in [`presentation_screenshots/`](presentation_screenshots/). Use the filenames listed above to identify each image. Screens that were not captured may be represented with clearly labeled conceptual illustrations in the PowerPoint, based on the verified feature descriptions above.

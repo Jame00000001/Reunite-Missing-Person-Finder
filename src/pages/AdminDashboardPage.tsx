@@ -171,33 +171,34 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-md mx-auto my-12 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/10 space-y-6 animate-in">
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto shadow-inner">
+      <div className="max-w-lg mx-auto my-12 p-6 sm:p-9 bg-white rounded-[28px] border border-slate-200 shadow-xl shadow-slate-900/10 space-y-7 animate-in">
+        <div className="text-center space-y-4">
+          <div className="w-[72px] h-[72px] rounded-3xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto ring-1 ring-blue-100">
             <ShieldCheck className="w-9 h-9" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Admin Console Sign-In</h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700 mb-2">Reunite • Secure access</p>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">Admin console</h2>
+            <p className="text-sm leading-6 text-slate-500 mt-2">
               Sign in with the verified administrator Google account to review pending cases and manage Firestore records.
             </p>
           </div>
         </div>
 
         {isAuthenticated && user && user.role !== 'admin' && (
-          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 space-y-1">
-            <p className="font-bold flex items-center gap-1.5">
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-sm text-amber-900 space-y-1.5">
+            <p className="font-bold flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
               Currently Signed In as: {user.name} ({user.email})
             </p>
-            <p className="text-amber-700 text-[11px]">
+            <p className="text-amber-800 text-xs leading-5">
               This account has standard guardian privileges. Switch to the administrator Google account below.
             </p>
           </div>
         )}
 
         {authError && (
-          <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-2xl text-sm font-semibold flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{authError}</span>
           </div>
@@ -207,16 +208,16 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           type="button"
           onClick={handleGoogleAdminSignIn}
           disabled={isLoggingIn}
-          className="w-full py-3 px-4 bg-purple-700 hover:bg-purple-800 text-white rounded-xl font-bold text-sm shadow-md shadow-purple-700/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+          className="w-full py-3.5 px-4 bg-blue-700 hover:bg-blue-800 text-white rounded-2xl font-bold text-sm shadow-lg shadow-blue-700/20 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
         >
           <LogIn className="w-4 h-4" />
           <span>{isLoggingIn ? 'Signing in with Google...' : 'Sign In with Google (Admin)'}</span>
         </button>
 
-        <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
-          <p className="text-[11px] text-slate-500 font-medium">
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+          <p className="text-xs text-slate-500 font-medium">
             Authorized Admin Email:{' '}
-            <span className="font-mono text-purple-700 font-bold">{BOOTSTRAPPED_ADMIN_EMAIL}</span>
+            <span className="font-mono text-blue-700 font-bold">{BOOTSTRAPPED_ADMIN_EMAIL}</span>
           </p>
         </div>
       </div>
@@ -255,22 +256,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-7 animate-in">
+    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 xl:px-10 py-7 sm:py-10 space-y-6 animate-in">
       {/* Top Banner */}
-      <div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white rounded-[28px] p-7 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
-        <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white rounded-[28px] p-6 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute right-1/4 -bottom-36 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl pointer-events-none" />
         <div className="relative">
           <div className="flex items-center gap-2 mb-1">
-            <ShieldCheck className="w-5 h-5 text-purple-400" />
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/30 text-purple-300 border border-purple-400/40">
+            <ShieldCheck className="w-5 h-5 text-blue-300" />
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-blue-100 border border-white/15">
               Administrator Portal
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight leading-tight mt-3">
             Reunite Management & Verification Console
           </h1>
-          <p className="text-xs text-purple-200 mt-1">
-            Signed in as <strong>{user?.name}</strong> ({user?.email}) • Administrator
+          <p className="text-sm text-slate-300 mt-2">
+            Signed in as <strong className="text-white">{user?.name}</strong> ({user?.email}) <span className="mx-1 text-slate-500">•</span> Administrator
           </p>
         </div>
 
@@ -279,18 +281,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             <button
               onClick={handleLoadSampleCases}
               disabled={isSeeding}
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50"
+              className="px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-lg shadow-emerald-950/20 disabled:opacity-50"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" />
               <span>{isSeeding ? 'Seeding...' : 'Load Sample Cases'}</span>
             </button>
           )}
           <button
             onClick={fetchAdminData}
             disabled={isLoading}
-            className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors border border-white/20"
+            className="px-4 py-3 bg-white/10 hover:bg-white/15 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-colors border border-white/15"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh Records</span>
           </button>
         </div>
@@ -298,14 +300,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Feedback & Error messages */}
       {statusChangeFeedback && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2">
+        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-sm font-semibold flex items-center gap-3">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{statusChangeFeedback}</span>
         </div>
       )}
 
       {errorBanner && (
-        <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-semibold flex items-center justify-between gap-2">
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-sm font-semibold flex items-center justify-between gap-3">
           <span className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
             {errorBanner}
@@ -318,112 +320,146 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-slate-500 block">Total Reports</span>
-          <span className="text-2xl font-black text-slate-900">{reports.length}</span>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-slate-500">Total Reports</span>
+            <span className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-slate-950">{reports.length}</span>
         </div>
 
-        <div className="bg-amber-50/80 p-5 rounded-2xl border border-amber-200 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-amber-800 block">Pending Review</span>
-          <span className="text-2xl font-black text-amber-700">{pendingReports.length}</span>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-amber-800">Pending Review</span>
+            <span className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-amber-700">{pendingReports.length}</span>
         </div>
 
-        <div className="bg-rose-50/80 p-5 rounded-2xl border border-rose-200 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-rose-700 block">Active Missing</span>
-          <span className="text-2xl font-black text-rose-600">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-rose-700">Active Missing</span>
+            <span className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <MapPin className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-rose-600">
             {reports.filter((r) => r.status === 'Missing').length}
           </span>
         </div>
 
-        <div className="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-200 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-emerald-700 block">Found</span>
-          <span className="text-2xl font-black text-emerald-600">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-emerald-700">Found</span>
+            <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <Check className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-emerald-600">
             {reports.filter((r) => r.status === 'Found').length}
           </span>
         </div>
 
-        <div className="bg-teal-50/80 p-5 rounded-2xl border border-teal-200 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-teal-700 block">Reunited</span>
-          <span className="text-2xl font-black text-teal-600">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-teal-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-teal-700">Reunited</span>
+            <span className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-teal-600">
             {reports.filter((r) => r.status === 'Reunited').length}
           </span>
         </div>
 
-        <div className="bg-indigo-50/80 p-5 rounded-2xl border border-indigo-200 text-center shadow-sm">
-          <span className="text-[11px] font-bold text-indigo-700 block">Registered Users</span>
-          <span className="text-2xl font-black text-indigo-600">{users.length}</span>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-indigo-700">Registered Users</span>
+            <span className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+              <Users className="w-4 h-4" />
+            </span>
+          </div>
+          <span className="mt-2 block text-2xl font-black tracking-tight text-indigo-600">{users.length}</span>
         </div>
       </div>
 
       {/* Admin Tab Navigation */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-1.5 flex flex-wrap gap-1 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-1.5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5 shadow-sm">
         <button
           onClick={() => setActiveTab('pending')}
-          className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`min-w-0 py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
             activeTab === 'pending'
-              ? 'bg-amber-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-blue-700 text-white shadow-md shadow-blue-900/15'
+              : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <AlertTriangle className="w-3.5 h-3.5" />
+          <AlertTriangle className="w-4 h-4" />
           <span>Pending Verification ({pendingReports.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('all')}
-          className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`min-w-0 py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
             activeTab === 'all'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-blue-700 text-white shadow-md shadow-blue-900/15'
+              : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <ShieldCheck className="w-3.5 h-3.5" />
+          <ShieldCheck className="w-4 h-4" />
           <span>All Case Reports ({reports.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('users')}
-          className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`min-w-0 py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
             activeTab === 'users'
-              ? 'bg-purple-700 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-blue-700 text-white shadow-md shadow-blue-900/15'
+              : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <Users className="w-3.5 h-3.5" />
+          <Users className="w-4 h-4" />
           <span>Registered Users ({users.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('system')}
-          className={`flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`min-w-0 py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
             activeTab === 'system'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-blue-700 text-white shadow-md shadow-blue-900/15'
+              : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
-          <Database className="w-3.5 h-3.5" />
+          <Database className="w-4 h-4" />
           <span>Database & System Status</span>
         </button>
       </div>
 
       {/* Tab 1: Pending Approvals */}
       {activeTab === 'pending' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-slate-100 bg-amber-50/50">
-            <h3 className="font-black text-lg text-amber-950 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-600" />
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/70">
+            <h3 className="font-black text-lg text-slate-950 flex items-center gap-2">
+              <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <AlertTriangle className="w-4 h-4" />
+              </span>
               Pending Case Approvals (Action Required)
             </h3>
-            <p className="text-xs text-amber-800 mt-0.5">
+            <p className="text-sm text-slate-500 mt-2 sm:ml-11">
               Review submitted missing and found cases before they are publicly broadcasted to prevent spam or false reports.
             </p>
           </div>
 
           {pendingReports.length === 0 ? (
             <div className="p-12 text-center text-slate-500">
-              <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-              <h4 className="font-bold text-slate-800">No pending reports!</h4>
-              <p className="text-xs text-slate-500 mt-1">
+              <span className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-3">
+                <CheckCircle2 className="w-7 h-7 text-emerald-600" />
+              </span>
+              <h4 className="font-bold text-slate-900">No pending reports!</h4>
+              <p className="text-sm text-slate-500 mt-1">
                 All submitted reports have been verified and processed.
               </p>
             </div>
@@ -434,10 +470,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 return (
                   <div
                     key={report.id}
-                    className="p-5 hover:bg-slate-50 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                    className="p-5 sm:p-6 hover:bg-slate-50/70 transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="w-16 h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                    <div className="flex items-start gap-4 min-w-0">
+                      <div className="w-[72px] h-[88px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-sm">
                         <img
                           src={report.photo_url}
                           alt={report.name || 'Person'}
@@ -445,35 +481,35 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
 
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
+                      <div className="space-y-2 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
-                              isMissing ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
+                            className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                              isMissing ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
                             }`}
                           >
                             {isMissing ? 'Missing Report' : 'Found Report'}
                           </span>
-                          <span className="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full border border-amber-300">
+                          <span className="text-[11px] bg-amber-50 text-amber-800 font-bold px-2.5 py-1 rounded-full border border-amber-200">
                             Pending Review
                           </span>
-                          <span className="text-xs text-slate-400">ID: #{report.id.slice(0, 8)}</span>
+                          <span className="text-[11px] font-mono text-slate-400">ID: #{report.id.slice(0, 8)}</span>
                         </div>
 
-                        <h4 className="font-bold text-base text-slate-900">
+                        <h4 className="font-bold text-base sm:text-lg text-slate-950">
                           {report.name || 'Unidentified Person'} ({report.gender}, {report.age} yrs)
                         </h4>
 
-                        <div className="text-xs text-slate-600 space-y-0.5">
-                          <p className="flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                        <div className="text-sm text-slate-600 space-y-1">
+                          <p className="flex items-center gap-1.5">
+                            <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
                             <strong>Location:</strong> {report.location}
                           </p>
-                          <p className="flex items-center gap-1">
-                            <Phone className="w-3.5 h-3.5 text-blue-500" />
+                          <p className="flex items-center gap-1.5">
+                            <Phone className="w-4 h-4 text-blue-500 shrink-0" />
                             <strong>Contact:</strong> {report.contact_phone}
                           </p>
-                          <p className="text-slate-500 text-[11px]">
+                          <p className="text-slate-500 text-xs">
                             Submitted by: {report.reporter_name}
                           </p>
                         </div>
@@ -481,10 +517,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </div>
 
                     {/* Action buttons */}
-                    <div className="flex flex-wrap items-center gap-2 self-end md:self-center">
+                    <div className="flex flex-wrap items-center gap-2 self-start lg:self-center lg:pl-4">
                       <button
                         onClick={() => onViewDetails(report)}
-                        className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg"
+                        className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl border border-slate-200"
                       >
                         Details
                       </button>
@@ -497,7 +533,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             'Approved and verified by administrator.'
                           )
                         }
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-xs"
+                        className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Approve Case</span>
@@ -511,7 +547,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             'Rejected by administrator: insufficient details or unverified.'
                           )
                         }
-                        className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg flex items-center gap-1"
+                        className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl flex items-center gap-1.5"
                       >
                         <X className="w-3.5 h-3.5" />
                         <span>Reject</span>
@@ -560,25 +596,25 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 2: All Reports Management */}
       {activeTab === 'all' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <div className="relative w-full sm:w-72">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+            <div className="relative w-full sm:w-80">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search name, phone, city..."
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-hidden"
+                className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-hidden"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <span className="text-xs font-bold text-slate-500 whitespace-nowrap">Filter Status:</span>
+              <span className="text-sm font-semibold text-slate-500 whitespace-nowrap">Filter Status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="p-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800"
+                className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800"
               >
                 <option value="all">All Statuses</option>
                 <option value="Pending">Pending</option>
@@ -591,62 +627,68 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-700">
-              <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+            <table className="w-full text-left text-sm text-slate-700">
+              <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[10px] font-bold border-b border-slate-200">
                 <tr>
-                  <th className="p-3 pl-4">ID</th>
-                  <th className="p-3">Person</th>
-                  <th className="p-3">Type</th>
-                  <th className="p-3">Location & Date</th>
-                  <th className="p-3">Contact</th>
-                  <th className="p-3">Status</th>
-                  <th className="p-3 text-right pr-4">Admin Actions</th>
+                  <th className="p-4 pl-5 whitespace-nowrap">ID</th>
+                  <th className="p-4 whitespace-nowrap">Person</th>
+                  <th className="p-4 whitespace-nowrap">Type</th>
+                  <th className="p-4 whitespace-nowrap">Location & Date</th>
+                  <th className="p-4 whitespace-nowrap">Contact</th>
+                  <th className="p-4 whitespace-nowrap">Status</th>
+                  <th className="p-4 text-right pr-5 whitespace-nowrap">Admin Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {filteredAllReports.map((report) => (
-                  <tr key={report.id} className="hover:bg-slate-50/80">
-                    <td className="p-3 pl-4 font-mono font-bold text-slate-400">
+                {filteredAllReports.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="p-10 text-center text-sm text-slate-500">
+                      No reports match your search or status filter.
+                    </td>
+                  </tr>
+                ) : filteredAllReports.map((report) => (
+                  <tr key={report.id} className="hover:bg-blue-50/30 transition-colors">
+                    <td className="p-4 pl-5 font-mono text-xs font-bold text-slate-400">
                       #{report.id.slice(0, 8)}
                     </td>
-                    <td className="p-3">
+                    <td className="p-4">
                       <div className="flex items-center gap-2">
                         <img
                           src={report.photo_url}
                           alt=""
-                          className="w-8 h-8 rounded-lg object-cover border border-slate-200"
+                          className="w-10 h-10 rounded-xl object-cover border border-slate-200"
                         />
                         <div>
-                          <div className="font-bold text-slate-900">{report.name || 'Unidentified'}</div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="font-semibold text-slate-900 whitespace-nowrap">{report.name || 'Unidentified'}</div>
+                          <div className="text-xs text-slate-400">
                             {report.gender}, {report.age} yrs
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="p-3">
+                    <td className="p-4">
                       <span
-                        className={`font-black uppercase px-2 py-0.5 rounded text-[10px] ${
+                        className={`font-bold uppercase tracking-wide px-2.5 py-1 rounded-full text-[10px] ${
                           report.report_type === 'missing'
-                            ? 'bg-rose-100 text-rose-700'
-                            : 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
+                            : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
                         }`}
                       >
                         {report.report_type}
                       </span>
                     </td>
-                    <td className="p-3">
-                      <div className="font-medium text-slate-800 truncate max-w-[180px]">
+                    <td className="p-4">
+                      <div className="font-medium text-slate-800 truncate max-w-[200px]">
                         {report.location}
                       </div>
-                      <div className="text-[10px] text-slate-400">{report.report_date}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{report.report_date}</div>
                     </td>
-                    <td className="p-3 font-mono text-[11px]">{report.contact_phone}</td>
-                    <td className="p-3">
+                    <td className="p-4 font-mono text-xs whitespace-nowrap">{report.contact_phone}</td>
+                    <td className="p-4">
                       <select
                         value={report.status}
                         onChange={(e) => handleStatusChange(report.id, e.target.value as ReportStatus)}
-                        className={`text-xs font-bold p-1 rounded-lg border focus:outline-hidden ${getStatusBadge(
+                        className={`text-xs font-bold p-2 rounded-xl border focus:outline-hidden ${getStatusBadge(
                           report.status
                         )}`}
                       >
@@ -657,7 +699,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         <option value="Closed">Closed</option>
                       </select>
                     </td>
-                    <td className="p-3 pr-4 text-right">
+                    <td className="p-4 pr-5 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => onViewDetails(report)}
@@ -716,54 +758,54 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 3: Registered Users */}
       {activeTab === 'users' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="font-black text-lg text-slate-900">Registered System Users</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-black text-lg text-slate-950">Registered System Users</h3>
+              <p className="text-sm text-slate-500 mt-1">
                 List of registered guardians, volunteers, and system administrators in Cloud Firestore
               </p>
             </div>
-            <span className="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-bold">
+            <span className="text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-full font-bold ring-1 ring-blue-100">
               {users.length} Users Total
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-700">
-              <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+            <table className="w-full text-left text-sm text-slate-700">
+              <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[10px] font-bold border-b border-slate-200">
                 <tr>
-                  <th className="p-3 pl-4">UID</th>
-                  <th className="p-3">Name</th>
-                  <th className="p-3">Email Address</th>
-                  <th className="p-3">Alert Location</th>
-                  <th className="p-3">Account Role</th>
-                  <th className="p-3 pr-4">Joined Date</th>
+                  <th className="p-4 pl-5 whitespace-nowrap">UID</th>
+                  <th className="p-4 whitespace-nowrap">Name</th>
+                  <th className="p-4 whitespace-nowrap">Email Address</th>
+                  <th className="p-4 whitespace-nowrap">Alert Location</th>
+                  <th className="p-4 whitespace-nowrap">Account Role</th>
+                  <th className="p-4 pr-5 whitespace-nowrap">Joined Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50/80">
-                    <td className="p-3 pl-4 font-mono font-bold text-slate-400">
+                  <tr key={u.id} className="hover:bg-blue-50/30 transition-colors">
+                    <td className="p-4 pl-5 font-mono text-xs font-bold text-slate-400">
                       #{u.id.slice(0, 8)}
                     </td>
-                    <td className="p-3 font-bold text-slate-900">{u.name}</td>
-                    <td className="p-3 text-slate-600">{u.email}</td>
-                    <td className="p-3 text-slate-600 truncate max-w-[180px]">
+                    <td className="p-4 font-semibold text-slate-900 whitespace-nowrap">{u.name}</td>
+                    <td className="p-4 text-slate-600">{u.email}</td>
+                    <td className="p-4 text-slate-600 truncate max-w-[200px]">
                       {u.location_label || (u.latitude ? `${u.latitude.toFixed(3)}, ${u.longitude?.toFixed(3)}` : 'Not set')}
                     </td>
-                    <td className="p-3">
+                    <td className="p-4">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                           u.role === 'admin'
-                            ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                            : 'bg-slate-100 text-slate-700'
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                            : 'bg-slate-100 text-slate-700 border border-slate-200'
                         }`}
                       >
                         {u.role === 'admin' ? 'Administrator' : 'Standard User'}
                       </span>
                     </td>
-                    <td className="p-3 pr-4 text-slate-500">
+                    <td className="p-4 pr-5 text-slate-500 whitespace-nowrap">
                       {u.created_at ? new Date(u.created_at).toLocaleDateString() : 'N/A'}
                     </td>
                   </tr>
@@ -776,26 +818,26 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 4: Database & System Status */}
       {activeTab === 'system' && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+        <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
           <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-              <Database className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 flex items-center justify-center">
+              <Database className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-black text-lg text-slate-900">Database & System Architecture</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-black text-lg text-slate-950">Database & System Architecture</h3>
+              <p className="text-sm text-slate-500 mt-1">
                 Firebase Cloud Firestore, Authentication, OpenStreetMap & Web Push Status
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Cloud Database Engine
               </span>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-bold text-slate-900 text-sm">
                   Connected to Firebase Cloud Firestore
                 </span>
@@ -806,8 +848,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Security & Authentication
               </span>
               <div className="flex items-center gap-2">
