@@ -217,7 +217,7 @@ export async function updateUserLocationPreferencesInFirestore(
     await updateDoc(userRef, payload);
     const snap = await getDoc(userRef);
     if (!snap.exists()) {
-      throw new Error('User profile not found after update.');
+      throw new Error('We couldn’t find your account profile after the update. Refresh the page and try again.');
     }
     return mapUserDoc(snap.id, snap.data());
   } catch (error) {
@@ -438,7 +438,7 @@ export async function updateReportInFirestore(
     await updateDoc(docRef, payload);
     const updatedSnap = await getDoc(docRef);
     if (!updatedSnap.exists()) {
-      throw new Error('Report not found after update.');
+      throw new Error('We couldn’t find this report after the update. Refresh the page and try again.');
     }
     return mapReportDoc(updatedSnap.id, updatedSnap.data());
   } catch (error) {

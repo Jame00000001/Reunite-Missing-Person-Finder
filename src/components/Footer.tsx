@@ -19,15 +19,15 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 max-w-md leading-relaxed">
-              A community platform dedicated to helping families quickly report,
-              locate, and safely reunite with missing children and vulnerable elderly individuals.
+              A community platform that helps families and neighbors report missing people, share
+              information about people who have been found, and support safe reunions.
             </p>
             <div className="flex items-center gap-4 text-xs text-slate-500 pt-1">
               <span className="flex items-center gap-1">
-                <Shield className="w-3.5 h-3.5 text-emerald-600" /> Verified Guardians
+                <Shield className="w-3.5 h-3.5 text-emerald-600" /> Verified guardians
               </span>
               <span className="flex items-center gap-1">
-                <HeartHandshake className="w-3.5 h-3.5 text-blue-600" /> Community Supported
+                <HeartHandshake className="w-3.5 h-3.5 text-blue-600" /> Community-supported
               </span>
             </div>
           </div>
@@ -40,18 +40,18 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               <li className="flex items-center gap-2 text-rose-600 font-bold">
                 <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                <span>Police Emergency: 999 / 911</span>
+                <span>Emergency services: 999 / 911</span>
               </li>
               <li className="flex items-center gap-2 text-amber-700 font-semibold">
                 <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                <span>Child Helpline: 109</span>
+                <span>Child helpline: 109</span>
               </li>
               <li className="flex items-center gap-2 text-blue-700 font-semibold">
                 <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                <span>Senior Helpline: 1098</span>
+                <span>Older adult helpline: 1098</span>
               </li>
               <li className="text-[11px] text-slate-400 pt-0.5">
-                Available 24 hours a day, 7 days a week.
+                Hotline availability may vary by location.
               </li>
             </ul>
           </div>
@@ -59,13 +59,13 @@ export const Footer: React.FC = () => {
           {/* Project Details */}
           <div>
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-              System Architecture
+              Platform technology
             </h4>
             <ul className="space-y-1.5 text-xs text-slate-500">
-              <li>Frontend: React 19 + TypeScript + Vite</li>
-              <li>UI: Tailwind CSS + Lucide</li>
-              <li>Backend: Node.js + Express</li>
-              <li>Data: Firebase Auth + Cloud Firestore</li>
+              <li>Web app: React + TypeScript</li>
+              <li>Interface: Tailwind CSS + Lucide</li>
+              <li>Server: Node.js + Express</li>
+              <li>Accounts and data: Firebase</li>
               <li>Maps: Leaflet + OpenStreetMap</li>
             </ul>
           </div>
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
       <div className="border-t border-slate-200/80 py-5 bg-slate-50/80">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
           <p>© {new Date().getFullYear()} Reunite – Missing Person Finder. All rights reserved.</p>
-          <p className="text-[11px] text-slate-400">A safer way to bring communities together</p>
+          <p className="text-[11px] text-slate-400">Helping communities bring people home</p>
         </div>
       </div>
     </footer>

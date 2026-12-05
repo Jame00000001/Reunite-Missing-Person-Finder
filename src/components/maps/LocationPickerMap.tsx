@@ -89,7 +89,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   value,
   onChange,
   label,
-  placeholder = 'Type address/landmark (click Search) or click directly on the map...',
+  placeholder = 'Enter an address or landmark, search for it, or select a point on the map.',
   required = true,
   heightClass = 'h-60 sm:h-64',
   pinColor = 'rose',
@@ -178,7 +178,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   const handleExplicitSearch = async () => {
     const query = searchInput.trim();
     if (query.length < 2) {
-      setStatusError('Please enter at least 2 characters before clicking Search.');
+      setStatusError('Enter at least 2 characters to search for a location.');
       return;
     }
 
@@ -194,12 +194,12 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
         setShowResults(false);
         setStatusError(
           res.message ||
-            'No matching places found. Please click directly on the map or use Detect My Location.'
+            'No matching places found. Try another search, select a point on the map, or use your current location.'
         );
       }
     } catch {
       setStatusError(
-        'Address lookup is temporarily unavailable. Click directly on the map or use Detect My Location.'
+        'Location search is temporarily unavailable. Select a point on the map or use your current location.'
       );
     } finally {
       setIsSearching(false);
@@ -226,7 +226,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
       const pos = await detectCurrentGpsPosition();
       await resolveCoordinates(pos.latitude, pos.longitude);
     } catch (err: any) {
-      setStatusError(err?.message || 'Unable to detect your GPS location.');
+      setStatusError(err?.message || 'We couldn’t find your current location. Check your location settings and try again.');
     } finally {
       setIsDetectingGps(false);
     }
@@ -291,7 +291,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
             disabled={isSearching}
             className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition-colors shrink-0 disabled:opacity-50"
           >
-            {isSearching ? 'Searching...' : 'Search'}
+            {isSearching ? 'Searching…' : 'Search'}
           </button>
 
           {/* Search Results Dropdown */}
@@ -331,7 +331,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
           ) : (
             <Crosshair className="w-3.5 h-3.5" />
           )}
-          <span>{isDetectingGps ? 'Detecting...' : 'Detect My Location'}</span>
+          <span>{isDetectingGps ? 'Finding location…' : 'Use my location'}</span>
         </button>
       </div>
 
@@ -372,7 +372,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
         <div className="absolute bottom-2 left-2 z-[400] pointer-events-none max-w-[78%]">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200 text-[11px] font-semibold text-slate-700 shadow-xs">
             <MapPin className="w-3 h-3 text-rose-600 shrink-0" />
-            <span>Click anywhere on the map or drag the pin</span>
+            <span>Select a point on the map or drag the pin</span>
           </span>
         </div>
       </div>
@@ -382,11 +382,11 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
         {hasCoords ? (
           <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            Coordinates pinned: {value.latitude!.toFixed(5)}, {value.longitude!.toFixed(5)}
+            Location selected: {value.latitude!.toFixed(5)}, {value.longitude!.toFixed(5)}
           </span>
         ) : (
           <span className="text-slate-500 font-medium">
-            No map pin selected yet — click the map, use Detect My Location, or search an address.
+            No location selected yet. Search for an address, select a point on the map, or use your current location.
           </span>
         )}
       </div>

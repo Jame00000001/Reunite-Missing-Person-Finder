@@ -65,14 +65,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     try {
       const res = await signInWithGoogle();
       if (!res.success) {
-        setAuthError(res.message || 'Google Sign-In failed');
+        setAuthError(res.message || 'We couldn’t sign you in with Google. Please try again.');
       } else if (res.user && res.user.role !== 'admin') {
         setAuthError(
-          `Signed in as ${res.user.email}, which does not have administrator privileges. Sign in with ${BOOTSTRAPPED_ADMIN_EMAIL}.`
+          `The account ${res.user.email} does not have administrator access. Sign in with ${BOOTSTRAPPED_ADMIN_EMAIL}.`
         );
       }
     } catch (err: any) {
-      setAuthError(err?.message || 'Sign-in failed');
+      setAuthError(err?.message || 'We couldn’t sign you in. Please try again.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -90,7 +90,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       setUsers(allUsers);
     } catch (err: any) {
       console.error('Failed to load admin data:', err);
-      setErrorBanner('Failed to load Firestore admin records. Check security permissions.');
+      setErrorBanner('We couldn’t load the admin records. Check your connection and access permissions, then try again.');
     } finally {
       setIsLoading(false);
     }
@@ -115,16 +115,16 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         true
       );
 
-      let feedback = `Report #${id.slice(0, 8)} status changed to "${newStatus}".`;
+      let feedback = `Report #${id.slice(0, 8)} status updated to "${newStatus}".`;
       let notificationErrorMessage: string | null = null;
       if (newStatus === 'Missing' && reportBeingUpdated?.report_type === 'missing') {
         try {
           const dispatch = await api.notifications.dispatchNearby({ reportId: id });
           if (!dispatch.success) throw new Error(dispatch.message || 'Notification dispatch failed.');
-          feedback = `Report approved. Detailed alerts were added to ${dispatch.summary?.matchedUsers ?? 0} user inbox(es) within ${dispatch.summary?.radiusKm ?? 10} km; browser push sent to ${dispatch.summary?.notificationsSent ?? 0} device(s).`;
+          feedback = `Report approved. Alerts were added to ${dispatch.summary?.matchedUsers ?? 0} inboxes within ${dispatch.summary?.radiusKm ?? 10} km, and browser notifications were sent to ${dispatch.summary?.notificationsSent ?? 0} devices.`;
         } catch (notificationError: any) {
-          notificationErrorMessage = notificationError?.message || 'please retry approval.';
-          feedback = `Report #${id.slice(0, 8)} was approved. Nearby alerts need a retry.`;
+          notificationErrorMessage = notificationError?.message || 'Please try sending the alerts again.';
+          feedback = `Report #${id.slice(0, 8)} was approved, but nearby alerts could not be sent.`;
         }
       }
 
@@ -132,11 +132,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       await fetchAdminData();
       if (onDataChanged) onDataChanged();
       if (notificationErrorMessage) {
-        setErrorBanner(`Report approved, but nearby notifications could not be sent: ${notificationErrorMessage}`);
+        setErrorBanner(`The report was approved, but nearby alerts could not be sent: ${notificationErrorMessage}`);
       }
       setTimeout(() => setStatusChangeFeedback(null), 4000);
     } catch (err: any) {
-      setErrorBanner(err?.message || 'Failed to update case status.');
+      setErrorBanner(err?.message || 'We couldn’t update the report status. Please try again.');
     }
   };
 
@@ -144,12 +144,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     setErrorBanner(null);
     try {
       await deleteReportInFirestore(id);
-      setStatusChangeFeedback(`Report #${id.slice(0, 8)} deleted successfully.`);
+      setStatusChangeFeedback(`Report #${id.slice(0, 8)} deleted.`);
       setConfirmDeleteId(null);
       setReports((prev) => prev.filter((r) => r.id !== id));
       if (onDataChanged) onDataChanged();
     } catch (err: any) {
-      setErrorBanner(err?.message || 'Error deleting report.');
+      setErrorBanner(err?.message || 'We couldn’t delete the report. Please try again.');
     }
   };
 
@@ -159,11 +159,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     setErrorBanner(null);
     try {
       const count = await seedSampleReportsAdmin(user.id, user.name);
-      setStatusChangeFeedback(`Added ${count} sample missing/found cases to Cloud Firestore.`);
+      setStatusChangeFeedback(`Added ${count} sample reports.`);
       await fetchAdminData();
       if (onDataChanged) onDataChanged();
     } catch (err: any) {
-      setErrorBanner(err?.message || 'Failed to seed sample cases.');
+      setErrorBanner(err?.message || 'We couldn’t add the sample reports. Please try again.');
     } finally {
       setIsSeeding(false);
     }
@@ -178,9 +178,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700 mb-2">Reunite • Secure access</p>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">Admin console</h2>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">Administrator sign-in</h2>
             <p className="text-sm leading-6 text-slate-500 mt-2">
-              Sign in with the verified administrator Google account to review pending cases and manage Firestore records.
+              Sign in with an authorized administrator Google account to review reports and manage the platform.
             </p>
           </div>
         </div>
@@ -189,10 +189,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-sm text-amber-900 space-y-1.5">
             <p className="font-bold flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-              Currently Signed In as: {user.name} ({user.email})
+              Signed in as {user.name} ({user.email})
             </p>
             <p className="text-amber-800 text-xs leading-5">
-              This account has standard guardian privileges. Switch to the administrator Google account below.
+              This account does not have administrator access. Sign in with an authorized administrator account below.
             </p>
           </div>
         )}
@@ -211,12 +211,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           className="w-full py-3.5 px-4 bg-blue-700 hover:bg-blue-800 text-white rounded-2xl font-bold text-sm shadow-lg shadow-blue-700/20 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
         >
           <LogIn className="w-4 h-4" />
-          <span>{isLoggingIn ? 'Signing in with Google...' : 'Sign In with Google (Admin)'}</span>
+          <span>{isLoggingIn ? 'Signing in…' : 'Sign in with Google'}</span>
         </button>
 
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-center">
           <p className="text-xs text-slate-500 font-medium">
-            Authorized Admin Email:{' '}
+            Authorized administrator email:{' '}
             <span className="font-mono text-blue-700 font-bold">{BOOTSTRAPPED_ADMIN_EMAIL}</span>
           </p>
         </div>
@@ -284,7 +284,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               className="px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-lg shadow-emerald-950/20 disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{isSeeding ? 'Seeding...' : 'Load Sample Cases'}</span>
+              <span>{isSeeding ? 'Loading…' : 'Load sample reports'}</span>
             </button>
           )}
           <button
@@ -293,7 +293,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             className="px-4 py-3 bg-white/10 hover:bg-white/15 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-colors border border-white/15"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            <span>Refresh Records</span>
+            <span>Refresh data</span>
           </button>
         </div>
       </div>
@@ -322,7 +322,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-slate-500">Total Reports</span>
+            <span className="text-xs font-semibold text-slate-500">Total reports</span>
             <span className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </span>
@@ -332,7 +332,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-amber-800">Pending Review</span>
+            <span className="text-xs font-semibold text-amber-800">Pending review</span>
             <span className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
               <AlertTriangle className="w-4 h-4" />
             </span>
@@ -342,7 +342,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-rose-700">Active Missing</span>
+            <span className="text-xs font-semibold text-rose-700">Active missing</span>
             <span className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <MapPin className="w-4 h-4" />
             </span>
@@ -378,7 +378,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-indigo-700">Registered Users</span>
+            <span className="text-xs font-semibold text-indigo-700">Registered users</span>
             <span className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
               <Users className="w-4 h-4" />
             </span>
@@ -398,7 +398,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           }`}
         >
           <AlertTriangle className="w-4 h-4" />
-          <span>Pending Verification ({pendingReports.length})</span>
+          <span>Pending review ({pendingReports.length})</span>
         </button>
 
         <button
@@ -410,7 +410,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
-          <span>All Case Reports ({reports.length})</span>
+          <span>All reports ({reports.length})</span>
         </button>
 
         <button
@@ -422,7 +422,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Registered Users ({users.length})</span>
+          <span>Registered users ({users.length})</span>
         </button>
 
         <button
@@ -434,7 +434,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           }`}
         >
           <Database className="w-4 h-4" />
-          <span>Database & System Status</span>
+          <span>System status</span>
         </button>
       </div>
 
@@ -446,10 +446,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
                 <AlertTriangle className="w-4 h-4" />
               </span>
-              Pending Case Approvals (Action Required)
+              Reports awaiting review
             </h3>
             <p className="text-sm text-slate-500 mt-2 sm:ml-11">
-              Review submitted missing and found cases before they are publicly broadcasted to prevent spam or false reports.
+              Review each missing-person or found-person report before it is shared publicly.
             </p>
           </div>
 
@@ -458,9 +458,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <span className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 className="w-7 h-7 text-emerald-600" />
               </span>
-              <h4 className="font-bold text-slate-900">No pending reports!</h4>
+              <h4 className="font-bold text-slate-900">No reports are waiting for review</h4>
               <p className="text-sm text-slate-500 mt-1">
-                All submitted reports have been verified and processed.
+                All submitted reports have been reviewed.
               </p>
             </div>
           ) : (
@@ -476,7 +476,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       <div className="w-[72px] h-[88px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-sm">
                         <img
                           src={report.photo_url}
-                          alt={report.name || 'Person'}
+                          alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -491,13 +491,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             {isMissing ? 'Missing Report' : 'Found Report'}
                           </span>
                           <span className="text-[11px] bg-amber-50 text-amber-800 font-bold px-2.5 py-1 rounded-full border border-amber-200">
-                            Pending Review
+                            Pending review
                           </span>
                           <span className="text-[11px] font-mono text-slate-400">ID: #{report.id.slice(0, 8)}</span>
                         </div>
 
                         <h4 className="font-bold text-base sm:text-lg text-slate-950">
-                          {report.name || 'Unidentified Person'} ({report.gender}, {report.age} yrs)
+                          {report.name || 'Unidentified person'} ({report.gender}, {report.age} years old)
                         </h4>
 
                         <div className="text-sm text-slate-600 space-y-1">
@@ -510,7 +510,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             <strong>Contact:</strong> {report.contact_phone}
                           </p>
                           <p className="text-slate-500 text-xs">
-                            Submitted by: {report.reporter_name}
+                            Submitted by {report.reporter_name}
                           </p>
                         </div>
                       </div>
@@ -522,7 +522,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         onClick={() => onViewDetails(report)}
                         className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl border border-slate-200"
                       >
-                        Details
+                        View details
                       </button>
 
                       <button
@@ -530,13 +530,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           handleStatusChange(
                             report.id,
                             isMissing ? 'Missing' : 'Found',
-                            'Approved and verified by administrator.'
+                            'Approved and verified by an administrator.'
                           )
                         }
                         className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm"
                       >
                         <Check className="w-3.5 h-3.5" />
-                        <span>Approve Case</span>
+                        <span>Approve report</span>
                       </button>
 
                       <button
@@ -544,19 +544,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           handleStatusChange(
                             report.id,
                             'Closed',
-                            'Rejected by administrator: insufficient details or unverified.'
+                            'Rejected by an administrator because the details were incomplete or could not be verified.'
                           )
                         }
                         className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl flex items-center gap-1.5"
                       >
                         <X className="w-3.5 h-3.5" />
-                        <span>Reject</span>
+                        <span>Reject report</span>
                       </button>
 
                       <button
                         onClick={() => onEditReport(report)}
                         className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"
-                        title="Edit Report"
+                        title="Edit report"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
@@ -567,7 +567,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             onClick={() => handleDelete(report.id)}
                             className="px-2 py-1 bg-rose-600 text-white text-[11px] font-bold rounded"
                           >
-                            Confirm
+                            Confirm delete
                           </button>
                           <button
                             onClick={() => setConfirmDeleteId(null)}
@@ -580,7 +580,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         <button
                           onClick={() => setConfirmDeleteId(report.id)}
                           className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
-                          title="Delete Report"
+                          title="Delete report"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -602,7 +602,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search name, phone, city..."
+                placeholder="Search by name, phone, or city..."
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-hidden"
@@ -610,14 +610,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <span className="text-sm font-semibold text-slate-500 whitespace-nowrap">Filter Status:</span>
+              <span className="text-sm font-semibold text-slate-500 whitespace-nowrap">Filter by status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800"
               >
-                <option value="all">All Statuses</option>
-                <option value="Pending">Pending</option>
+                <option value="all">All statuses</option>
+                <option value="Pending">Pending review</option>
                 <option value="Missing">Missing</option>
                 <option value="Found">Found</option>
                 <option value="Reunited">Reunited</option>
@@ -630,13 +630,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             <table className="w-full text-left text-sm text-slate-700">
               <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[10px] font-bold border-b border-slate-200">
                 <tr>
-                  <th className="p-4 pl-5 whitespace-nowrap">ID</th>
+                  <th className="p-4 pl-5 whitespace-nowrap">Report ID</th>
                   <th className="p-4 whitespace-nowrap">Person</th>
-                  <th className="p-4 whitespace-nowrap">Type</th>
-                  <th className="p-4 whitespace-nowrap">Location & Date</th>
-                  <th className="p-4 whitespace-nowrap">Contact</th>
+                  <th className="p-4 whitespace-nowrap">Report type</th>
+                  <th className="p-4 whitespace-nowrap">Location and date</th>
+                  <th className="p-4 whitespace-nowrap">Contact number</th>
                   <th className="p-4 whitespace-nowrap">Status</th>
-                  <th className="p-4 text-right pr-5 whitespace-nowrap">Admin Actions</th>
+                  <th className="p-4 text-right pr-5 whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -659,9 +659,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           className="w-10 h-10 rounded-xl object-cover border border-slate-200"
                         />
                         <div>
-                          <div className="font-semibold text-slate-900 whitespace-nowrap">{report.name || 'Unidentified'}</div>
+                          <div className="font-semibold text-slate-900 whitespace-nowrap">{report.name || 'Unidentified person'}</div>
                           <div className="text-xs text-slate-400">
-                            {report.gender}, {report.age} yrs
+                            {report.gender}, {report.age} years old
                           </div>
                         </div>
                       </div>
@@ -692,7 +692,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           report.status
                         )}`}
                       >
-                        <option value="Pending">Pending</option>
+                        <option value="Pending">Pending review</option>
                         <option value="Missing">Missing</option>
                         <option value="Found">Found</option>
                         <option value="Reunited">Reunited</option>
@@ -704,21 +704,21 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         <button
                           onClick={() => onViewDetails(report)}
                           className="p-1 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded"
-                          title="View Details"
+                          title="View details"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => onPrintPoster(report)}
                           className="p-1 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded"
-                          title="Print Poster"
+                          title="Print poster"
                         >
                           <Printer className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => onEditReport(report)}
                           className="p-1 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded"
-                          title="Edit"
+                          title="Edit report"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
@@ -761,13 +761,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="font-black text-lg text-slate-950">Registered System Users</h3>
+              <h3 className="font-black text-lg text-slate-950">Registered users</h3>
               <p className="text-sm text-slate-500 mt-1">
-                List of registered guardians, volunteers, and system administrators in Cloud Firestore
+                People with accounts on the platform.
               </p>
             </div>
             <span className="text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-full font-bold ring-1 ring-blue-100">
-              {users.length} Users Total
+              {users.length === 1 ? '1 registered user' : `${users.length} registered users`}
             </span>
           </div>
 
@@ -775,12 +775,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             <table className="w-full text-left text-sm text-slate-700">
               <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider text-[10px] font-bold border-b border-slate-200">
                 <tr>
-                  <th className="p-4 pl-5 whitespace-nowrap">UID</th>
+                  <th className="p-4 pl-5 whitespace-nowrap">User ID</th>
                   <th className="p-4 whitespace-nowrap">Name</th>
                   <th className="p-4 whitespace-nowrap">Email Address</th>
-                  <th className="p-4 whitespace-nowrap">Alert Location</th>
-                  <th className="p-4 whitespace-nowrap">Account Role</th>
-                  <th className="p-4 pr-5 whitespace-nowrap">Joined Date</th>
+                  <th className="p-4 whitespace-nowrap">Alert location</th>
+                  <th className="p-4 whitespace-nowrap">Account type</th>
+                  <th className="p-4 pr-5 whitespace-nowrap">Joined</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -802,7 +802,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             : 'bg-slate-100 text-slate-700 border border-slate-200'
                         }`}
                       >
-                        {u.role === 'admin' ? 'Administrator' : 'Standard User'}
+                        {u.role === 'admin' ? 'Administrator' : 'User'}
                       </span>
                     </td>
                     <td className="p-4 pr-5 text-slate-500 whitespace-nowrap">
@@ -824,9 +824,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <Database className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-black text-lg text-slate-950">Database & System Architecture</h3>
+              <h3 className="font-black text-lg text-slate-950">System status</h3>
               <p className="text-sm text-slate-500 mt-1">
-                Firebase Cloud Firestore, Authentication, OpenStreetMap & Web Push Status
+                Current database, sign-in, map, and notification services.
               </p>
             </div>
           </div>
@@ -834,32 +834,31 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Cloud Database Engine
+                Cloud database
               </span>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-bold text-slate-900 text-sm">
-                  Connected to Firebase Cloud Firestore
+                  Connected to Cloud Firestore
                 </span>
               </div>
               <p className="text-xs text-slate-600">
-                Project: <code>{firebaseConfig.projectId}</code> • Database ID:{' '}
-                <code>{firestoreDatabaseId}</code>.
+                Project: <code>{firebaseConfig.projectId}</code> • Database: <code>{firestoreDatabaseId}</code>
               </p>
             </div>
 
             <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Security & Authentication
+                Account and data security
               </span>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span className="font-bold text-slate-900 text-sm">
-                  Firebase Auth + Firestore Rules + ID Token Verification
+                  Sign-in and database access controls are enabled
                 </span>
               </div>
               <p className="text-xs text-slate-600">
-                User sessions are authenticated with Firebase Google Sign-In, enforced by deployed Firestore security rules and verified on Express Web Push APIs.
+                User sessions use Google sign-in. Database rules and server-side checks help protect account and report data.
               </p>
             </div>
           </div>

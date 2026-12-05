@@ -81,10 +81,10 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
         onSuccess();
         onClose();
       } else {
-        setError(res.message || 'Failed to update report.');
+        setError(res.message || 'We couldn’t update this report. Please try again.');
       }
     } catch (err: any) {
-      setError(err?.message || 'Error occurred while saving changes.');
+      setError(err?.message || 'We couldn’t save your changes. Please try again.');
     } finally {
       setIsSaving(false);
     }
@@ -96,8 +96,8 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
         {/* Header */}
         <div className="bg-slate-900 text-white p-5 sm:p-6 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold">Edit Case Report #{report.id}</h2>
-            <p className="text-xs text-slate-400">Update person details, contact info, or case status</p>
+            <h2 className="text-xl font-bold">Edit report #{report.id}</h2>
+            <p className="text-xs text-slate-400">Update the person’s details, contact information, or report status.</p>
           </div>
           <button
             onClick={onClose}
@@ -118,17 +118,17 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
           {/* Status Selection */}
           <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
             <label className="block text-xs font-bold text-blue-950 uppercase tracking-wider mb-1.5">
-              Case Status
+              Report status
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as ReportStatus)}
               className="w-full p-2.5 bg-white border border-blue-300 rounded-lg text-sm font-bold text-slate-900 focus:outline-hidden"
             >
-              {isAdmin && <option value="Pending">Pending (Under Review)</option>}
-              <option value="Missing">Active Missing</option>
+              {isAdmin && <option value="Pending">Pending review</option>}
+              <option value="Missing">Missing</option>
               <option value="Found">Found</option>
-              <option value="Reunited">Safely Reunited (Resolved)</option>
+              <option value="Reunited">Reunited</option>
               <option value="Closed">Closed</option>
             </select>
           </div>
@@ -136,7 +136,7 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
           {/* Name & Age */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Person Name</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Person’s name</label>
               <input
                 type="text"
                 required
@@ -220,7 +220,7 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
 
           {/* Contact Phone */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Contact number</label>
             <input
               type="text"
               required
@@ -256,13 +256,13 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
           {isAdmin && (
             <div>
               <label className="block text-xs font-bold text-purple-900 mb-1">
-                Admin Review Notes & Verification Details
+                Administrator review notes
               </label>
               <textarea
                 rows={2}
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
-                placeholder="Add verification notes, police report number, etc."
+                placeholder="Add review details or a reference number."
                 className="w-full p-2.5 bg-purple-50/50 border border-purple-200 rounded-lg text-sm"
               />
             </div>
@@ -277,7 +277,7 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
                 className="px-4 py-2.5 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl flex items-center gap-1.5 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
-                <span>Delete Report</span>
+                <span>Delete report</span>
               </button>
             ) : <div />}
 
@@ -295,7 +295,7 @@ export const EditReportModal: React.FC<EditReportModalProps> = ({
                 className="px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
-                <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
+                <span>{isSaving ? 'Saving…' : 'Save changes'}</span>
               </button>
             </div>
           </div>

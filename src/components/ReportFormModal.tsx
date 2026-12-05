@@ -27,19 +27,19 @@ interface ReportFormModalProps {
 
 const SAMPLE_PHOTOS = [
   {
-    label: 'Child / Toddler',
+    label: 'Child',
     url: 'https://images.unsplash.com/photo-1543332164-6e82f355badc?w=600&auto=format&fit=crop&q=80',
   },
   {
-    label: 'Elderly / Senior',
+    label: 'Older adult',
     url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&auto=format&fit=crop&q=80',
   },
   {
-    label: 'Elderly Male',
+    label: 'Older adult',
     url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80',
   },
   {
-    label: 'Young Teen',
+    label: 'Teen',
     url: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&auto=format&fit=crop&q=80',
   },
 ];
@@ -47,11 +47,11 @@ const SAMPLE_PHOTOS = [
 async function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Failed to read selected image file.'));
+    reader.onerror = () => reject(new Error('We couldn’t read this image file.'));
     reader.onload = (event) => {
       const dataUrl = String(event.target?.result || '');
       const img = new Image();
-      img.onerror = () => reject(new Error('Unsupported or corrupted image file.'));
+      img.onerror = () => reject(new Error('This image file is unsupported or damaged. Choose another image.'));
       img.onload = () => {
         const maxDimension = 900;
         let width = img.width;
@@ -128,20 +128,20 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (!file) return;
 
     if (file.size > 10 * 1024 * 1024) {
-      setError('Photo size exceeds 10MB limit.');
+      setError('Choose an image smaller than 10 MB.');
       return;
     }
 
     try {
       const compressed = await compressImageToDataUrl(file);
       if (compressed.length > 880000) {
-        setError('Compressed image is still too large. Please choose a smaller photo or paste an image URL.');
+        setError('This image is still too large after compression. Choose a smaller image or enter an image URL.');
         return;
       }
       setPhotoUrl(compressed);
       setError(null);
     } catch (err: any) {
-      setError(err?.message || 'Could not process the selected image.');
+      setError(err?.message || 'We couldn’t process this image. Try another file.');
     }
   };
 
@@ -166,27 +166,27 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setError(null);
 
     if (!isAuthenticated || !user) {
-      setError('You must be signed in to submit a report.');
+      setError('Sign in to submit a report.');
       return;
     }
 
     if (isMissing && !name.trim()) {
-      setError('Please enter the missing person’s name.');
+      setError('Enter the missing person’s name.');
       return;
     }
 
     if (!age || isNaN(Number(age)) || Number(age) < 0 || Number(age) > 130) {
-      setError('Please enter a valid age between 0 and 130.');
+      setError('Enter an age between 0 and 130.');
       return;
     }
 
     if (!photoUrl.trim()) {
-      setError('Please provide a photo (upload or enter an image URL).');
+      setError('Add a photo by uploading an image or entering its URL.');
       return;
     }
 
     if (!locationValue.location.trim()) {
-      setError(`Please specify the ${isMissing ? 'last seen location' : 'found location'}.`);
+      setError(`Enter the ${isMissing ? 'last known location' : 'location where the person was found'}.`);
       return;
     }
 
@@ -198,18 +198,18 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
     if (isMissing && !hasValidCoordinates) {
       setError(
-        'Please select or pin the last-seen location on the map (or click Use GPS) so nearby users can be alerted after administrator approval.'
+        'Select the last known location on the map or use your current location. This helps us notify nearby users after the report is approved.'
       );
       return;
     }
 
     if (!reportDate) {
-      setError('Please specify the date.');
+      setError('Enter the date this person was last seen or found.');
       return;
     }
 
     if (!contactPhone.trim()) {
-      setError(`Please provide the ${isMissing ? 'guardian phone number' : 'finder phone number'}.`);
+      setError(`Enter a ${isMissing ? 'guardian' : 'finder'} contact number.`);
       return;
     }
 
@@ -241,7 +241,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       onSuccess();
       onClose();
     } catch (err: any) {
-      let friendly = 'Failed to submit report. Please try again.';
+      let friendly = 'We couldn’t submit your report. Please try again.';
       try {
         const parsed = JSON.parse(err?.message || '');
         if (parsed?.error) friendly = parsed.error;
@@ -269,12 +269,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             </div>
             <div>
               <h2 className="text-xl font-black tracking-tight">
-                {isMissing ? 'Report a Missing Person' : 'Report a Found Person'}
+                {isMissing ? 'Report a missing person' : 'Report a person found'}
               </h2>
               <p className="text-xs text-white/80">
                 {isMissing
-                  ? 'Submit details for review. Nearby residents are alerted after administrator approval.'
-                  : 'Help a lost child or elderly person safely reconnect with their family'}
+                  ? 'An administrator will review your report before it is shared with nearby users.'
+                  : 'Share where you found this person so their family can reconnect with them.'}
               </p>
             </div>
           </div>
@@ -298,7 +298,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             }`}
           >
             <AlertCircle className="w-4 h-4" />
-            <span>Missing Person (Search Case)</span>
+            <span>Report a missing person</span>
           </button>
 
           <button
@@ -311,7 +311,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             }`}
           >
             <PlusCircle className="w-4 h-4" />
-            <span>Found Person (Safe Care Case)</span>
+            <span>Report a person found</span>
           </button>
         </div>
 
@@ -329,12 +329,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                {isMissing ? 'Full Name of Missing Person *' : 'Name of Found Person (Optional)'}
+                {isMissing ? 'Missing person’s full name *' : 'Person’s name (optional)'}
               </label>
               <input
                 type="text"
                 required={isMissing}
-                placeholder={isMissing ? 'e.g. Lucas Davis' : 'e.g. Unknown / Emma'}
+                placeholder={isMissing ? 'e.g. Jordan Lee' : 'e.g. Unknown or Alex'}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -344,7 +344,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  {isMissing ? 'Age (Years) *' : 'Est. Age *'}
+                  {isMissing ? 'Age (years) *' : 'Estimated age *'}
                 </label>
                 <input
                   type="number"
@@ -375,19 +375,19 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
           {/* Row 2: Photo Upload & URL & Samples */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Photo of Person *</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Photo *</label>
             <div className="space-y-2">
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Paste direct image URL (https://...)"
+                  placeholder="Enter a direct image URL (https://…)"
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   className="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
                 />
                 <label className="cursor-pointer px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-colors">
                   <Upload className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Upload File</span>
+                  <span>Upload image</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -399,7 +399,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-500" /> Quick Sample Photos:
+                  <Sparkles className="w-3 h-3 text-amber-500" /> Sample photos:
                 </span>
                 {SAMPLE_PHOTOS.map((sample, idx) => (
                   <button
@@ -418,14 +418,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   <div className="w-14 h-14 rounded-lg overflow-hidden bg-slate-200 shrink-0">
                     <img
                       src={photoUrl}
-                      alt="Preview"
+                      alt="Photo preview"
                       className="w-full h-full object-cover"
-                      onError={() => setError('Invalid image URL. Please check the image link.')}
+                      onError={() => setError('This image URL is invalid or unavailable. Check the link and try again.')}
                     />
                   </div>
                   <div className="text-xs text-slate-600">
                     <p className="font-bold text-slate-800 flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Photo Loaded Successfully
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Photo loaded
                     </p>
                     <p className="text-[11px] text-slate-500 truncate max-w-xs">{photoUrl.slice(0, 80)}</p>
                   </div>
@@ -436,13 +436,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
           {/* Row 3: Interactive OpenStreetMap Location Picker */}
           <LocationPickerMap
-            label={isMissing ? 'Last Seen Location (Map Pin Required) *' : 'Found Location (Search or Pin on Map) *'}
+            label={isMissing ? 'Last known location *' : 'Where the person was found *'}
             value={locationValue}
             onChange={setLocationValue}
             placeholder={
               isMissing
-                ? 'Type address/landmark (click Search) or click on the map...'
-                : 'Type found location (click Search) or click on the map...'
+                ? 'Enter an address or landmark, then select Search or place a pin on the map.'
+                : 'Enter the found location, then select Search or place a pin on the map.'
             }
             required={true}
             heightClass="h-56 sm:h-64"
@@ -454,7 +454,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-blue-600" />
-                {isMissing ? 'Last Seen Date *' : 'Found Date *'}
+                {isMissing ? 'Date last seen *' : 'Date found *'}
               </label>
               <input
                 type="date"
@@ -468,11 +468,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-blue-600" />
-                {isMissing ? 'Last Seen Time' : 'Found Time'}
+                {isMissing ? 'Time last seen' : 'Time found'}
               </label>
               <input
                 type="text"
-                placeholder="e.g. 04:30 PM"
+                placeholder="e.g. 4:30 PM"
                 value={reportTime}
                 onChange={(e) => setReportTime(e.target.value)}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
@@ -483,11 +483,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {/* Row 5: Clothing Description */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              Clothing Description (Colors, Jacket, Shoes, Accessories)
+              Clothing and appearance (colors, clothing, shoes, accessories)
             </label>
             <textarea
               rows={2}
-              placeholder="e.g. Blue dinosaur t-shirt, beige shorts, red light-up sneakers, wearing glasses"
+              placeholder="e.g. Blue T-shirt, beige shorts, red sneakers, and glasses"
               value={clothingDescription}
               onChange={(e) => setClothingDescription(e.target.value)}
               className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
@@ -497,11 +497,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {/* Row 6: Additional Information */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              Additional Information (Medical conditions, Memory loss, Identifying marks, Languages)
+              Additional details (medical needs, identifying marks, languages)
             </label>
             <textarea
               rows={2}
-              placeholder="e.g. Friendly, responds to nickname Luke, has mild memory disorientation, carrying a small backpack..."
+              placeholder="e.g. Responds to Alex, has a small birthmark on the left arm, speaks English and Spanish"
               value={additionalInfo}
               onChange={(e) => setAdditionalInfo(e.target.value)}
               className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
@@ -512,7 +512,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
               <Phone className="w-3.5 h-3.5 text-blue-600" />
-              {isMissing ? 'Guardian Contact Phone Number *' : 'Finder Contact Phone Number *'}
+              {isMissing ? 'Guardian contact number *' : 'Your contact number *'}
             </label>
             <input
               type="tel"
@@ -543,10 +543,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               } disabled:opacity-50`}
             >
               {isSubmitting
-                ? 'Submitting...'
+                ? 'Submitting…'
                 : isMissing
-                ? 'Submit Missing Person Report'
-                : 'Submit Found Person Report'}
+                ? 'Submit missing-person report'
+                : 'Submit found-person report'}
             </button>
           </div>
         </form>

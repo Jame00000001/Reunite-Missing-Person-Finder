@@ -62,7 +62,7 @@ export const ReportLocationMap: React.FC<ReportLocationMapProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
           <MapPin className="w-3.5 h-3.5 text-rose-600" />
-          <span>{isMissing ? 'Last Seen Location Map' : 'Found Location Map'}</span>
+          <span>{isMissing ? 'Last known location' : 'Found location'}</span>
         </h4>
         <a
           href={osmUrl}
@@ -70,7 +70,7 @@ export const ReportLocationMap: React.FC<ReportLocationMapProps> = ({
           rel="noopener noreferrer"
           className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
         >
-          <span>Open in OpenStreetMap</span>
+          <span>View on OpenStreetMap</span>
           <ExternalLink className="w-3 h-3" />
         </a>
       </div>
@@ -89,7 +89,7 @@ export const ReportLocationMap: React.FC<ReportLocationMapProps> = ({
               <div className="text-slate-800 max-w-[210px]">
                 <p className="text-xs font-bold text-slate-900 m-0">{personName}</p>
                 <p className="text-[11px] text-slate-600 mt-1 mb-0">
-                  {isMissing ? 'Last Seen:' : 'Found At:'} {locationLabel}
+                  {isMissing ? 'Last known location:' : 'Found at:'} {locationLabel}
                 </p>
                 <p className="text-[10px] text-slate-400 mt-1 mb-0">
                   {latitude!.toFixed(5)}, {longitude!.toFixed(5)}

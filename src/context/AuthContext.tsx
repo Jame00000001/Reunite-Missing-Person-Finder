@@ -36,30 +36,30 @@ function getAuthErrorMessage(error: any, action: 'sign in' | 'register'): string
   switch (error?.code) {
     case 'auth/operation-not-allowed':
     case 'auth/admin-restricted-operation':
-      return 'Email and password sign-in is disabled for this Firebase project. Enable Email/Password in Firebase Console → Authentication → Sign-in method.';
+      return 'Email and password sign-in is unavailable right now. Please try again later or contact support.';
     case 'auth/unauthorized-domain':
-      return 'This site domain is not authorized for Firebase Authentication. Add the hostname (for example, localhost) in Firebase Console → Authentication → Settings → Authorized domains.';
+      return 'This site is not set up for sign-in yet. Please try again later or contact support.';
     case 'auth/configuration-not-found':
-      return 'Firebase Authentication is not initialized for the configured project. Deploy the auth section of firebase.json or enable Authentication in that project’s Firebase Console.';
+      return 'The account service is not available right now. Please try again later or contact support.';
     case 'auth/invalid-api-key':
     case 'auth/project-not-found':
-      return 'Firebase is configured with an invalid or unavailable project. Check the VITE_FIREBASE_* values in .env and restart the dev server.';
+      return 'We couldn’t connect to the account service. Please try again later or contact support.';
     case 'auth/invalid-credential':
     case 'auth/user-not-found':
     case 'auth/wrong-password':
       return action === 'sign in'
-        ? 'Email or password is incorrect. The old MySQL demo accounts are not Firebase accounts; create an account here or use credentials registered in Firebase.'
-        : 'These credentials could not be used to create an account. Check your email and password, then try again.';
+        ? 'Your email address or password is incorrect. Check your details and try again.'
+        : 'We couldn’t create your account with those details. Check your information and try again.';
     case 'auth/email-already-in-use':
-      return 'An account with this email already exists. Sign in instead.';
+      return 'An account with this email address already exists. Sign in instead.';
     case 'auth/invalid-email':
       return 'Enter a valid email address.';
     case 'auth/weak-password':
       return 'Choose a password with at least 6 characters.';
     case 'auth/user-disabled':
-      return 'This account has been disabled. Contact the project administrator.';
+      return 'This account is disabled. Please contact support.';
     case 'auth/too-many-requests':
-      return 'Sign-in is temporarily blocked after too many attempts. Wait a little and try again.';
+      return 'Too many sign-in attempts. Please wait a few minutes, then try again.';
     default:
       return error?.message || `Unable to ${action}. Please try again.`;
   }
@@ -192,7 +192,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
       return {
         success: true,
-        message: 'Signed in successfully with Google.',
+        message: 'You’re signed in with Google.',
         user: profile,
       };
     } catch (err: any) {
@@ -202,7 +202,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         return {
           success: false,
           message:
-            'Sign-in popup was closed before completing authentication.',
+            'The sign-in window was closed before sign-in was complete.',
         };
       }
 
@@ -210,7 +210,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         return {
           success: false,
           message:
-            'Sign-in popup was blocked by your browser. Please allow popups for this site.',
+            'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
         };
       }
 
@@ -232,7 +232,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         await signOut(auth);
         return {
           success: false,
-          message: 'Verify your email before signing in. We sent a new verification link; check your inbox and spam folder.',
+          message: 'Verify your email before signing in. We sent you a new link; check your inbox and spam folder.',
         };
       }
       const profile = await loadUserProfile(credential.user);
@@ -248,7 +248,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       if (auth.currentUser?.uid === credential.user.uid) {
         setUser(profile);
       }
-      return { success: true, message: 'Logged in successfully.', user: profile };
+      return { success: true, message: 'You’re signed in.', user: profile };
     } catch (err: any) {
       return { success: false, message: getAuthErrorMessage(err, 'sign in') };
     } finally {
@@ -266,7 +266,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       await sendPasswordResetEmail(auth, normalizedEmail);
       return {
         success: true,
-        message: 'Password reset instructions have been sent. Check your inbox and spam folder.',
+        message: 'Password reset instructions were sent. Check your inbox and spam folder.',
       };
     } catch (err: any) {
       return { success: false, message: getAuthErrorMessage(err, 'sign in') };
@@ -284,7 +284,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       return {
         success: true,
         requiresEmailVerification: true,
-        message: 'Account created. Verify your email using the link we sent, then sign in to finish setting up your profile.',
+        message: 'Your account has been created. Verify your email using the link we sent, then sign in to finish setup.',
       };
     } catch (err: any) {
       if (auth.currentUser && !auth.currentUser.emailVerified) {

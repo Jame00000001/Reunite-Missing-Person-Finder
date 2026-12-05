@@ -60,7 +60,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none" />
           <div className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-bold w-fit mb-5">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Community-Driven Missing & Found Network</span>
+            <span>Community-powered missing and found person network</span>
           </div>
 
           <h1 className="relative text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-slate-950 leading-[1.08] mb-5 tracking-[-0.045em]">
@@ -69,8 +69,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </h1>
 
           <p className="relative text-base sm:text-lg text-slate-600 mb-8 max-w-xl leading-8">
-            A verified platform to help families, guardians, and local communities report and locate
-            missing children, vulnerable elderly citizens, and unidentified individuals safely.
+            Reunite helps families and communities report missing people, share information about
+            people who have been found, and support safe reunions.
           </p>
 
           {/* Large Action Buttons with Colored Glow Shadows */}
@@ -80,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="flex-1 bg-rose-600 text-white py-3.5 px-5 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-rose-700 transition-all hover:-translate-y-0.5 shadow-lg shadow-rose-600/15 text-sm"
             >
               <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>Report Missing</span>
+              <span>Report missing</span>
             </button>
 
             <button
@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="flex-1 bg-emerald-600 text-white py-3.5 px-5 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-600/15 text-sm"
             >
               <PlusCircle className="w-5 h-5 shrink-0" />
-              <span>Report Found</span>
+              <span>Report found</span>
             </button>
 
             <button
@@ -102,14 +102,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {!isAuthenticated && (
             <p className="text-xs text-slate-500 mt-6">
-              Guardian or search volunteer?{' '}
+              Are you a guardian or community volunteer?{' '}
               <button
                 onClick={() => onOpenAuth('register')}
                 className="text-blue-700 font-bold underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               >
                 Create an account
               </button>{' '}
-              to track cases and receive instant notifications.
+              to manage reports and receive nearby alerts.
             </p>
           )}
         </div>
@@ -122,19 +122,19 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Search className="w-5 h-5 text-blue-600" />
             </div>
             <p className="text-sm text-slate-500 mb-5 leading-relaxed">
-              Find active missing or found person records across your area instantly.
+              Search for missing-person and found-person reports in your area.
             </p>
 
             <form onSubmit={handleQuickSearchSubmit} className="space-y-4">
               <div>
                 <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Location / City
+                  City, neighborhood, or landmark
                 </label>
                 <div className="relative">
                   <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
-                    placeholder="e.g. Dhaka, New York, Park"
+                    placeholder="e.g. Dhaka, Brooklyn, or Central Park"
                     value={quickLocation}
                     onChange={(e) => setQuickLocation(e.target.value)}
                     className="w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
@@ -144,18 +144,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div>
                 <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Category
+                  Age group
                 </label>
                 <select
                   value={quickCategory}
                   onChange={(e) => setQuickCategory(e.target.value)}
                   className="w-full py-3 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="all">All Categories</option>
-                  <option value="child">Children (0-12 yrs)</option>
-                  <option value="teen">Teens (13-17 yrs)</option>
-                  <option value="adult">Adults (18-59 yrs)</option>
-                  <option value="elderly">Elderly / Senior (60+ yrs)</option>
+                  <option value="all">All age groups</option>
+                  <option value="child">Children (ages 0–12)</option>
+                  <option value="teen">Teens (ages 13–17)</option>
+                  <option value="adult">Adults (ages 18–59)</option>
+                  <option value="elderly">Older adults (ages 60+)</option>
                 </select>
               </div>
 
@@ -164,14 +164,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="w-full bg-blue-600 hover:bg-blue-700 py-3.5 rounded-xl font-bold text-sm text-white mt-2 transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2"
               >
                 <Search className="w-4 h-4" />
-                <span>Search Database</span>
+                <span>Search cases</span>
               </button>
             </form>
           </div>
 
           <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>Verified Cases</span>
-            <span className="font-bold text-emerald-400">{stats.total} Total Records</span>
+            <span>Public cases</span>
+            <span className="font-bold text-emerald-400">{stats.total} total</span>
           </div>
         </div>
       </section>
@@ -181,45 +181,45 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Total Reports
+              Total reports
             </span>
             <span className="w-2 h-2 rounded-full bg-slate-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-900">{stats.total}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Submitted cases to date</p>
+          <p className="text-[11px] text-slate-400 mt-1">Reports submitted to date</p>
         </div>
 
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
-              Active Missing
+              Active missing-person reports
             </span>
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
           </div>
           <div className="text-3xl font-extrabold text-rose-600">{stats.missing}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Under active search</p>
+          <p className="text-[11px] text-slate-400 mt-1">Currently being searched for</p>
         </div>
 
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-              Found Persons
+              People reported found
             </span>
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
           </div>
           <div className="text-3xl font-extrabold text-emerald-600">{stats.found}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Awaiting guardian pickup</p>
+          <p className="text-[11px] text-slate-400 mt-1">Reports of people who have been found</p>
         </div>
 
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
-              Safely Reunited
+              Reunited
             </span>
             <span className="w-2 h-2 rounded-full bg-teal-500" />
           </div>
           <div className="text-3xl font-extrabold text-teal-600">{stats.reunited}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Resolved reunions</p>
+          <p className="text-[11px] text-slate-400 mt-1">Reports marked as resolved</p>
         </div>
       </section>
 
@@ -228,10 +228,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="flex items-center justify-between shrink-0">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Recent Reports
+              Recent cases
             </h2>
             <p className="text-xs text-slate-500">
-              Latest missing and found alerts requiring community attention
+              Recent missing-person and found-person reports shared with the community
             </p>
           </div>
 
@@ -239,14 +239,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={onNavigateToSearch}
             className="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 hover:underline"
           >
-            <span>View all active cases</span>
+            <span>View all cases</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         {urgentReports.length === 0 ? (
           <div className="bg-white p-10 rounded-xl border border-slate-200 text-center text-slate-500">
-            No public cases currently found.
+            No public cases are available yet.
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -269,7 +269,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             How Reunite Works
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            A structured 4-step workflow to maximize the speed and safety of family reunifications.
+            Here’s how reports are reviewed and shared to help people reconnect safely.
           </p>
         </div>
 
@@ -279,9 +279,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               1
             </div>
-            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Submit Details</h3>
+            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Submit a report</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Provide clear photo, last seen/found location, exact timestamp, clothing details, and contact.
+              Share a clear photo, the last-seen or found location and time, clothing details, and a contact number.
             </p>
           </div>
 
@@ -290,9 +290,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="w-9 h-9 rounded-lg bg-purple-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               2
             </div>
-            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Admin Review</h3>
+            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Report review</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Admins verify report authenticity to prevent false alarms and coordinate with authorities.
+              An administrator reviews each report before it is shared publicly.
             </p>
           </div>
 
@@ -301,9 +301,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="w-9 h-9 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               3
             </div>
-            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Public Broadcast</h3>
+            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Share with the community</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Active alerts and printable flyers are instantly accessible to search volunteers and neighbors.
+              Approved reports and printable flyers are available to nearby community members.
             </p>
           </div>
 
@@ -312,9 +312,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-3">
               4
             </div>
-            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Safe Reunion</h3>
+            <h3 className="font-bold text-sm text-slate-900 mb-1.5">Confirm a reunion</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Finders contact the verified guardian directly, and the case status is updated to Reunited.
+              Contact the person listed on the report and update the case once everyone is safely reunited.
             </p>
           </div>
         </div>
@@ -325,11 +325,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="space-y-1.5 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight">Need Immediate Emergency Help?</h3>
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight">Need urgent help?</h3>
           </div>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-            If a child or elderly individual with dementia has gone missing in the last 2 hours,
-            contact national emergency police numbers immediately.
+            If someone is in immediate danger or needs urgent assistance, contact your local emergency services.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -338,14 +337,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="px-5 py-2.5 rounded-lg bg-rose-600 text-white font-bold text-xs hover:bg-rose-500 flex items-center gap-2 transition-colors shadow-xs"
           >
             <PhoneCall className="w-3.5 h-3.5" />
-            <span>Call Emergency (999 / 911)</span>
+            <span>Call emergency services (999 / 911)</span>
           </a>
           <a
             href="tel:109"
             className="px-5 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs border border-slate-600 flex items-center gap-2 transition-colors"
           >
             <PhoneCall className="w-3.5 h-3.5" />
-            <span>Child Helpline (109)</span>
+            <span>Child helpline (109)</span>
           </a>
         </div>
       </section>

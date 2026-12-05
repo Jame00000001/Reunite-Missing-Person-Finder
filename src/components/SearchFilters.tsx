@@ -39,7 +39,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder="Search by person name, clothing, landmark, or description..."
+            placeholder="Search by name, clothing, landmark, or other details..."
             value={filters.search}
             onChange={(e) => onFilterChange({ search: e.target.value })}
             className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
@@ -50,7 +50,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder="Filter by city / area..."
+            placeholder="Filter by city or area..."
             value={filters.location}
             onChange={(e) => onFilterChange({ location: e.target.value })}
             className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
@@ -71,7 +71,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
           }`}
         >
-          All Cases
+          All reports
         </button>
         <button
           onClick={() => onFilterChange({ type: 'missing' })}
@@ -81,7 +81,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
               : 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
           }`}
         >
-          Missing People
+          Missing people
         </button>
         <button
           onClick={() => onFilterChange({ type: 'found' })}
@@ -91,7 +91,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
               : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
           }`}
         >
-          Found People
+          Found people
         </button>
       </div>
 
@@ -99,14 +99,14 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         {/* Status */}
         <div>
-          <label className="block text-slate-600 font-bold mb-1">Case Status</label>
+          <label className="block text-slate-600 font-bold mb-1">Report status</label>
           <select
             value={filters.status}
             onChange={(e) => onFilterChange({ status: e.target.value })}
           className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
-            <option value="all">All Statuses</option>
-            <option value="Missing">Active Missing</option>
+            <option value="all">All statuses</option>
+            <option value="Missing">Missing</option>
             <option value="Found">Found</option>
             <option value="Reunited">Reunited</option>
             <option value="Closed">Closed</option>
@@ -121,7 +121,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
             onChange={(e) => onFilterChange({ gender: e.target.value })}
           className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
-            <option value="all">All Genders</option>
+            <option value="all">All genders</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
@@ -130,17 +130,17 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
 
         {/* Age Category */}
         <div>
-          <label className="block text-slate-600 font-bold mb-1">Age Group</label>
+          <label className="block text-slate-600 font-bold mb-1">Age group</label>
           <select
             value={filters.ageCategory}
             onChange={(e) => onFilterChange({ ageCategory: e.target.value })}
           className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-blue-600"
           >
-            <option value="all">All Ages</option>
-            <option value="child">Child (0 - 12 yrs)</option>
-            <option value="teen">Teen (13 - 17 yrs)</option>
-            <option value="adult">Adult (18 - 59 yrs)</option>
-            <option value="elderly">Elderly / Senior (60+ yrs)</option>
+            <option value="all">All ages</option>
+            <option value="child">Children (ages 0–12)</option>
+            <option value="teen">Teens (ages 13–17)</option>
+            <option value="adult">Adults (ages 18–59)</option>
+            <option value="elderly">Older adults (ages 60+)</option>
           </select>
         </div>
 
@@ -152,11 +152,11 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
               className="w-full p-2.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl font-bold hover:bg-rose-100 flex items-center justify-center gap-1 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Filters</span>
+              <span>Clear filters</span>
             </button>
           ) : (
             <div className="p-2 bg-slate-100 text-slate-600 rounded-lg text-center font-semibold text-xs">
-              Showing {totalResults} cases
+              Showing {totalResults} reports
             </div>
           )}
         </div>

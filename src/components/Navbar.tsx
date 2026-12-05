@@ -46,15 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-medium">
             <span className="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <span className="text-slate-300">Need urgent help? 24/7 emergency line:</span>
+            <span className="text-slate-300">Need urgent help? Call an emergency hotline:</span>
             <a href="tel:999" className="underline font-bold text-rose-300 hover:text-white flex items-center gap-1">
               <PhoneCall className="w-3 h-3" /> 999 / 109 / (800) 555-0199
             </a>
           </div>
           <div className="hidden md:flex items-center gap-4 text-slate-400 text-xs">
-            <span>Community response network</span>
+            <span>Community-led response</span>
             <span className="text-slate-600">•</span>
-            <span>Verified Guardian Network</span>
+            <span>Verified guardian network</span>
           </div>
         </div>
       </div>
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <Search className="w-4 h-4" />
-              <span>Search Directory</span>
+              <span>Search reports</span>
             </button>
 
             <div className="h-7 w-px bg-slate-200 mx-1" />
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-100 transition-colors"
             >
               <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
-              <span>Report Missing</span>
+              <span>Report missing</span>
             </button>
 
             {/* Quick Action: Report Found */}
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 transition-colors"
             >
               <PlusCircle className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Report Found</span>
+              <span>Report found</span>
             </button>
 
             {/* Dashboard Link if Logged In */}
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <LayoutDashboard className="w-4 h-4" />
-                <span>My Reports</span>
+                <span>My reports</span>
               </button>
             )}
 
@@ -172,12 +172,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                         user.role === 'admin' ? 'bg-purple-500' : 'bg-emerald-500'
                       }`}
                     />
-                    {user.role === 'admin' ? 'Admin' : 'Guardian'}
+                    {user.role === 'admin' ? 'Administrator' : 'Guardian'}
                   </span>
                 </div>
                 <button
                   onClick={() => void logout()}
-                  title="Logout"
+                  title="Log out"
                   className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
@@ -189,13 +189,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => onOpenAuth('login')}
                   className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
                 >
-                  Log In
+                  Sign in
                 </button>
                 <button
                   onClick={() => onOpenAuth('register')}
                   className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5"
                 >
-                  Register
+                  Create account
                 </button>
               </div>
             )}
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
-              aria-label="Toggle Navigation Menu"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Search className="w-4 h-4" />
-            <span>Search People</span>
+            <span>Search reports</span>
           </button>
           <div className="grid grid-cols-2 gap-2 pt-2 pb-2">
             <button
@@ -243,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="px-3 py-3 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-100 flex items-center justify-center gap-1.5"
             >
               <AlertCircle className="w-4 h-4 text-rose-600" />
-              <span>Report Missing</span>
+              <span>Report missing</span>
             </button>
             <button
               onClick={() => {
@@ -253,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="px-3 py-3 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 flex items-center justify-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4 text-emerald-600" />
-              <span>Report Found</span>
+              <span>Report found</span>
             </button>
           </div>
 
@@ -265,7 +265,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <LayoutDashboard className="w-4 h-4" />
-              <span>My Dashboard</span>
+              <span>My reports</span>
             </button>
           )}
 
@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             {pendingCount > 0 && (
               <span className="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded-full">
-                {pendingCount} Pending
+                {pendingCount} pending
               </span>
             )}
           </button>
@@ -303,7 +303,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="px-3.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 rounded-xl flex items-center gap-1"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                Logout
+                Log out
               </button>
             </div>
           ) : (
@@ -315,7 +315,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="flex-1 py-2.5 text-center text-sm font-semibold border border-slate-300 rounded-xl text-slate-700"
               >
-                Log In
+                Sign in
               </button>
               <button
                 onClick={() => {
@@ -324,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="flex-1 py-2.5 text-center text-sm font-semibold bg-blue-600 text-white rounded-xl"
               >
-                Register
+                Create account
               </button>
             </div>
           )}

@@ -62,7 +62,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
       setMyReports(reports);
     } catch (err: any) {
       console.error('Failed to fetch user reports:', err);
-      setErrorMsg('Failed to load your reports from Firestore.');
+      setErrorMsg('We couldn’t load your reports. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -79,12 +79,12 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
     setErrorMsg(null);
     try {
       await deleteReportInFirestore(id);
-      setFeedback('Report deleted successfully.');
+      setFeedback('Report deleted.');
       setConfirmDeleteId(null);
       setMyReports((prev) => prev.filter((r) => r.id !== id));
       if (onDataChanged) onDataChanged();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Error occurred while deleting report.');
+      setErrorMsg(err?.message || 'We couldn’t delete this report. Please try again.');
     } finally {
       setDeletingId(null);
     }
@@ -94,12 +94,12 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
     setErrorMsg(null);
     try {
       await updateReportInFirestore(report.id, { status: 'Reunited' }, isAdmin);
-      setFeedback(`Case #${report.id.slice(0, 8)} marked as Reunited!`);
+      setFeedback(`Report #${report.id.slice(0, 8)} marked as reunited.`);
       setConfirmReuniteId(null);
       await fetchMyReports();
       if (onDataChanged) onDataChanged();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Failed to update case status.');
+      setErrorMsg(err?.message || 'We couldn’t update the report status. Please try again.');
     }
   };
 
@@ -109,8 +109,8 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         <div className="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Administrator Account</h2>
-        <p className="text-sm text-slate-500">Use the Admin Portal to review reports and manage the community.</p>
+        <h2 className="text-xl font-bold text-slate-900">Administrator account</h2>
+        <p className="text-sm text-slate-500">Use the Admin Portal to review reports and manage the platform.</p>
       </div>
     );
   }
@@ -121,16 +121,16 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
           <LayoutDashboard className="w-7 h-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">User Dashboard Sign-In Required</h2>
+        <h2 className="text-xl font-bold text-slate-900">Sign in to view your dashboard</h2>
         <p className="text-xs text-slate-500">
-          Sign in or create a user account to view your submitted reports and manage nearby alerts.
+          Sign in or create an account to view your reports and manage nearby alerts.
         </p>
         <div className="pt-2">
           <button
             onClick={() => onOpenAuth('login')}
             className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-colors shadow-sm"
           >
-            Sign In to Your Dashboard
+            Sign in to your dashboard
           </button>
         </div>
       </div>
@@ -166,7 +166,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
         <div className="relative">
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">
-              User Dashboard
+              Your dashboard
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
@@ -185,14 +185,14 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             className="px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-rose-600/25 transition-all"
           >
             <AlertCircle className="w-4 h-4" />
-            <span>File Missing Person</span>
+            <span>Report missing person</span>
           </button>
           <button
             onClick={onOpenReportFound}
             className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-emerald-600/25 transition-all"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>File Found Person</span>
+            <span>Report found person</span>
           </button>
         </div>
       </div>
@@ -245,10 +245,10 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <span>Nearby Missing Person Alerts</span>
+                <span>Nearby missing-person alerts</span>
                 {unreadAlertsCount > 0 && (
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white">
-                    {unreadAlertsCount} New
+                    {unreadAlertsCount === 1 ? '1 new alert' : `${unreadAlertsCount} new alerts`}
                   </span>
                 )}
               </h3>
@@ -258,7 +258,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                       user.location_label ||
                       `${Number(user.latitude).toFixed(4)}, ${Number(user.longitude).toFixed(4)}`
                     }`
-                  : 'Set your location and enable alerts to hear when an administrator approves a nearby missing-person report.'}
+                  : 'Set your location and enable alerts to be notified when a nearby missing-person report is approved.'}
               </p>
             </div>
           </div>
@@ -270,8 +270,8 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
             <Bell className="w-3.5 h-3.5" />
             <span>
               {user?.latitude !== null && user?.latitude !== undefined
-                ? 'Manage Location & Alerts'
-                : 'Enable Location Alerts'}
+                ? 'Manage location and alerts'
+                : 'Set up location alerts'}
             </span>
           </button>
         </div>
@@ -280,15 +280,15 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
       {/* User Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 text-center shadow-sm">
-          <span className="text-xs font-bold text-slate-500 block">Total Reports</span>
+          <span className="text-xs font-bold text-slate-500 block">Total reports</span>
           <span className="text-2xl font-black text-slate-900">{totalUserReports}</span>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-amber-200/80 text-center shadow-sm">
-          <span className="text-xs font-bold text-amber-600 block">Under Review</span>
+          <span className="text-xs font-bold text-amber-600 block">Pending review</span>
           <span className="text-2xl font-black text-amber-600">{pendingCount}</span>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-rose-200/80 text-center shadow-sm">
-          <span className="text-xs font-bold text-rose-600 block">Active Missing</span>
+          <span className="text-xs font-bold text-rose-600 block">Active missing</span>
           <span className="text-2xl font-black text-rose-600">{missingCount}</span>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-emerald-200/80 text-center shadow-sm">
@@ -305,16 +305,16 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
       <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 className="font-black text-lg text-slate-900">Your Submitted Case Reports</h3>
+            <h3 className="font-black text-lg text-slate-900">Your reports</h3>
             <p className="text-xs text-slate-500">
-              Manage your reports, edit details, or mark located individuals as reunited.
+              Review your reports, update details, or mark a case as reunited.
             </p>
           </div>
           <button
             onClick={fetchMyReports}
             className="text-xs font-bold text-blue-600 hover:text-blue-700"
           >
-            Refresh
+            Refresh reports
           </button>
         </div>
 
@@ -329,9 +329,9 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
               <AlertCircle className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-base font-bold text-slate-800">You have not submitted any reports yet.</p>
+              <p className="text-base font-bold text-slate-800">You haven’t submitted any reports yet.</p>
               <p className="text-xs text-slate-500 mt-1">
-                If someone in your care is missing or if you found someone lost, submit a report below.
+                If someone is missing or you’ve found someone who may need help, submit a report below.
               </p>
             </div>
             <div className="flex justify-center gap-3">
@@ -364,7 +364,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                     <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
                       <img
                         src={report.photo_url}
-                        alt={report.name || 'Person'}
+                        alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -383,9 +383,9 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                             report.status
                           )}`}
                         >
-                          {report.status}
+                          {report.status === 'Pending' ? 'Pending review' : report.status}
                         </span>
-                        <span className="text-xs text-slate-400">ID: #{report.id.slice(0, 8)}</span>
+                        <span className="text-xs text-slate-400">Report #{report.id.slice(0, 8)}</span>
                       </div>
 
                       <h4 className="font-bold text-base text-slate-900">
@@ -408,7 +408,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
                       {report.admin_notes && (
                         <p className="text-xs text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md inline-block font-medium">
-                          Note from Admin: {report.admin_notes}
+                          Administrator note: {report.admin_notes}
                         </p>
                       )}
                     </div>
@@ -421,7 +421,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                       className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg flex items-center gap-1"
                     >
                       <Eye className="w-3.5 h-3.5" />
-                      <span>View</span>
+                      <span>View details</span>
                     </button>
 
                     <button
@@ -429,7 +429,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                       className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg flex items-center gap-1"
                     >
                       <Printer className="w-3.5 h-3.5" />
-                      <span>Poster</span>
+                      <span>Print poster</span>
                     </button>
 
                     {!isTerminal && (
@@ -438,7 +438,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                         className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold rounded-lg flex items-center gap-1"
                       >
                         <Edit className="w-3.5 h-3.5" />
-                        <span>Edit</span>
+                        <span>Edit report</span>
                       </button>
                     )}
 
@@ -449,7 +449,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                             onClick={() => handleMarkAsReunited(report)}
                             className="px-2.5 py-1.5 bg-emerald-700 text-white text-xs font-bold rounded-lg"
                           >
-                            Confirm Reunited
+                            Confirm reunion
                           </button>
                           <button
                             onClick={() => setConfirmReuniteId(null)}
@@ -464,7 +464,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                           className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-xs"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Reunited</span>
+                          <span>Mark as reunited</span>
                         </button>
                       )
                     )}
@@ -476,7 +476,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                           disabled={deletingId === report.id}
                           className="px-2.5 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg disabled:opacity-50"
                         >
-                          {deletingId === report.id ? 'Deleting...' : 'Confirm Delete'}
+                          {deletingId === report.id ? 'Deleting...' : 'Confirm delete'}
                         </button>
                         <button
                           onClick={() => setConfirmDeleteId(null)}
@@ -489,7 +489,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                       <button
                         onClick={() => setConfirmDeleteId(report.id)}
                         className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                        title="Delete Report"
+                        title="Delete report"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

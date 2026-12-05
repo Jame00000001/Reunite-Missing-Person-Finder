@@ -94,7 +94,7 @@ export const LocationNotificationModal: React.FC<
         onUnreadCountChange(historyRes.unreadCount);
       }
     } catch {
-      setError('Failed to load location and notification settings.');
+      setError('We couldn’t load your location and alert settings. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -120,7 +120,7 @@ export const LocationNotificationModal: React.FC<
       !Number.isFinite(locationValue.latitude) ||
       !Number.isFinite(locationValue.longitude)
     ) {
-      setError('Please select a location on the map or detect your GPS position first.');
+      setError('Select a location on the map or use your current location before saving.');
       return;
     }
 
@@ -148,14 +148,14 @@ export const LocationNotificationModal: React.FC<
       updateUser(updatedUser);
       if (syncRes.success) {
         setFeedback(
-          `Your location and ${status?.radiusKm || 10} km nearby alert preferences have been saved.`
+          `Your location and nearby alerts within ${status?.radiusKm || 10} km have been saved.`
         );
       } else {
-        setFeedback('Location saved to your profile.');
+        setFeedback('Your alert location has been saved.');
       }
       await loadData();
     } catch (err: any) {
-      setError(err?.message || 'Failed to save location settings.');
+      setError(err?.message || 'We couldn’t save your location settings. Please try again.');
     } finally {
       setIsSaving(false);
     }
@@ -164,7 +164,7 @@ export const LocationNotificationModal: React.FC<
   const handleEnableBrowserPush = async () => {
     if (!user) return;
     if (!hasLocation) {
-      setError('Save your alert location before enabling browser push.');
+      setError('Save your alert location before enabling browser notifications.');
       return;
     }
     setError(null);
@@ -182,7 +182,7 @@ export const LocationNotificationModal: React.FC<
         updateUser(updatedUser);
         setNotificationsEnabled(true);
         setFeedback(
-          'In-app nearby alerts are enabled. Configure VAPID_PUBLIC_KEY & VAPID_PRIVATE_KEY in .env to also receive OS/browser background push notifications.'
+          'Nearby alerts are enabled in your inbox. Browser notifications are not configured for this site yet.'
         );
         await loadData();
         return;
@@ -197,14 +197,14 @@ export const LocationNotificationModal: React.FC<
         updateUser(updatedUser);
         setNotificationsEnabled(true);
         setFeedback(
-          `Browser push notifications are active! You will receive alerts for approved missing-person reports within ${status?.radiusKm || 10} km.`
+          `Browser notifications are enabled. You’ll receive alerts for approved missing-person reports within ${status?.radiusKm || 10} km.`
         );
         await loadData();
       } else {
-        setError(saveSub.message || 'Failed to save browser push subscription.');
+        setError(saveSub.message || 'We couldn’t enable browser notifications. Please try again.');
       }
     } catch (err: any) {
-      setError(err?.message || 'Unable to enable browser push notifications.');
+      setError(err?.message || 'We couldn’t enable browser notifications. Please try again.');
     } finally {
       setIsTogglingPush(false);
     }
@@ -228,10 +228,10 @@ export const LocationNotificationModal: React.FC<
       ]);
       updateUser(updatedUser);
       setNotificationsEnabled(false);
-      setFeedback('Nearby missing person push notifications have been turned off.');
+      setFeedback('Nearby missing-person notifications have been turned off.');
       await loadData();
     } catch (err: any) {
-      setError(err?.message || 'Failed to disable push notifications.');
+      setError(err?.message || 'We couldn’t turn off browser notifications. Please try again.');
     } finally {
       setIsTogglingPush(false);
     }
@@ -274,10 +274,10 @@ export const LocationNotificationModal: React.FC<
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black tracking-tight">
-                Nearby Alerts & Location ({status?.radiusKm || 10} km Radius)
+                Nearby alerts and location ({status?.radiusKm || 10} km radius)
               </h2>
               <p className="text-xs text-slate-300">
-                Receive notifications after an administrator approves a missing-person report within your saved radius
+                Get alerts when an administrator approves a missing-person report within your saved radius.
               </p>
             </div>
           </div>
@@ -307,7 +307,7 @@ export const LocationNotificationModal: React.FC<
           {isLoading ? (
             <div className="py-12 text-center text-slate-500">
               <Loader2 className="w-7 h-7 animate-spin mx-auto text-blue-600 mb-2" />
-              <p className="text-xs font-semibold">Loading alert preferences...</p>
+              <p className="text-xs font-semibold">Loading your alert settings…</p>
             </div>
           ) : (
             <>
@@ -321,18 +321,18 @@ export const LocationNotificationModal: React.FC<
                       ) : (
                         <BellOff className="w-4 h-4 text-slate-400" />
                       )}
-                      <span>Push Notification Status</span>
+                      <span>Browser notification status</span>
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
                       {!pushSupported
-                        ? 'Your browser does not support Web Push notifications; alerts will appear in your inbox below.'
+                        ? 'This browser does not support notifications. Nearby alerts will still appear in your inbox below.'
                         : permission === 'denied'
-                        ? 'Browser notification permission is blocked. Enable it in browser site settings to receive OS alerts.'
+                        ? 'Notifications are blocked for this site. Allow them in your browser settings to receive alerts.'
                         : notificationsEnabled && (status?.subscriptionCount || 0) > 0
-                        ? `Active on ${status?.subscriptionCount} browser device(s)`
+                        ? `Enabled on ${status?.subscriptionCount} device(s)`
                         : notificationsEnabled
-                        ? 'Alert preference is enabled. Click Enable Browser Push to register this device.'
-                        : 'Nearby alerts are currently paused for your account.'}
+                        ? 'Nearby alerts are on. Enable browser notifications to receive them on this device.'
+                        : 'Nearby alerts are paused for your account.'}
                     </p>
                   </div>
 
@@ -344,7 +344,7 @@ export const LocationNotificationModal: React.FC<
                         disabled={isTogglingPush}
                         className="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors disabled:opacity-50"
                       >
-                        {isTogglingPush ? 'Updating...' : 'Disable Alerts'}
+                        {isTogglingPush ? 'Updating…' : 'Turn off alerts'}
                       </button>
                     ) : (
                       <button
@@ -353,7 +353,7 @@ export const LocationNotificationModal: React.FC<
                         disabled={isTogglingPush || permission === 'denied'}
                         className="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-xs disabled:opacity-50"
                       >
-                        {isTogglingPush ? 'Enabling...' : 'Enable Browser Push'}
+                        {isTogglingPush ? 'Enabling…' : 'Enable notifications'}
                       </button>
                     )}
                   </div>
@@ -365,11 +365,11 @@ export const LocationNotificationModal: React.FC<
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                     <Navigation className="w-4 h-4 text-blue-600" />
-                    <span>Your Alert Monitoring Location</span>
+                    <span>Your alert location</span>
                   </h3>
                   {hasLocation && (
                     <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                      {status?.radiusKm || 10} km Radius Active
+                      {status?.radiusKm || 10} km radius active
                     </span>
                   )}
                 </div>
@@ -377,7 +377,7 @@ export const LocationNotificationModal: React.FC<
                 <LocationPickerMap
                   value={locationValue}
                   onChange={setLocationValue}
-                  placeholder="Type your neighborhood (click Search) or click map / Detect My Location..."
+                  placeholder="Enter a neighborhood and select Search, choose a point on the map, or use your current location."
                   required={false}
                   heightClass="h-52"
                   pinColor="blue"
@@ -391,7 +391,7 @@ export const LocationNotificationModal: React.FC<
                     className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    <span>Save My Alert Location</span>
+                    <span>Save alert location</span>
                   </button>
                 </div>
               </div>
@@ -400,7 +400,7 @@ export const LocationNotificationModal: React.FC<
               <div className="space-y-3 pt-4 border-t border-slate-200">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-900">
-                    Recent Nearby Missing Alerts ({history.length})
+                    Recent nearby missing-person alerts ({history.length})
                   </h3>
                   {history.some((item) => !item.is_read) && (
                     <button
@@ -408,7 +408,7 @@ export const LocationNotificationModal: React.FC<
                       onClick={handleMarkAllRead}
                       className="text-xs font-bold text-blue-600 hover:text-blue-700"
                     >
-                      Mark all read
+                      Mark all as read
                     </button>
                   )}
                 </div>
@@ -417,10 +417,10 @@ export const LocationNotificationModal: React.FC<
                   <div className="p-6 text-center bg-slate-50 rounded-2xl border border-slate-200">
                     <MapPin className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
                     <p className="text-xs font-semibold text-slate-700">
-                      No nearby missing person alerts yet.
+                      No nearby missing-person alerts yet.
                     </p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Save your location above to receive nearby alerts after report approval.
+                      Save your location above to receive alerts when nearby reports are approved.
                     </p>
                   </div>
                 ) : (
@@ -438,7 +438,7 @@ export const LocationNotificationModal: React.FC<
                       >
                         <img
                           src={item.report_photo_url}
-                          alt={item.report_name || 'Missing Person'}
+                          alt={item.report_name ? `Photo of ${item.report_name}` : 'Person reported missing'}
                           className="w-12 h-12 rounded-lg object-cover bg-slate-200 shrink-0"
                         />
                         <div className="flex-1 min-w-0">
@@ -457,14 +457,14 @@ export const LocationNotificationModal: React.FC<
                             Last seen: {item.report_location}
                           </p>
                           <p className="text-[10px] text-slate-500 truncate mt-0.5">
-                            {item.report_age !== null ? `${item.report_age} years` : 'Age unavailable'}
+                            {item.report_age !== null ? `${item.report_age} years old` : 'Age not provided'}
                             {item.report_gender ? ` · ${item.report_gender}` : ''}
                             {item.report_date ? ` · ${item.report_date}` : ''}
                             {item.report_time ? ` ${item.report_time}` : ''}
                           </p>
                           {item.clothing_description && (
                             <p className="text-[10px] text-slate-500 truncate mt-0.5">
-                              Wearing: {item.clothing_description}
+                              Clothing: {item.clothing_description}
                             </p>
                           )}
                           {item.additional_info && (
@@ -473,7 +473,7 @@ export const LocationNotificationModal: React.FC<
                             </p>
                           )}
                           <p className="text-[10px] text-slate-400 mt-0.5">
-                            {item.sent_at ? new Date(item.sent_at).toLocaleString() : 'Just now'}
+                            {item.sent_at ? new Date(item.sent_at).toLocaleString() : 'Received just now'}
                           </p>
                         </div>
                         <ExternalLink className="w-4 h-4 text-blue-600 shrink-0" />

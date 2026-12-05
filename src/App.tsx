@@ -203,7 +203,7 @@ function MainAppContent() {
     fetchReports();
     fetchStats();
     fetchAlertUnreadCount();
-    setSubmissionNotice('Report submitted for administrator review. Nearby users will be alerted after approval.');
+    setSubmissionNotice('Your report was submitted. An administrator will review it before nearby users are notified.');
     window.setTimeout(() => setSubmissionNotice(null), 8000);
   };
 

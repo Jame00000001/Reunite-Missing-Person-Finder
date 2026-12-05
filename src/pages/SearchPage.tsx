@@ -48,7 +48,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
             Find a person
           </h1>
           <p className="text-sm sm:text-base text-slate-500 mt-2">
-            Filter by name, age, gender, location, status, or report type
+            Search by name, age, gender, location, status, or report type.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
             className="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-700 bg-white hover:bg-rose-50 border border-rose-200 flex items-center gap-1.5 transition-colors shadow-sm"
           >
             <AlertCircle className="w-4 h-4 text-rose-600" />
-            <span>Report Missing</span>
+            <span>Report missing</span>
           </button>
 
           <button
@@ -67,7 +67,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
             className="px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-white hover:bg-emerald-50 border border-emerald-200 flex items-center gap-1.5 transition-colors shadow-sm"
           >
             <PlusCircle className="w-4 h-4 text-emerald-600" />
-            <span>Report Found</span>
+            <span>Report found</span>
           </button>
         </div>
       </div>
@@ -84,7 +84,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
       {isLoading ? (
         <div className="py-20 text-center">
           <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-sm font-semibold text-slate-600">Loading cases...</p>
+          <p className="text-sm font-semibold text-slate-600">Loading reports...</p>
         </div>
       ) : filteredReports.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-4 shadow-xs">
@@ -92,9 +92,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({
             <Frown className="w-7 h-7" />
           </div>
           <div>
-            <h3 className="font-bold text-lg text-slate-800">No Matching Persons Found</h3>
+            <h3 className="font-bold text-lg text-slate-800">No matching reports found</h3>
             <p className="text-xs text-slate-500 mt-1">
-              Try adjusting your search keywords, clearing age/gender filters, or checking city spellings.
+              Try different search terms, clear one or more filters, or check the spelling of the location.
             </p>
           </div>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-2">
@@ -102,13 +102,13 @@ export const SearchPage: React.FC<SearchPageProps> = ({
               onClick={onResetFilters}
               className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
             >
-              Clear All Filters
+              Clear filters
             </button>
             <button
               onClick={onOpenReportMissing}
               className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-colors"
             >
-              Report Missing Person
+              Report a missing person
             </button>
           </div>
         </div>

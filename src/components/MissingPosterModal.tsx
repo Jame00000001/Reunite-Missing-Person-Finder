@@ -23,7 +23,7 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
         <div className="bg-slate-900 text-white p-3.5 px-6 flex items-center justify-between print:hidden">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
             <Printer className="w-4 h-4 text-blue-400" />
-            Printable Alert Poster Generator
+            Printable case poster
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -31,7 +31,7 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
               className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span>Print or save as PDF</span>
             </button>
             <button
               onClick={onClose}
@@ -52,10 +52,10 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
           >
             <h1 className="text-3xl sm:text-4xl font-black tracking-widest uppercase flex items-center justify-center gap-2">
               <AlertOctagon className="w-8 h-8 shrink-0" />
-              {isMissing ? 'MISSING PERSON' : 'FOUND PERSON'}
+              {isMissing ? 'MISSING PERSON' : 'PERSON FOUND'}
             </h1>
             <p className="text-xs sm:text-sm font-bold tracking-widest uppercase mt-0.5 opacity-90">
-              PLEASE HELP US REUNITE THIS FAMILY • CALL IMMEDIATELY
+              PLEASE HELP RECONNECT THIS PERSON WITH FAMILY • CALL THE CONTACT BELOW
             </p>
           </div>
 
@@ -64,18 +64,18 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
             <div className="w-48 h-56 sm:w-56 sm:h-64 shrink-0 rounded-xl overflow-hidden border-4 border-slate-900 shadow-md bg-slate-100">
               <img
                 src={report.photo_url}
-                alt={report.name || 'Person'}
+                alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="flex-1 space-y-2 text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-                {report.name || (isMissing ? 'Name Unknown' : 'Unidentified Individual')}
+                {report.name || (isMissing ? 'Name not provided' : 'Name unknown')}
               </h2>
               <div className="inline-flex gap-2 text-sm font-bold text-slate-700">
                 <span className="bg-slate-100 px-3 py-1 rounded-md border border-slate-300">
-                  Age: {report.age}
+                  Age: {report.age} years
                 </span>
                 <span className="bg-slate-100 px-3 py-1 rounded-md border border-slate-300">
                   Gender: {report.gender}
@@ -86,7 +86,7 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
                 <p className="flex items-center gap-1.5 justify-center sm:justify-start">
                   <MapPin className="w-4 h-4 text-red-600 shrink-0" />
                   <span>
-                    <strong>{isMissing ? 'Last Seen:' : 'Found At:'}</strong> {report.location}
+                    <strong>{isMissing ? 'Last known location:' : 'Found at:'}</strong> {report.location}
                   </span>
                 </p>
                 <p className="flex items-center gap-1.5 justify-center sm:justify-start">
@@ -103,13 +103,13 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
           <div className="border-2 border-dashed border-slate-400 p-4 rounded-xl mb-6 bg-slate-50 space-y-2 text-xs sm:text-sm text-slate-800">
             {report.clothing_description && (
               <p>
-                <strong className="font-bold text-slate-900 uppercase">Clothing Description: </strong>
+                <strong className="font-bold text-slate-900 uppercase">Clothing and appearance: </strong>
                 {report.clothing_description}
               </p>
             )}
             {report.additional_info && (
               <p>
-                <strong className="font-bold text-slate-900 uppercase">Key Identifying Details / Health: </strong>
+                <strong className="font-bold text-slate-900 uppercase">Additional details: </strong>
                 {report.additional_info}
               </p>
             )}
@@ -118,20 +118,20 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
           {/* Big Emergency Contact Callout */}
           <div className="bg-slate-900 text-white p-5 rounded-xl text-center border-4 border-amber-400">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">
-              {isMissing ? 'ANY INFORMATION? CONTACT GUARDIAN / POLICE:' : 'ARE YOU THE FAMILY? CONTACT FINDER:'}
+              {isMissing ? 'HAVE INFORMATION? CALL THE CONTACT BELOW:' : 'ARE YOU A FAMILY MEMBER? CALL THE CONTACT BELOW:'}
             </p>
             <div className="text-3xl sm:text-4xl font-black tracking-tight text-white flex items-center justify-center gap-2">
               <Phone className="w-7 h-7 text-emerald-400" />
               <span>{report.contact_phone}</span>
             </div>
             <p className="text-xs text-slate-300 mt-1 font-semibold">
-              Or call National Emergency Helpline: 999 / 911 / 109
+              For immediate danger, call local emergency services: 999 / 911 / 109
             </p>
           </div>
 
           {/* Project Tagline */}
           <div className="text-center mt-4 text-[10px] text-slate-500">
-            Reunite Missing Person Finder System • Verified Public Case ID: #REP-{report.id}
+            Reunite • Report ID: #REP-{report.id}
           </div>
         </div>
       </div>

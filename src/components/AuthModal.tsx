@@ -46,7 +46,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     if (mode === 'login') {
       if (!email || !password) {
-        setError('Please enter both email and password.');
+        setError('Enter your email address and password to sign in.');
         return;
       }
       const res = await login(email, password);
@@ -54,19 +54,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (onSuccess) onSuccess();
         onClose();
       } else {
-        setError(res.message || 'Login failed.');
+        setError(res.message || 'We couldn’t sign you in. Please try again.');
       }
     } else {
       if (!name || !email || !phone || !password) {
-        setError('Please fill in all registration fields.');
+        setError('Complete all fields to create your account.');
         return;
       }
       if (password.length < 6) {
-        setError('Password must be at least 6 characters.');
+        setError('Your password must be at least 6 characters long.');
         return;
       }
       if (password !== confirmPassword) {
-        setError('Passwords do not match.');
+        setError('The passwords don’t match.');
         return;
       }
       const res = await register({ name, email, phone, password });
@@ -80,7 +80,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (onSuccess) onSuccess();
         onClose();
       } else {
-        setError(res.message || 'Registration failed.');
+        setError(res.message || 'We couldn’t create your account. Please try again.');
       }
     }
   };
@@ -98,7 +98,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       onSuccess?.();
       onClose();
     } else {
-      setError(res.message || 'Google sign-in failed.');
+      setError(res.message || 'We couldn’t sign you in with Google. Please try again.');
     }
   };
 
@@ -124,12 +124,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
           <div className="flex items-center gap-2 mb-1">
             <UserIcon className="w-6 h-6 text-blue-200" />
-            <h2 className="text-xl font-black tracking-tight">Reunite Account</h2>
+            <h2 className="text-xl font-black tracking-tight">Your Reunite account</h2>
           </div>
           <p className="text-xs text-blue-100">
             {mode === 'login'
               ? 'Sign in to manage your reports and receive nearby alerts.'
-              : 'Create an account to submit and manage missing/found person reports.'}
+              : 'Create an account to submit and manage missing-person and found-person reports.'}
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }`}
           >
             <LogIn className="w-4 h-4" />
-            <span>Sign In</span>
+            <span>Sign in</span>
           </button>
 
           <button
@@ -164,7 +164,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }`}
           >
             <UserPlus className="w-4 h-4" />
-            <span>Register</span>
+            <span>Create account</span>
           </button>
         </div>
 
@@ -185,14 +185,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Full name</label>
               <div className="relative">
                 <UserIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   autoComplete="name"
                   required
-                  placeholder="e.g. John Doe"
+                  placeholder="e.g. Jordan Lee"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500"
@@ -202,7 +202,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Email address</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -219,7 +219,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {mode === 'register' && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Phone number</label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -254,7 +254,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {mode === 'register' && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Confirm password</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -262,7 +262,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   autoComplete="new-password"
                   minLength={6}
                   required
-                  placeholder="Repeat your password"
+                  placeholder="Enter your password again"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500"
@@ -289,7 +289,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             disabled={isLoading}
             className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 mt-2"
           >
-            {isLoading ? 'Please wait...' : mode === 'login' ? 'Sign In to Reunite' : 'Create Account'}
+            {isLoading ? 'Please wait…' : mode === 'login' ? 'Sign in to Reunite' : 'Create account'}
           </button>
         </form>
 
@@ -309,20 +309,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             className="w-full py-2.5 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-sm border border-slate-300 shadow-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           >
             <span aria-hidden="true" className="text-base font-black text-blue-600">G</span>
-            {isLoading ? 'Please wait...' : 'Continue with Google'}
+            {isLoading ? 'Please wait…' : 'Continue with Google'}
           </button>
           <p className="mt-2 text-center text-[11px] text-slate-500">
-            Google sign-in is available for user accounts. Admins should use the Admin Portal.
+            Google sign-in is for user accounts. Administrators should use the Admin Portal.
           </p>
         </div>
 
         {/* Firebase account guidance */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 text-xs">
           <p className="font-bold text-slate-700 mb-2 uppercase tracking-wider text-[10px]">
-            Sign-in information
+            Account information
           </p>
           <p className="text-slate-600 leading-relaxed">
-            User accounts use Firebase Authentication and a private Firestore profile. Verify your email before signing in.
+            If you create an account with email and password, verify your email before signing in.
           </p>
         </div>
       </div>

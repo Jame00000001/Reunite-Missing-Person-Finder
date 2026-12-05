@@ -19,7 +19,7 @@ export class ErrorBoundary extends React.Component<
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    let displayMessage = error?.message || 'An unexpected application error occurred.';
+    let displayMessage = error?.message || 'We ran into an unexpected problem.';
     try {
       const parsed = JSON.parse(displayMessage);
       if (parsed && typeof parsed.error === 'string') {
@@ -43,7 +43,7 @@ export class ErrorBoundary extends React.Component<
             <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-bold text-slate-900">Something went wrong</h2>
+            <h2 className="text-lg font-bold text-slate-900">We couldn’t load the page</h2>
             <p className="text-xs text-slate-600 leading-relaxed">{this.state.message}</p>
             <button
               type="button"
@@ -51,7 +51,7 @@ export class ErrorBoundary extends React.Component<
               className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Reload Application</span>
+              <span>Reload page</span>
             </button>
           </div>
         </div>
