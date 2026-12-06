@@ -53,6 +53,13 @@ a {
 button {
   cursor: pointer;
   transform-origin: center;
+}
+
+button:not([class*="rounded"]) {
+  border-radius: 0.75rem;
+}
+
+button:not(:disabled) {
   transition:
     color 160ms ease,
     background-color 160ms ease,
