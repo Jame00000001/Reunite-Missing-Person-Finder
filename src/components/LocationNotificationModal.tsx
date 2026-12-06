@@ -291,7 +291,7 @@ export const LocationNotificationModal: React.FC<
 
         <div className="p-5 sm:p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-start gap-2">
+            <div role="alert" className="form-feedback-error p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
