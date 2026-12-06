@@ -8,9 +8,9 @@ import {
   Printer,
   CheckCircle2,
   AlertTriangle,
-  User as UserIcon,
 } from 'lucide-react';
 import { Report } from '../types/index.ts';
+import { ReportPhoto } from './ReportPhoto.tsx';
 
 interface ReportCardProps {
   report: Report;
@@ -78,15 +78,10 @@ export const ReportCard: React.FC<ReportCardProps> = ({
     <article className="surface-card group flex flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white shadow-sm">
       {/* Image Container */}
       <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
-        <img
+        <ReportPhoto
           src={report.photo_url}
           alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          onError={(e) => {
-            // Fallback placeholder
-            (e.target as HTMLImageElement).src =
-              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80';
-          }}
+          className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
         {/* Top Badges */}

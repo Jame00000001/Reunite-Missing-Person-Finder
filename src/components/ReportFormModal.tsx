@@ -419,7 +419,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     <img
                       src={photoUrl}
                       alt="Photo preview"
-                      className="w-full h-full object-cover"
+                      className="report-photo w-full h-full"
                       onError={() => setError('This image URL is invalid or unavailable. Check the link and try again.')}
                     />
                   </div>

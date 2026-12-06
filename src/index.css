@@ -50,6 +50,10 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.lucide {
+  flex-shrink: 0;
+}
+
 button {
   cursor: pointer;
   transform-origin: center;
@@ -244,6 +248,26 @@ textarea[aria-invalid="true"]:focus {
     box-shadow 220ms ease,
     border-color 220ms ease;
   box-shadow: 0 5px 16px rgb(15 23 42 / 5%);
+}
+
+.report-photo {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 28%;
+  background: linear-gradient(135deg, #eff6ff 0%, #e2e8f0 100%);
+}
+
+.report-photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.report-photo-fallback-icon {
+  width: min(3rem, 38%);
+  height: auto;
+  stroke-width: 1.5;
 }
 
 .surface-panel {

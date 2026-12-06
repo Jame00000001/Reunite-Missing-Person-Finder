@@ -14,6 +14,7 @@ import {
   Navigation,
 } from 'lucide-react';
 import { Report } from '../types/index.ts';
+import { ReportPhoto } from '../components/ReportPhoto.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import {
   getMyReportsFromFirestore,
@@ -362,10 +363,10 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
                   {/* Left: Picture & Info */}
                   <div className="flex items-start sm:items-center gap-4">
                     <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                      <img
+                      <ReportPhoto
                         src={report.photo_url}
                         alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full"
                       />
                     </div>
 

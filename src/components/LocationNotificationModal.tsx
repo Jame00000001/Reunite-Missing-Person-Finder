@@ -11,6 +11,7 @@ import {
   Navigation,
 } from 'lucide-react';
 import { NotificationLogItem, NotificationStatus } from '../types/index.ts';
+import { ReportPhoto } from './ReportPhoto.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../services/api.ts';
 import { updateUserLocationPreferencesInFirestore } from '../services/firestoreService.ts';
@@ -436,10 +437,10 @@ export const LocationNotificationModal: React.FC<
                             : 'bg-rose-50/70 border-rose-200 hover:bg-rose-50'
                         }`}
                       >
-                        <img
+                        <ReportPhoto
                           src={item.report_photo_url}
                           alt={item.report_name ? `Photo of ${item.report_name}` : 'Person reported missing'}
-                          className="w-12 h-12 rounded-lg object-cover bg-slate-200 shrink-0"
+                          className="h-12 w-12 rounded-lg shrink-0"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">

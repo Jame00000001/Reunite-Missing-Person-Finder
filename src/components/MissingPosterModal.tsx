@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Printer, Phone, MapPin, Calendar, AlertOctagon } from 'lucide-react';
 import { Report } from '../types/index.ts';
+import { ReportPhoto } from './ReportPhoto.tsx';
 
 interface MissingPosterModalProps {
   report: Report | null;
@@ -62,10 +63,10 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
           {/* Picture and Demographics */}
           <div className="flex flex-col sm:flex-row gap-6 items-center mb-6">
             <div className="w-48 h-56 sm:w-56 sm:h-64 shrink-0 rounded-xl overflow-hidden border-4 border-slate-900 shadow-md bg-slate-100">
-              <img
+              <ReportPhoto
                 src={report.photo_url}
                 alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
             </div>
 

@@ -16,6 +16,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { Report } from '../types/index.ts';
+import { ReportPhoto } from './ReportPhoto.tsx';
 import { ReportLocationMap } from './maps/ReportLocationMap.tsx';
 
 interface PersonDetailModalProps {
@@ -94,10 +95,10 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
             {/* Left Column: Photo */}
             <div className="md:col-span-5 flex flex-col items-center">
               <div className="w-full aspect-4/5 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner relative">
-                <img
+                <ReportPhoto
                   src={report.photo_url}
                   alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full"
                 />
               </div>
 

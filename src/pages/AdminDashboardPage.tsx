@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Report, User, ReportStatus } from '../types/index.ts';
+import { ReportPhoto } from '../components/ReportPhoto.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { BOOTSTRAPPED_ADMIN_EMAIL, firebaseConfig, firestoreDatabaseId } from '../lib/firebase.ts';
 import { api } from '../services/api.ts';
@@ -474,10 +475,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   >
                     <div className="flex items-start gap-4 min-w-0">
                       <div className="w-[72px] h-[88px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-sm">
-                        <img
+                        <ReportPhoto
                           src={report.photo_url}
                           alt={report.name ? `Photo of ${report.name}` : 'Person in the report'}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full"
                         />
                       </div>
 
@@ -653,10 +654,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </td>
                     <td className="p-4">
                       <div className="flex items-center gap-2">
-                        <img
+                        <ReportPhoto
                           src={report.photo_url}
                           alt=""
-                          className="w-10 h-10 rounded-xl object-cover border border-slate-200"
+                          className="h-10 w-10 rounded-xl border border-slate-200"
                         />
                         <div>
                           <div className="font-semibold text-slate-900 whitespace-nowrap">{report.name || 'Unidentified person'}</div>
