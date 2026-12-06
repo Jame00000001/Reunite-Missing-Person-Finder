@@ -12,6 +12,7 @@ import { ReportFormModal } from './components/ReportFormModal.tsx';
 import { EditReportModal } from './components/EditReportModal.tsx';
 import { AuthModal } from './components/AuthModal.tsx';
 import { LocationNotificationModal } from './components/LocationNotificationModal.tsx';
+import { ScrollRevealObserver } from './components/ScrollRevealObserver.tsx';
 import { FilterState } from './components/SearchFilters.tsx';
 import { Report, DashboardStats } from './types/index.ts';
 import { api } from './services/api.ts';
@@ -235,6 +236,7 @@ function MainAppContent() {
       )}
 
       <main className="flex-1">
+        <ScrollRevealObserver />
         {currentTab === 'home' && (
           <HomePage
             reports={reports}

@@ -52,6 +52,15 @@ a {
 
 .lucide {
   flex-shrink: 0;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 180ms ease;
 }
 
 button {
@@ -246,7 +255,8 @@ textarea[aria-invalid="true"]:focus {
   transition:
     translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 220ms ease,
-    border-color 220ms ease;
+    border-color 220ms ease,
+    background-color 220ms ease;
   box-shadow: 0 5px 16px rgb(15 23 42 / 5%);
 }
 
@@ -295,17 +305,33 @@ textarea[aria-invalid="true"]:focus {
   transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
-.stagger-grid > * {
-  animation: card-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.reveal-ready {
+  transition:
+    opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.stagger-grid > *:nth-child(2) { animation-delay: 50ms; }
-.stagger-grid > *:nth-child(3) { animation-delay: 100ms; }
-.stagger-grid > *:nth-child(4) { animation-delay: 150ms; }
-.stagger-grid > *:nth-child(5) { animation-delay: 200ms; }
-.stagger-grid > *:nth-child(6) { animation-delay: 250ms; }
-.stagger-grid > *:nth-child(7) { animation-delay: 300ms; }
-.stagger-grid > *:nth-child(8) { animation-delay: 350ms; }
+.reveal-ready:not(.stagger-grid):not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal-ready.stagger-grid:not(.is-visible) > * {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.stagger-grid.is-visible > * {
+  animation: card-enter 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stagger-grid.is-visible > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-grid.is-visible > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-grid.is-visible > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-grid.is-visible > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-grid.is-visible > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-grid.is-visible > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-grid.is-visible > *:nth-child(8) { animation-delay: 350ms; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .surface-card:hover {
@@ -358,6 +384,12 @@ textarea[aria-invalid="true"]:focus {
 
   button:not(:disabled):hover,
   button:not(:disabled):active {
+    transform: none !important;
+  }
+
+  .reveal-ready:not(.is-visible),
+  .reveal-ready.stagger-grid:not(.is-visible) > * {
+    opacity: 1 !important;
     transform: none !important;
   }
 }
