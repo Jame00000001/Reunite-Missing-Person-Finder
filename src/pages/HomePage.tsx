@@ -52,7 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 font-sans text-slate-900">
+    <div className="page-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-sans text-slate-900">
       {/* Geometric Balance Split Hero Section */}
       <section className="stagger-grid grid animate-in grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.8fr)] lg:gap-6">
         {/* Left / Main Hero Card */}
@@ -210,7 +210,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="w-2 h-2 rounded-full bg-slate-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-900">{stats.total}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Reports submitted to date</p>
+          <p className="text-xs text-slate-500 mt-1">Reports submitted to date</p>
         </div>
 
         <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
@@ -221,7 +221,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
           </div>
           <div className="text-3xl font-extrabold text-rose-600">{stats.missing}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Currently being searched for</p>
+          <p className="text-xs text-slate-500 mt-1">Currently being searched for</p>
         </div>
 
         <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
@@ -232,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
           </div>
           <div className="text-3xl font-extrabold text-emerald-600">{stats.found}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Reports of people who have been found</p>
+          <p className="text-xs text-slate-500 mt-1">Reports of people who have been found</p>
         </div>
 
         <div className="surface-card rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
@@ -243,18 +243,18 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="w-2 h-2 rounded-full bg-teal-500" />
           </div>
           <div className="text-3xl font-extrabold text-teal-600">{stats.reunited}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Reports marked as resolved</p>
+          <p className="text-xs text-slate-500 mt-1">Reports marked as resolved</p>
         </div>
       </section>
 
       {/* Recent Reports Grid */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between shrink-0">
+        <div className="page-section-heading shrink-0 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h2 className="page-section-title text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               Recent cases
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="page-section-description text-sm">
               Recent missing-person and found-person reports shared with the community
             </p>
           </div>
@@ -289,10 +289,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* How Reunite Works (4 Step Flow) */}
       <section className="surface-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
+          <h2 className="page-section-title text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
             How Reunite Works
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="page-section-description text-sm">
             Here’s how reports are reviewed and shared to help people reconnect safely.
           </p>
         </div>
@@ -304,7 +304,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               1
             </div>
             <h3 className="font-bold text-sm text-slate-900 mb-1.5">Submit a report</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Share a clear photo, the last-seen or found location and time, clothing details, and a contact number.
             </p>
           </div>
@@ -315,7 +315,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               2
             </div>
             <h3 className="font-bold text-sm text-slate-900 mb-1.5">Report review</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               An administrator reviews each report before it is shared publicly.
             </p>
           </div>
@@ -326,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               3
             </div>
             <h3 className="font-bold text-sm text-slate-900 mb-1.5">Share with the community</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Approved reports and printable flyers are available to nearby community members.
             </p>
           </div>
@@ -337,7 +337,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               4
             </div>
             <h3 className="font-bold text-sm text-slate-900 mb-1.5">Confirm a reunion</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Contact the person listed on the report and update the case once everyone is safely reunited.
             </p>
           </div>

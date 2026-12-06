@@ -159,7 +159,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-7 animate-in">
+    <div className="page-shell max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 animate-in">
       {/* Header Banner */}
       <div className="surface-card relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-9 md:flex-row md:items-center">
         <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
@@ -303,10 +303,10 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({
 
       {/* Reports Table / List Section */}
       <div className="surface-card overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-sm">
-        <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
+        <div className="page-section-heading p-5 sm:p-6 border-b border-slate-100">
           <div>
-            <h3 className="font-black text-lg text-slate-900">Your reports</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="page-section-title font-black text-lg text-slate-900">Your reports</h3>
+            <p className="page-section-description text-sm">
               Review your reports, update details, or mark a case as reunited.
             </p>
           </div>

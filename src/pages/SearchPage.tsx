@@ -39,15 +39,15 @@ export const SearchPage: React.FC<SearchPageProps> = ({
   });
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 space-y-8 animate-in">
+    <div className="page-shell max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 py-9 sm:py-12 animate-in">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-section-heading">
         <div>
           <p className="text-xs font-bold tracking-[0.18em] uppercase text-blue-700 mb-2">Community case directory</p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+          <h1 className="page-section-title text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
             Find a person
           </h1>
-          <p className="text-sm sm:text-base text-slate-500 mt-2">
+          <p className="page-section-description text-sm sm:text-base mt-2">
             Search by name, age, gender, location, status, or report type.
           </p>
         </div>

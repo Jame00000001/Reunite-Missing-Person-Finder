@@ -256,7 +256,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   };
 
   return (
-    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 xl:px-10 py-7 sm:py-10 space-y-6 animate-in">
+    <div className="page-shell max-w-[1480px] mx-auto px-4 sm:px-6 xl:px-10 py-7 sm:py-10 animate-in">
       {/* Top Banner */}
       <div className="surface-card bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white rounded-[28px] p-6 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
         <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
@@ -442,7 +442,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       {activeTab === 'pending' && (
         <div className="surface-panel bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/70">
-            <h3 className="font-black text-lg text-slate-950 flex items-center gap-2">
+            <h3 className="page-section-title font-black text-lg text-slate-950 flex items-center gap-2">
               <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
                 <AlertTriangle className="w-4 h-4" />
               </span>
@@ -761,7 +761,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         <div className="surface-panel bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="font-black text-lg text-slate-950">Registered users</h3>
+              <h3 className="page-section-title font-black text-lg text-slate-950">Registered users</h3>
               <p className="text-sm text-slate-500 mt-1">
                 People with accounts on the platform.
               </p>
@@ -824,7 +824,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <Database className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-black text-lg text-slate-950">System status</h3>
+              <h3 className="page-section-title font-black text-lg text-slate-950">System status</h3>
               <p className="text-sm text-slate-500 mt-1">
                 Current database, sign-in, map, and notification services.
               </p>
