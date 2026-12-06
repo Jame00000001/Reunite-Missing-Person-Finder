@@ -54,102 +54,126 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 font-sans text-slate-900">
       {/* Geometric Balance Split Hero Section */}
-      <section className="stagger-grid flex animate-in flex-col items-stretch gap-5 lg:flex-row lg:gap-6">
+      <section className="stagger-grid grid animate-in grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.8fr)] lg:gap-6">
         {/* Left / Main Hero Card */}
-        <div className="surface-card relative flex flex-1 flex-col justify-center overflow-hidden rounded-[28px] border border-slate-200/80 bg-gradient-to-br from-white via-white to-blue-50/80 p-7 shadow-sm sm:p-11 lg:p-12">
-          <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none" />
-          <div className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-bold w-fit mb-5">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+        <div className="surface-card relative flex min-h-[390px] flex-col justify-center overflow-hidden rounded-[30px] border border-blue-100/80 bg-gradient-to-br from-white via-white to-blue-50/80 p-7 shadow-[0_16px_44px_rgba(30,64,175,0.08)] sm:p-10 lg:p-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-1/4 h-64 w-64 rounded-full bg-indigo-100/40 blur-3xl" />
+          <div className="relative mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold text-blue-700 shadow-sm shadow-blue-900/[0.03]">
+            <Sparkles className="h-3.5 w-3.5 text-blue-600" />
             <span>Community-powered missing and found person network</span>
           </div>
 
-          <h1 className="relative text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-slate-950 leading-[1.08] mb-5 tracking-[-0.045em]">
-            Bringing loved ones <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">back home.</span>
-          </h1>
+          <div className="relative z-10 max-w-2xl xl:pr-36">
+            <h1 className="mb-5 text-[2.55rem] font-extrabold leading-[1.04] tracking-[-0.055em] text-slate-950 sm:text-5xl lg:text-[56px]">
+              Bringing loved ones <br className="hidden sm:block" />
+              <span className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-600 bg-clip-text text-transparent">
+                back home.
+              </span>
+            </h1>
 
-          <p className="relative text-base sm:text-lg text-slate-600 mb-8 max-w-xl leading-8">
-            Reunite helps families and communities report missing people, share information about
-            people who have been found, and support safe reunions.
-          </p>
+            <p className="mb-8 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              Reunite helps families and communities report missing people, share information about
+              people who have been found, and support safe reunions.
+            </p>
 
-          {/* Large Action Buttons with Colored Glow Shadows */}
-          <div className="relative flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={onOpenReportMissing}
-              className="flex-1 bg-rose-600 text-white py-3.5 px-5 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-rose-700 transition-all hover:-translate-y-0.5 shadow-lg shadow-rose-600/15 text-sm"
-            >
-              <AlertCircle className="w-5 h-5 shrink-0" />
-              <span>Report missing</span>
-            </button>
+            {/* Large Action Buttons with Colored Glow Shadows */}
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button
+                onClick={onOpenReportMissing}
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/15 transition-all hover:-translate-y-0.5 hover:bg-rose-700"
+              >
+                <AlertCircle className="h-5 w-5 shrink-0" />
+                <span>Report missing</span>
+              </button>
 
-            <button
-              onClick={onOpenReportFound}
-              className="flex-1 bg-emerald-600 text-white py-3.5 px-5 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-600/15 text-sm"
-            >
-              <PlusCircle className="w-5 h-5 shrink-0" />
-              <span>Report found</span>
-            </button>
+              <button
+                onClick={onOpenReportFound}
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/15 transition-all hover:-translate-y-0.5 hover:bg-emerald-700"
+              >
+                <PlusCircle className="h-5 w-5 shrink-0" />
+                <span>Report found</span>
+              </button>
 
-            <button
-              onClick={onNavigateToSearch}
-              className="bg-white text-slate-700 py-3.5 px-5 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors text-sm border border-slate-200 shadow-sm"
-            >
-              <Search className="w-4 h-4 text-slate-600" />
-              <span>Search</span>
-            </button>
+              <button
+                onClick={onNavigateToSearch}
+                className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:bg-slate-50"
+              >
+                <Search className="h-4 w-4 text-slate-600" />
+                <span>Search</span>
+              </button>
+            </div>
+
+            {!isAuthenticated && (
+              <p className="mt-6 text-xs leading-5 text-slate-500">
+                Are you a guardian or community volunteer?{' '}
+                <button
+                  onClick={() => onOpenAuth('register')}
+                  className="font-bold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+                >
+                  Create an account
+                </button>{' '}
+                to manage reports and receive nearby alerts.
+              </p>
+            )}
           </div>
 
-          {!isAuthenticated && (
-            <p className="text-xs text-slate-500 mt-6">
-              Are you a guardian or community volunteer?{' '}
-              <button
-                onClick={() => onOpenAuth('register')}
-                className="text-blue-700 font-bold underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-              >
-                Create an account
-              </button>{' '}
-              to manage reports and receive nearby alerts.
-            </p>
-          )}
+          <div aria-hidden="true" className="pointer-events-none absolute -right-4 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 items-center justify-center xl:flex">
+            <div className="absolute inset-7 rounded-full border border-blue-200/60" />
+            <div className="absolute inset-14 rounded-full border border-dashed border-indigo-200/70" />
+            <div className="absolute right-5 top-6 h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_16px_rgba(59,130,246,0.6)]" />
+            <div className="absolute bottom-9 left-7 h-2.5 w-2.5 rounded-full bg-indigo-400" />
+            <div className="relative flex h-36 w-36 items-center justify-center rounded-[34px] bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl shadow-blue-900/20 ring-8 ring-white/80">
+              <Users className="h-14 w-14 stroke-[1.5]" />
+            </div>
+            <div className="absolute left-3 top-16 flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white text-emerald-600 shadow-lg shadow-slate-900/10">
+              <ShieldCheck className="h-6 w-6" />
+            </div>
+            <div className="absolute bottom-11 right-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white text-rose-500 shadow-lg shadow-slate-900/10">
+              <HeartHandshake className="h-6 w-6" />
+            </div>
+          </div>
         </div>
 
-        {/* Right / Dark Slate Quick Search Panel */}
-        <div className="surface-card flex w-full flex-col justify-between rounded-[28px] border border-slate-200/80 bg-white p-6 text-slate-900 shadow-sm sm:p-7 lg:w-[360px]">
+        {/* Right / Quick Search Panel */}
+        <div className="surface-card relative flex w-full flex-col justify-between overflow-hidden rounded-[30px] border border-blue-100/80 bg-gradient-to-br from-white via-white to-blue-50/70 p-6 text-slate-900 shadow-[0_16px_44px_rgba(30,64,175,0.07)] sm:p-7 lg:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-52 w-52 rounded-full bg-indigo-100/60 blur-3xl" />
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold tracking-tight">Quick Search</h3>
-              <Search className="w-5 h-5 text-blue-600" />
+            <div className="relative mb-4 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
+                <Search className="h-5 w-5" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-slate-950">Quick Search</h3>
             </div>
-            <p className="text-sm text-slate-500 mb-5 leading-relaxed">
+            <p className="relative mb-6 text-sm leading-6 text-slate-500">
               Search for missing-person and found-person reports in your area.
             </p>
 
-            <form onSubmit={handleQuickSearchSubmit} className="space-y-4">
+            <form onSubmit={handleQuickSearchSubmit} className="relative space-y-4">
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   City, neighborhood, or landmark
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     placeholder="e.g. Dhaka, Brooklyn, or Central Park"
                     value={quickLocation}
                     onChange={(e) => setQuickLocation(e.target.value)}
-                    className="w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white/80 py-3 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 transition-all focus:border-blue-400 focus:bg-white focus:outline-hidden focus:ring-4 focus:ring-blue-500/10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Age group
                 </label>
                 <select
                   value={quickCategory}
                   onChange={(e) => setQuickCategory(e.target.value)}
-                  className="w-full py-3 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-3 text-sm text-slate-900 transition-all focus:border-blue-400 focus:bg-white focus:outline-hidden focus:ring-4 focus:ring-blue-500/10"
                 >
                   <option value="all">All age groups</option>
                   <option value="child">Children (ages 0–12)</option>
@@ -161,17 +185,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 py-3.5 rounded-xl font-bold text-sm text-white mt-2 transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-700"
               >
-                <Search className="w-4 h-4" />
+                <Search className="h-4 w-4" />
                 <span>Search cases</span>
               </button>
             </form>
           </div>
 
-          <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="relative mt-6 flex items-center justify-between border-t border-blue-100/80 pt-4 text-xs text-slate-500">
             <span>Public cases</span>
-            <span className="font-bold text-emerald-400">{stats.total} total</span>
+            <span className="rounded-full bg-emerald-50 px-3 py-1 font-bold text-emerald-700">{stats.total} total</span>
           </div>
         </div>
       </section>
