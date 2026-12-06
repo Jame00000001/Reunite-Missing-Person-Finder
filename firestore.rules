@@ -182,6 +182,12 @@ service cloud.firestore {
     // Collection Rules
     // -------------------------------------------------------------------------
 
+    // The Firebase Trigger Email extension watches this collection. Only trusted
+    // server code using the Admin SDK may enqueue email.
+    match /mail/{messageId} {
+      allow read, write: if false;
+    }
+
     // /users/{userId}: PII isolated strictly to owner and verified admins
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());

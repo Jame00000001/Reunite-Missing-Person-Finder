@@ -1,8 +1,16 @@
 import { Router } from 'express';
+import { createHash } from 'node:crypto';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import * as webPush from 'web-push';
 import { adminApp, AuthenticatedRequest, requireAdmin, verifyToken } from '../middleware/auth.ts';
 import firebaseConfig from '../../firebase-applet-config.json';
+import {
+  buildPosterEmail,
+  getEmailQueueDocumentId,
+  getNearbyProfiles,
+  getValidCoordinates,
+  isDeliverableEmail,
+} from '../services/notificationHelpers.ts';
 
 const router = Router();
 const firestore = getFirestore(
@@ -24,14 +32,6 @@ if (vapidPublicKey && process.env.VAPID_PRIVATE_KEY) {
 
 function uid(req: AuthenticatedRequest): string {
   return req.firebaseUser!.uid;
-}
-
-function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const radians = (value: number) => (value * Math.PI) / 180;
-  const dLat = radians(lat2 - lat1);
-  const dLon = radians(lon2 - lon1);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 router.get('/vapid-public-key', (_req, res) => {
@@ -259,12 +259,8 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
       return;
     }
 
-    const latitude = Number(report.latitude);
-    const longitude = Number(report.longitude);
-    if (
-      !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
-      latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180
-    ) {
+    const reportLocation = getValidCoordinates(report.latitude, report.longitude);
+    if (!reportLocation) {
       res.status(400).json({ success: false, message: 'The approved report must have a valid last-known location.' });
       return;
     }
@@ -296,6 +292,8 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
         summary: {
           matchedUsers: Number(claim.data?.matchedUsers || 0),
           notificationsSent: Number(claim.data?.pushNotificationsSent || 0),
+          emailNotificationsQueued: Number(claim.data?.emailNotificationsQueued || 0),
+          pushConfigured: Boolean(claim.data?.pushConfigured),
           radiusKm: notificationRadiusKm,
         },
       });
@@ -306,13 +304,21 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
       return;
     }
 
-    const profiles = await users.where('notificationsEnabled', '==', true).get();
-    const recipients = profiles.docs.flatMap((profile) => {
-      const data = profile.data();
-      if (!Number.isFinite(data.latitude) || !Number.isFinite(data.longitude)) return [];
-      const distance = distanceKm(latitude, longitude, data.latitude, data.longitude);
-      return distance <= notificationRadiusKm ? [{ profile, data, distanceKm: Math.round(distance * 10) / 10 }] : [];
-    });
+    const profilesSnapshot = await users.get();
+    const profiles = profilesSnapshot.docs.map((profile) => ({
+      id: profile.id,
+      reference: profile.ref,
+      data: profile.data(),
+      latitude: profile.data().latitude,
+      longitude: profile.data().longitude,
+      notificationsEnabled: profile.data().notificationsEnabled,
+    }));
+    const recipients = getNearbyProfiles(profiles, reportLocation, notificationRadiusKm);
+    const emailRecipients = profiles.filter(
+      (profile) =>
+        profile.data.notificationsEnabled !== false &&
+        isDeliverableEmail(profile.data.email),
+    );
 
     const personName = String(report.name || 'A person').slice(0, 150);
     const personAge = Number.isFinite(Number(report.age)) ? Number(report.age) : null;
@@ -322,6 +328,7 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
     const reportTime = String(report.reportTime || '').slice(0, 30);
     const clothing = String(report.clothingDescription || '').slice(0, 400);
     const additionalInfo = String(report.additionalInfo || '').slice(0, 300);
+    const contactPhone = String(report.contactPhone || '').slice(0, 50);
     const detailParts = [
       `${personName}, age ${personAge ?? 'unknown'}, ${personGender.toLowerCase()}`,
       `Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}`,
@@ -337,12 +344,15 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
     });
 
     let pushCount = 0;
+    let pushFailureCount = 0;
+    let emailCount = 0;
+    const pushConfigured = Boolean(vapidPublicKey && process.env.VAPID_PRIVATE_KEY);
     for (const recipient of recipients) {
       const profile = recipient.profile;
       const message = `${personName}, age ${personAge ?? 'unknown'}, ${personGender}, was reported missing ${recipient.distanceKm} km from your saved alert location. Last seen at ${lastSeen}${reportDate ? ` on ${reportDate}` : ''}${reportTime ? ` at ${reportTime}` : ''}.${clothing ? ` Clothing: ${clothing}.` : ''}${additionalInfo ? ` ${additionalInfo}` : ''}`;
       const notificationRef = logs.doc(`${reportId}_${profile.id}`);
       const previousNotification = await notificationRef.get();
-      if (!previousNotification.exists) await notificationRef.set({
+      if (!previousNotification.exists) await notificationRef.create({
         userId: profile.id,
         reportId,
         reportName: personName,
@@ -358,15 +368,68 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
         isRead: false,
         createdAt: FieldValue.serverTimestamp(),
       });
-      const subscriptions = await profile.ref.collection('pushSubscriptions').get();
-      for (const subscription of subscriptions.docs) {
-        try {
-          await webPush.sendNotification(subscription.data() as webPush.PushSubscription, payload);
-          pushCount += 1;
-        } catch (error: any) {
-          if (error?.statusCode === 404 || error?.statusCode === 410) await subscription.ref.delete();
-          else console.warn('Push delivery failed:', error?.message || error);
+      if (pushConfigured) {
+        const latestNotification = await notificationRef.get();
+        const sentEndpoints = new Set<string>(
+          Array.isArray(latestNotification.data()?.pushSentEndpoints)
+            ? latestNotification.data()!.pushSentEndpoints
+            : [],
+        );
+        pushCount += sentEndpoints.size;
+        const subscriptions = await profile.reference.collection('pushSubscriptions').get();
+        for (const subscription of subscriptions.docs) {
+          const endpointHash = createHash('sha256').update(subscription.id).digest('hex');
+          if (sentEndpoints.has(endpointHash)) continue;
+          try {
+            await webPush.sendNotification(subscription.data() as webPush.PushSubscription, payload);
+            await notificationRef.update({
+              pushSentEndpoints: FieldValue.arrayUnion(endpointHash),
+            });
+            sentEndpoints.add(endpointHash);
+            pushCount += 1;
+          } catch (error: any) {
+            if (error?.statusCode === 404 || error?.statusCode === 410) {
+              await subscription.ref.delete();
+            } else {
+              pushFailureCount += 1;
+              console.warn('Push delivery failed:', error?.message || error);
+            }
+          }
         }
+      }
+    }
+
+    const emailMessage = buildPosterEmail({
+      id: reportId,
+      name: personName,
+      age: personAge,
+      gender: personGender,
+      location: lastSeen,
+      reportDate,
+      reportTime,
+      clothingDescription: clothing,
+      additionalInfo,
+      contactPhone,
+      photoUrl: String(report.photoUrl || ''),
+    });
+    const emailCollection = firestore.collection('mail');
+    for (const profile of emailRecipients) {
+      const emailRef = emailCollection.doc(getEmailQueueDocumentId(reportId, profile.id));
+      try {
+        await emailRef.create({
+          to: String(profile.data.email).trim(),
+          message: emailMessage,
+          reportId,
+          recipientUid: profile.id,
+          createdAt: FieldValue.serverTimestamp(),
+        });
+        emailCount += 1;
+      } catch (error: any) {
+        if (error?.code === 6 || error?.code === 'already-exists' || error?.code === 'ALREADY_EXISTS') {
+          emailCount += 1;
+          continue;
+        }
+        throw error;
       }
     }
 
@@ -376,6 +439,9 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
       radiusKm: notificationRadiusKm,
       matchedUsers: recipients.length,
       pushNotificationsSent: pushCount,
+      pushFailures: pushFailureCount,
+      pushConfigured,
+      emailNotificationsQueued: emailCount,
       completedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
     res.json({
@@ -383,6 +449,9 @@ router.post('/dispatch-nearby', requireAdmin, async (req: AuthenticatedRequest, 
       summary: {
         matchedUsers: recipients.length,
         notificationsSent: pushCount,
+        pushFailures: pushFailureCount,
+        pushConfigured,
+        emailNotificationsQueued: emailCount,
         radiusKm: notificationRadiusKm,
       },
     });

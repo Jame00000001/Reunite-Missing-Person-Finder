@@ -11,6 +11,7 @@
     "start": "tsx server/index.ts",
     "build": "vite build",
     "preview": "vite preview",
+    "test:notifications": "node --import tsx --test server/services/notificationHelpers.test.ts",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

@@ -118,11 +118,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       let feedback = `Report #${id.slice(0, 8)} status updated to "${newStatus}".`;
       let notificationErrorMessage: string | null = null;
-      if (newStatus === 'Missing' && reportBeingUpdated?.report_type === 'missing') {
+      if (
+        reportBeingUpdated?.status === 'Pending' &&
+        newStatus === 'Missing' &&
+        reportBeingUpdated.report_type === 'missing'
+      ) {
         try {
           const dispatch = await api.notifications.dispatchNearby({ reportId: id });
           if (!dispatch.success) throw new Error(dispatch.message || 'Notification dispatch failed.');
-          feedback = `Report approved. Alerts were added to ${dispatch.summary?.matchedUsers ?? 0} inboxes within ${dispatch.summary?.radiusKm ?? 10} km, and browser notifications were sent to ${dispatch.summary?.notificationsSent ?? 0} devices.`;
+          const pushStatus = dispatch.summary?.pushConfigured
+            ? `Browser notifications were sent to ${dispatch.summary.notificationsSent ?? 0} devices${dispatch.summary.pushFailures ? `; ${dispatch.summary.pushFailures} deliveries failed` : ''}.`
+            : 'Browser push is not configured.';
+          feedback = `Report approved. Alerts were added to ${dispatch.summary?.matchedUsers ?? 0} nearby inboxes within ${dispatch.summary?.radiusKm ?? 10} km, ${dispatch.summary?.emailNotificationsQueued ?? 0} poster emails were queued, and ${pushStatus}`;
         } catch (notificationError: any) {
           notificationErrorMessage = notificationError?.message || 'Please try sending the alerts again.';
           feedback = `Report #${id.slice(0, 8)} was approved, but nearby alerts could not be sent.`;

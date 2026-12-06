@@ -4,11 +4,6 @@ export const OSM_TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 export const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
 
-export const DEFAULT_MAP_CENTER = {
-  lat: 39.7817213,
-  lng: -89.6501481,
-};
-
 const PIN_COLORS: Record<'rose' | 'emerald' | 'blue', { fill: string; stroke: string }> = {
   rose: { fill: '#e11d48', stroke: '#9f1239' },
   emerald: { fill: '#059669', stroke: '#065f46' },

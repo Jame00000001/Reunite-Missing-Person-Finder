@@ -158,7 +158,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
-                    placeholder="e.g. Dhaka, Brooklyn, or Central Park"
+                    placeholder="e.g. your city, neighborhood, or a nearby landmark"
                     value={quickLocation}
                     onChange={(e) => setQuickLocation(e.target.value)}
                     className="w-full rounded-xl border border-slate-200 bg-white/80 py-3 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 transition-all focus:border-blue-400 focus:bg-white focus:outline-hidden focus:ring-4 focus:ring-blue-500/10"

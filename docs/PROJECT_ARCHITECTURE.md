@@ -121,11 +121,14 @@ The bootstrap administrator email is defined in `src/lib/firebase.ts` and is als
 1. A user saves an alert location, enables nearby alerts, and may opt in to browser push on each device.
 2. An administrator changes a pending missing-person report to `Missing` in the Admin Dashboard.
 3. The browser calls the authenticated `/api/notifications/dispatch-nearby` endpoint with only the report ID. Express verifies the Firebase ID token and admin role, then loads the approved report directly from Firestore.
-4. The server finds opted-in user profiles with saved coordinates inside `NOTIFICATION_RADIUS_KM` (default 10 km, clamped to 5–10 km). It records a detailed inbox alert with the person's photo, age, gender, last-seen location and time, clothing, additional information, and distance.
-5. The server sends the same details and photo to each saved Web Push subscription. Dispatch state is stored per report to prevent duplicate sends.
-6. `public/service-worker.js` displays background notifications and opens the report when a user selects one. Inbox alerts remain available even when a device has not enabled Web Push.
+4. The server validates and uses the approved report's saved latitude and longitude; it does not substitute a default city. It finds opted-in user profiles with valid saved coordinates inside `NOTIFICATION_RADIUS_KM` (default 10 km, clamped to 5–10 km). Profiles with no explicit alert preference remain opted in unless they explicitly disabled alerts.
+5. It records a detailed inbox alert, sends Web Push to each saved subscription, and creates one Firebase Trigger Email (`firestore-send-email`) queue document per registered profile with a deliverable email address. Email recipients do not need saved coordinates; profiles that explicitly disabled alerts and reserved test/example email domains are skipped.
+6. Each report has an idempotent dispatch record, inbox records use report/user IDs, successful push endpoints are recorded, and email queue documents use deterministic IDs to prevent duplicate delivery on retries.
+7. `public/service-worker.js` displays background notifications and opens the report when a user selects one. Inbox alerts remain available even when a device has not enabled Web Push.
 
-The repository includes `scripts/seed-demo-notification-users.ts`, which creates 20 verified demo Firebase Auth users and Firestore profiles around Dhaka for testing.
+Install `firebase/firestore-send-email` for the Firebase project (for example, `firebase ext:install firebase/firestore-send-email --project=<project-id>`), configure its watched collection as `mail`, and provide a working SMTP connection and default sender address in the extension setup. Keep SMTP credentials in the extension's secret configuration, not in source control. The API reports emails as queued; delivery status is recorded by the extension on each mail document. The `mail` collection is denied to browser clients by Firestore Rules.
+
+The repository includes `scripts/seed-demo-notification-users.ts`, which creates 20 verified demo Firebase Auth users around coordinates supplied through `DEMO_CENTER_LATITUDE` and `DEMO_CENTER_LONGITUDE`. It does not assume a default city.
 
 ## Data and security
 
@@ -136,6 +139,7 @@ The repository includes `scripts/seed-demo-notification-users.ts`, which creates
 | `notificationLogs/{notificationId}` | Nearby-alert inbox entries and read state | Written by the server; scoped to the recipient in notification endpoints |
 | `notificationDispatches/{reportId}` | Idempotent status and delivery summary for each approved report | Server-side Firebase Admin SDK only |
 | `users/{uid}/pushSubscriptions/{endpoint}` | Browser push subscription for a user's device | Managed by authenticated notification endpoints |
+| `mail/{messageId}` | Missing-person poster email queue consumed by Firebase Trigger Email | Server-side Firebase Admin SDK only |
 | `admins/{uid}` | Additional administrator registry | Restricted by Firestore Rules |
 
 `firestore.rules` is deployed through Firebase CLI. Browser requests use the Firebase Web SDK and are checked by those rules. Notification endpoints verify Firebase ID tokens and use the Firebase Admin SDK, which accesses Firestore from the server.

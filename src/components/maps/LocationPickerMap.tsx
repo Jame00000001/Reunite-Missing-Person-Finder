@@ -18,7 +18,6 @@ import {
 import {
   OSM_TILE_URL,
   OSM_ATTRIBUTION,
-  DEFAULT_MAP_CENTER,
   createLeafletPinIcon,
 } from './mapsConfig.ts';
 import { api } from '../../services/api.ts';
@@ -130,10 +129,6 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
     typeof value.longitude === 'number' &&
     Number.isFinite(value.latitude) &&
     Number.isFinite(value.longitude);
-
-  const mapCenter = hasCoords
-    ? { lat: value.latitude!, lng: value.longitude! }
-    : DEFAULT_MAP_CENTER;
 
   const resolveCoordinates = async (lat: number, lng: number) => {
     const roundedLat = Number(lat.toFixed(7));
@@ -343,22 +338,22 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
       )}
 
       {/* Interactive OpenStreetMap via React-Leaflet */}
-      <div
-        className={`surface-panel w-full ${heightClass} rounded-xl overflow-hidden border border-slate-200 relative bg-slate-100`}
-      >
-        <MapContainer
-          center={[mapCenter.lat, mapCenter.lng]}
-          zoom={hasCoords ? 15 : 12}
-          className="w-full h-full z-0"
-          scrollWheelZoom={true}
+      {hasCoords ? (
+        <div
+          className={`surface-panel w-full ${heightClass} rounded-xl overflow-hidden border border-slate-200 relative bg-slate-100`}
         >
-          <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} />
-          <MapController
-            center={mapCenter}
-            hasCoords={hasCoords}
-            onMapClick={resolveCoordinates}
-          />
-          {hasCoords && (
+          <MapContainer
+            center={[value.latitude!, value.longitude!]}
+            zoom={15}
+            className="w-full h-full z-0"
+            scrollWheelZoom={true}
+          >
+            <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} />
+            <MapController
+              center={{ lat: value.latitude!, lng: value.longitude! }}
+              hasCoords={hasCoords}
+              onMapClick={resolveCoordinates}
+            />
             <Marker
               ref={markerRef}
               position={[value.latitude!, value.longitude!]}
@@ -366,16 +361,24 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
               draggable={true}
               eventHandlers={markerEventHandlers}
             />
-          )}
-        </MapContainer>
+          </MapContainer>
 
-        <div className="absolute bottom-2 left-2 z-[400] pointer-events-none max-w-[78%]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200 text-[11px] font-semibold text-slate-700 shadow-xs">
-            <MapPin className="w-3 h-3 text-rose-600 shrink-0" />
-            <span>Select a point on the map or drag the pin</span>
-          </span>
+          <div className="absolute bottom-2 left-2 z-[400] pointer-events-none max-w-[78%]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200 text-[11px] font-semibold text-slate-700 shadow-xs">
+              <MapPin className="w-3 h-3 text-rose-600 shrink-0" />
+              <span>Select a point on the map or drag the pin</span>
+            </span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div
+          className={`surface-panel w-full ${heightClass} rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center p-5 text-center`}
+        >
+          <p className="max-w-sm text-xs font-medium leading-relaxed text-slate-600">
+            Search for a location or use your current location to open the map, then adjust the pin if needed.
+          </p>
+        </div>
+      )}
 
       {/* Coordinates Readout */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
