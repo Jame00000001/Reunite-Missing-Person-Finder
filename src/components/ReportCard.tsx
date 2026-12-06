@@ -147,7 +147,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
           </div>
 
           {/* Location Details */}
-          <div className="flex items-start gap-2 text-xs text-slate-700 font-medium bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3">
+          <div className="surface-panel flex items-start gap-2 text-xs text-slate-700 font-medium bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3">
             <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
             <span className="line-clamp-2">
               <strong className="text-slate-900">{isMissing ? 'Last seen:' : 'Found at:'}</strong>{' '}
@@ -173,7 +173,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
         {/* Card Actions Footer */}
         <div className="pt-4 border-t border-slate-100 mt-2 space-y-2.5">
           {/* Guardian / Finder Contact Quick Bar */}
-          <div className="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+          <div className="surface-panel flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
             <span className="text-slate-500 font-medium truncate">
               {isMissing ? 'Contact:' : 'Finder:'}
             </span>

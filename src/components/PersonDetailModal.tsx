@@ -58,7 +58,7 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-8">
+      <div className="surface-dialog bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-8">
         {/* Header Close Button */}
         <button
           onClick={onClose}
@@ -131,7 +131,7 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
               </div>
 
               {/* Location Card */}
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2">
+              <div className="surface-panel bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2">
                 <div className="flex items-start gap-2 text-sm text-slate-800">
                   <MapPin className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <div>
@@ -161,7 +161,7 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
               </div>
 
               {/* Contact Box */}
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-4 sm:p-5 rounded-2xl shadow-md space-y-3">
+              <div className="surface-panel bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-4 sm:p-5 rounded-2xl shadow-md space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold tracking-wider uppercase text-blue-200 flex items-center gap-1">
                     <Phone className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
 
             {/* Clothing Description */}
             {report.clothing_description && (
-              <div className="bg-amber-50/60 p-4 rounded-xl border border-amber-200">
+              <div className="surface-panel bg-amber-50/60 p-4 rounded-xl border border-amber-200">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1 flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-amber-700" />
                   Clothing and physical appearance
@@ -223,7 +223,7 @@ export const PersonDetailModal: React.FC<PersonDetailModalProps> = ({
 
             {/* Additional Info / Medical Notes */}
             {report.additional_info && (
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div className="surface-panel bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-blue-600" />
                   Additional details

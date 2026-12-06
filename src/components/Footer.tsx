@@ -46,20 +46,20 @@ export const Footer: React.FC = () => {
                 Emergency hotlines
               </h2>
             </div>
-            <ul className="space-y-2.5">
-              <li className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
+            <ul className="stagger-grid space-y-2.5">
+              <li className="surface-panel-dark flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-400/10 text-rose-300">
                   <PhoneCall className="h-4 w-4" />
                 </span>
                 <span className="text-xs font-semibold text-slate-200 sm:text-sm">Emergency services: 999 / 911</span>
               </li>
-              <li className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
+              <li className="surface-panel-dark flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10 text-amber-300">
                   <PhoneCall className="h-4 w-4" />
                 </span>
                 <span className="text-xs font-semibold text-slate-200 sm:text-sm">Child helpline: 109</span>
               </li>
-              <li className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
+              <li className="surface-panel-dark flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-400/10 text-blue-300">
                   <PhoneCall className="h-4 w-4" />
                 </span>

@@ -113,7 +113,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   // Quick fill demo credentials
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
+      <div className="surface-dialog bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-6 relative">
           <button

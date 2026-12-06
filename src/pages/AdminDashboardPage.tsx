@@ -171,7 +171,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-lg mx-auto my-12 p-6 sm:p-9 bg-white rounded-[28px] border border-slate-200 shadow-xl shadow-slate-900/10 space-y-7 animate-in">
+      <div className="surface-card max-w-lg mx-auto my-12 p-6 sm:p-9 bg-white rounded-[28px] border border-slate-200 shadow-xl shadow-slate-900/10 space-y-7 animate-in">
         <div className="text-center space-y-4">
           <div className="w-[72px] h-[72px] rounded-3xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto ring-1 ring-blue-100">
             <ShieldCheck className="w-9 h-9" />
@@ -258,7 +258,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   return (
     <div className="max-w-[1480px] mx-auto px-4 sm:px-6 xl:px-10 py-7 sm:py-10 space-y-6 animate-in">
       {/* Top Banner */}
-      <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white rounded-[28px] p-6 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div className="surface-card bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white rounded-[28px] p-6 sm:p-9 shadow-xl shadow-slate-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
         <div className="absolute -right-10 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 -bottom-36 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl pointer-events-none" />
         <div className="relative">
@@ -319,8 +319,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="stagger-grid grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-500">Total reports</span>
             <span className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
@@ -330,7 +330,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <span className="mt-2 block text-2xl font-black tracking-tight text-slate-950">{reports.length}</span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-amber-800">Pending review</span>
             <span className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
@@ -340,7 +340,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <span className="mt-2 block text-2xl font-black tracking-tight text-amber-700">{pendingReports.length}</span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-rose-700">Active missing</span>
             <span className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -352,7 +352,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-200/80 shadow-sm">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-emerald-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-emerald-700">Found</span>
             <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -364,7 +364,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-teal-200/80 shadow-sm">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-teal-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-teal-700">Reunited</span>
             <span className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
@@ -376,7 +376,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
+        <div className="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-indigo-700">Registered users</span>
             <span className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
@@ -388,7 +388,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       </div>
 
       {/* Admin Tab Navigation */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-1.5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5 shadow-sm">
+      <div className="surface-panel bg-white rounded-2xl border border-slate-200/80 p-1.5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5">
         <button
           onClick={() => setActiveTab('pending')}
           className={`min-w-0 py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
@@ -440,7 +440,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 1: Pending Approvals */}
       {activeTab === 'pending' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="surface-panel bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/70">
             <h3 className="font-black text-lg text-slate-950 flex items-center gap-2">
               <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -464,13 +464,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="stagger-grid divide-y divide-slate-100">
               {pendingReports.map((report) => {
                 const isMissing = report.report_type === 'missing';
                 return (
                   <div
                     key={report.id}
-                    className="p-5 sm:p-6 hover:bg-slate-50/70 transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5"
+                    className="surface-row p-5 sm:p-6 hover:bg-slate-50/70 transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5"
                   >
                     <div className="flex items-start gap-4 min-w-0">
                       <div className="w-[72px] h-[88px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-sm">
@@ -596,7 +596,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 2: All Reports Management */}
       {activeTab === 'all' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="surface-panel bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div className="relative w-full sm:w-80">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -647,7 +647,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </td>
                   </tr>
                 ) : filteredAllReports.map((report) => (
-                  <tr key={report.id} className="hover:bg-blue-50/30 transition-colors">
+                  <tr key={report.id} className="surface-row hover:bg-blue-50/30 transition-colors">
                     <td className="p-4 pl-5 font-mono text-xs font-bold text-slate-400">
                       #{report.id.slice(0, 8)}
                     </td>
@@ -758,7 +758,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 3: Registered Users */}
       {activeTab === 'users' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="surface-panel bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-black text-lg text-slate-950">Registered users</h3>
@@ -785,7 +785,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-blue-50/30 transition-colors">
+                  <tr key={u.id} className="surface-row hover:bg-blue-50/30 transition-colors">
                     <td className="p-4 pl-5 font-mono text-xs font-bold text-slate-400">
                       #{u.id.slice(0, 8)}
                     </td>
@@ -818,7 +818,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
       {/* Tab 4: Database & System Status */}
       {activeTab === 'system' && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div className="surface-panel bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 space-y-6">
           <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
             <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 flex items-center justify-center">
               <Database className="w-5 h-5" />
@@ -831,8 +831,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+          <div className="stagger-grid grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="surface-panel p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Cloud database
               </span>
@@ -847,7 +847,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               </p>
             </div>
 
-            <div className="p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
+            <div className="surface-panel p-5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Account and data security
               </span>

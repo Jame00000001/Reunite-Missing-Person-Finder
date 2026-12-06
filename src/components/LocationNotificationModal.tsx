@@ -265,7 +265,7 @@ export const LocationNotificationModal: React.FC<
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
+      <div className="surface-dialog bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
         {/* Header */}
         <div className="bg-slate-900 text-white p-5 sm:p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -312,7 +312,7 @@ export const LocationNotificationModal: React.FC<
           ) : (
             <>
               {/* Push Notification Status Card */}
-              <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+              <div className="surface-panel p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -414,7 +414,7 @@ export const LocationNotificationModal: React.FC<
                 </div>
 
                 {history.length === 0 ? (
-                  <div className="p-6 text-center bg-slate-50 rounded-2xl border border-slate-200">
+                  <div className="surface-panel p-6 text-center bg-slate-50 rounded-2xl border border-slate-200">
                     <MapPin className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
                     <p className="text-xs font-semibold text-slate-700">
                       No nearby missing-person alerts yet.
@@ -424,13 +424,13 @@ export const LocationNotificationModal: React.FC<
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="stagger-grid space-y-2.5">
                     {history.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => handleOpenAlertReport(item)}
-                        className={`w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${
+                        className={`surface-card w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${
                           item.is_read
                             ? 'bg-white border-slate-200 hover:border-slate-300'
                             : 'bg-rose-50/70 border-rose-200 hover:bg-rose-50'

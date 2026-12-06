@@ -18,7 +18,7 @@ export const MissingPosterModal: React.FC<MissingPosterModalProps> = ({ report, 
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-300 relative my-4">
+      <div className="surface-dialog bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-300 relative my-4">
         {/* Modal Controls (Hidden when printing) */}
         <div className="bg-slate-900 text-white p-3.5 px-6 flex items-center justify-between print:hidden">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">

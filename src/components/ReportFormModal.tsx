@@ -256,7 +256,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
+      <div className="surface-dialog bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
         {/* Modal Header */}
         <div
           className={`p-5 sm:p-6 text-white flex items-center justify-between ${
@@ -414,7 +414,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               {photoUrl && (
-                <div className="flex items-center gap-3 p-2 bg-slate-100 rounded-xl">
+                <div className="surface-panel flex items-center gap-3 p-2 bg-slate-100 rounded-xl">
                   <div className="w-14 h-14 rounded-lg overflow-hidden bg-slate-200 shrink-0">
                     <img
                       src={photoUrl}

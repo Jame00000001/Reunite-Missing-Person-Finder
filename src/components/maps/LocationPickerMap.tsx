@@ -344,7 +344,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
 
       {/* Interactive OpenStreetMap via React-Leaflet */}
       <div
-        className={`w-full ${heightClass} rounded-xl overflow-hidden border border-slate-200 relative bg-slate-100`}
+        className={`surface-panel w-full ${heightClass} rounded-xl overflow-hidden border border-slate-200 relative bg-slate-100`}
       >
         <MapContainer
           center={[mapCenter.lat, mapCenter.lng]}

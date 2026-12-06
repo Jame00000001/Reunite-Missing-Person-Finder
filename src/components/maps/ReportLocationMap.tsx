@@ -58,7 +58,7 @@ export const ReportLocationMap: React.FC<ReportLocationMapProps> = ({
   )}/${encodeURIComponent(longitude!)}`;
 
   return (
-    <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+    <div className="surface-panel bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
           <MapPin className="w-3.5 h-3.5 text-rose-600" />
